@@ -563,20 +563,21 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
       {/* ======================================================== */}
       {/* 1. HEADER (Title & Subtitle)                             */}
       {/* ======================================================== */}
-      <div className="pb-6 border-b border-divider">
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight font-display flex items-center gap-2.5">
-          <span>My Bookings & Handoffs</span>
+      <div className="pb-6 border-b-2 border-divider">
+        <span className="eyebrow text-ink">02 / Bookings</span>
+        <h1 className="mt-1.5 text-5xl sm:text-6xl lg:text-7xl font-extrabold text-ink tracking-tight leading-[0.95] font-display">
+          My bookings &amp; handoffs
         </h1>
-        <p className="text-xs sm:text-sm text-ink-secondary font-medium mt-1">
-          Complete clarity over your active rentals, incoming requests, finished handoffs, and cancelled orders
+        <p className="text-base text-ink-secondary font-medium mt-3 max-w-2xl">
+          Complete clarity over your active rentals, incoming requests, finished handoffs and cancelled orders.
         </p>
       </div>
 
       {/* ======================================================== */}
       {/* 2. INTERACTIVE ACTIVE RENTAL CALENDAR                     */}
       {/* ======================================================== */}
-      <div className="bg-surface border border-divider rounded-3xl p-5 sm:p-6 shadow-sm overflow-hidden">
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-divider">
+      <div className="bg-surface border-2 border-divider rounded-[1.9rem] p-5 sm:p-7 shadow-lg overflow-hidden">
+        <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b-2 border-divider">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
               <CalendarCheck2 className="w-5 h-5 stroke-[2.2]" />
@@ -721,7 +722,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
             </div>
 
             {/* Calendar Legend with Multi-Color Logistics & Filter indicator */}
-            <div className="flex items-center justify-between flex-wrap gap-3 pt-4 mt-3 border-t border-divider text-xs text-ink-secondary">
+            <div className="flex items-center justify-between flex-wrap gap-3 pt-4 mt-3 border-t-2 border-divider text-xs text-ink-secondary">
               <div className="flex items-center flex-wrap gap-x-4 gap-y-2">
                 <span className="flex items-center gap-1.5 font-semibold text-sky-600 dark:text-sky-300">
                   <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
@@ -771,15 +772,16 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
       {/* ======================================================== */}
       {/* 3. FOUR MAIN TABS (Ongoing, Requests, Finished, Cancelled) */}
       {/* ======================================================== */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         
         {/* Tab 1: Ongoing Bookings */}
         <button
           onClick={() => { setActiveTab('ongoing'); }}
-          className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          aria-pressed={activeTab === 'ongoing'}
+          className={`p-4 sm:p-5 min-h-[110px] rounded-[1.5rem_1.5rem_1.5rem_3.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'ongoing'
-              ? 'bg-surface border-brand ring-2 ring-brand/20 shadow-sm'
-              : 'bg-canvas/60 border-divider hover:bg-surface hover:border-zinc-300 dark:hover:border-zinc-700'
+              ? 'tile-mint shadow-lg'
+              : 'bg-surface text-ink shadow-sm'
           }`}
         >
           <div>
@@ -789,12 +791,12 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                 Ongoing
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-ink-secondary font-medium mt-0.5 hidden sm:block">
+            <p className="text-xs font-medium mt-1 hidden sm:block">
               Active handoffs & rentals
             </p>
           </div>
-          <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-xs font-black shrink-0 ${
-            activeTab === 'ongoing' ? 'bg-brand text-white' : 'bg-canvas text-ink-secondary border border-divider'
+          <span className={`min-w-[2.75rem] text-center px-2.5 py-1 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold shrink-0 ${
+            activeTab === 'ongoing' ? 'bg-[#1A1A1A] text-[#FFF8EF]' : 'bg-canvas text-ink border-2 border-divider'
           }`}>
             {isLoading ? '...' : ongoingList.length}
           </span>
@@ -803,10 +805,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         {/* Tab 2: Booking Requests */}
         <button
           onClick={() => { setActiveTab('requests'); setSelectedDateFilter(null); }}
-          className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          aria-pressed={activeTab === 'requests'}
+          className={`p-4 sm:p-5 min-h-[110px] rounded-[1.5rem_3.5rem_1.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'requests'
-              ? 'bg-surface border-brand ring-2 ring-brand/20 shadow-sm'
-              : 'bg-canvas/60 border-divider hover:bg-surface hover:border-zinc-300 dark:hover:border-zinc-700'
+              ? 'tile-butter shadow-lg'
+              : 'bg-surface text-ink shadow-sm'
           }`}
         >
           <div>
@@ -816,12 +819,12 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                 Requests
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-ink-secondary font-medium mt-0.5 hidden sm:block">
+            <p className="text-xs font-medium mt-1 hidden sm:block">
               Proposals to accept
             </p>
           </div>
-          <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-xs font-black shrink-0 ${
-            activeTab === 'requests' ? 'bg-brand text-white' : 'bg-canvas text-ink-secondary border border-divider'
+          <span className={`min-w-[2.75rem] text-center px-2.5 py-1 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold shrink-0 ${
+            activeTab === 'requests' ? 'bg-[#1A1A1A] text-[#FFF8EF]' : 'bg-canvas text-ink border-2 border-divider'
           }`}>
             {isLoading ? '...' : requestsList.length}
           </span>
@@ -830,10 +833,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         {/* Tab 3: Finished Bookings */}
         <button
           onClick={() => { setActiveTab('finished'); setSelectedDateFilter(null); }}
-          className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          aria-pressed={activeTab === 'finished'}
+          className={`p-4 sm:p-5 min-h-[110px] rounded-[3.5rem_1.5rem_1.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'finished'
-              ? 'bg-surface border-brand ring-2 ring-brand/20 shadow-sm'
-              : 'bg-canvas/60 border-divider hover:bg-surface hover:border-zinc-300 dark:hover:border-zinc-700'
+              ? 'tile-sky shadow-lg'
+              : 'bg-surface text-ink shadow-sm'
           }`}
         >
           <div>
@@ -843,12 +847,12 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                 Finished
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-ink-secondary font-medium mt-0.5 hidden sm:block">
+            <p className="text-xs font-medium mt-1 hidden sm:block">
               Completed exchanges
             </p>
           </div>
-          <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-xs font-black shrink-0 ${
-            activeTab === 'finished' ? 'bg-brand text-white' : 'bg-canvas text-ink-secondary border border-divider'
+          <span className={`min-w-[2.75rem] text-center px-2.5 py-1 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold shrink-0 ${
+            activeTab === 'finished' ? 'bg-[#1A1A1A] text-[#FFF8EF]' : 'bg-canvas text-ink border-2 border-divider'
           }`}>
             {isLoading ? '...' : finishedList.length}
           </span>
@@ -857,10 +861,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         {/* Tab 4: Cancelled & Declined Bookings */}
         <button
           onClick={() => { setActiveTab('cancelled'); setSelectedDateFilter(null); }}
-          className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl text-left border transition-all cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          aria-pressed={activeTab === 'cancelled'}
+          className={`p-4 sm:p-5 min-h-[110px] rounded-[1.5rem_1.5rem_3.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'cancelled'
-              ? 'bg-surface border-brand ring-2 ring-brand/20 shadow-sm'
-              : 'bg-canvas/60 border-divider hover:bg-surface hover:border-zinc-300 dark:hover:border-zinc-700'
+              ? 'tile-pink shadow-lg'
+              : 'bg-surface text-ink shadow-sm'
           }`}
         >
           <div>
@@ -870,12 +875,12 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                 Cancelled
               </span>
             </div>
-            <p className="text-[10px] sm:text-[11px] text-ink-secondary font-medium mt-0.5 hidden sm:block">
+            <p className="text-xs font-medium mt-1 hidden sm:block">
               Declined proposals
             </p>
           </div>
-          <span className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-xs font-black shrink-0 ${
-            activeTab === 'cancelled' ? 'bg-brand text-white' : 'bg-canvas text-ink-secondary border border-divider'
+          <span className={`min-w-[2.75rem] text-center px-2.5 py-1 rounded-2xl font-display text-2xl sm:text-3xl font-extrabold shrink-0 ${
+            activeTab === 'cancelled' ? 'bg-[#1A1A1A] text-[#FFF8EF]' : 'bg-canvas text-ink border-2 border-divider'
           }`}>
             {isLoading ? '...' : cancelledList.length}
           </span>
@@ -916,11 +921,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           {activeTab === 'ongoing' && (
             <div className="space-y-6">
               {displayedOngoingList.length === 0 ? (
-                <div className="py-20 text-center bg-surface border border-divider rounded-3xl p-8 max-w-2xl mx-auto space-y-2">
-                  <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto mb-2">
+                <div className="py-16 text-center bg-surface border-2 border-dashed border-divider rounded-[1.9rem] p-8 space-y-3">
+                  <div className="w-20 h-20 rounded-[46%_54%_42%_58%] tile-mint border-2 border-[#1A1A1A] flex items-center justify-center mx-auto mb-3">
                     <Package className="w-6 h-6 stroke-[1.8]" />
                   </div>
-                  <p className="text-base font-bold text-ink">
+                  <p className="text-2xl sm:text-3xl font-extrabold text-ink font-display">
                     {selectedDateFilter
                       ? `No active rentals scheduled for ${formatFriendlyDate(selectedDateFilter)}`
                       : 'No ongoing rentals right now'}
@@ -1001,7 +1006,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                   {/* ======================================================== */}
                   {(ongoingRoleFilter === 'all' || ongoingRoleFilter === 'lender') && (
                     <div className="space-y-3.5">
-                      <div className="flex items-center justify-between pb-2 border-b border-divider">
+                      <div className="flex items-center justify-between pb-2 border-b-2 border-divider">
                         <div className="flex items-center gap-2.5">
                           <div className="w-8 h-8 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
                             <Upload className="w-4 h-4 stroke-[2.5]" />
@@ -1021,7 +1026,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       </div>
 
                       {ongoingLendingList.length === 0 ? (
-                        <div className="p-6 rounded-3xl bg-surface border border-divider text-center space-y-1">
+                        <div className="p-6 rounded-3xl bg-surface border-2 border-divider text-center space-y-1">
                           <p className="text-xs font-bold text-ink">No gear currently out on rent</p>
                           <p className="text-[11px] text-ink-secondary">
                             When neighbors book your listed gear, active handoffs and return tracking will appear here.
@@ -1034,7 +1039,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                               key={booking.id}
                               id={`booking-${booking.id}`}
                               className={`rounded-3xl transition-all duration-300 ${
-                                highlightedBookingId === booking.id ? 'ring-2 ring-brand shadow-pink' : ''
+                                highlightedBookingId === booking.id ? 'ring-2 ring-brand shadow-md' : ''
                               }`}
                             >
                               <BookingCard
@@ -1063,7 +1068,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                   {/* ======================================================== */}
                   {(ongoingRoleFilter === 'all' || ongoingRoleFilter === 'renter') && (
                     <div className="space-y-3.5 pt-2">
-                      <div className="flex items-center justify-between pb-2 border-b border-divider">
+                      <div className="flex items-center justify-between pb-2 border-b-2 border-divider">
                         <div className="flex items-center gap-2.5">
                           <div className="w-8 h-8 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
                             <Download className="w-4 h-4 stroke-[2.5]" />
@@ -1083,7 +1088,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       </div>
 
                       {ongoingRentingList.length === 0 ? (
-                        <div className="p-6 rounded-3xl bg-surface border border-divider text-center space-y-1">
+                        <div className="p-6 rounded-3xl bg-surface border-2 border-divider text-center space-y-1">
                           <p className="text-xs font-bold text-ink">No gear currently being rented</p>
                           <p className="text-[11px] text-ink-secondary">
                             When you rent cameras, camping gear, tools, or tech, your active orders will appear here.
@@ -1096,7 +1101,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                               key={booking.id}
                               id={`booking-${booking.id}`}
                               className={`rounded-3xl transition-all duration-300 ${
-                                highlightedBookingId === booking.id ? 'ring-2 ring-brand shadow-pink' : ''
+                                highlightedBookingId === booking.id ? 'ring-2 ring-brand shadow-md' : ''
                               }`}
                             >
                               <BookingCard
@@ -1130,7 +1135,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
               {isLoading ? (
                 <div className="space-y-4 max-w-2xl mx-auto">
                   {[1, 2].map((i) => (
-                    <div key={i} className="bg-surface border border-divider rounded-3xl p-5 sm:p-6 space-y-4 animate-pulse">
+                    <div key={i} className="bg-surface border-2 border-divider rounded-3xl p-5 sm:p-6 space-y-4 animate-pulse">
                       <div className="flex items-center gap-4">
                         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-zinc-200 dark:bg-zinc-800 shrink-0" />
                         <div className="space-y-2 flex-1">
@@ -1143,11 +1148,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                   ))}
                 </div>
               ) : requestsList.length === 0 ? (
-                <div className="py-20 text-center bg-surface border border-divider rounded-3xl p-8 max-w-2xl mx-auto space-y-2">
+                <div className="py-16 text-center bg-surface border-2 border-dashed border-divider rounded-[1.9rem] p-8 space-y-3">
                   <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto mb-2">
                     <Clock className="w-6 h-6 stroke-[1.8]" />
                   </div>
-                  <p className="text-base font-bold text-ink">No pending booking requests right now</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-ink font-display">No pending booking requests right now</p>
                   <p className="text-xs text-ink-secondary max-w-md mx-auto">
                     When neighbors request to rent your gear or you send out rental proposals, they will appear here for review, chat, and instant approval.
                   </p>
@@ -1178,7 +1183,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       id={`booking-${booking.id}`}
                       className={`bg-surface border rounded-3xl p-5 sm:p-6 shadow-sm transition-all space-y-4 ${
                         highlightedBookingId === booking.id
-                          ? 'border-brand ring-4 ring-brand/60 shadow-pink'
+                          ? 'border-brand ring-4 ring-brand/60 shadow-md'
                           : isTimePassed
                           ? 'border-rose-500/30 hover:border-rose-500/60'
                           : 'border-amber-500/30 hover:border-amber-500/60'
@@ -1190,7 +1195,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                           <img
                             src={booking.item_images?.[0] || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80'}
                             alt={booking.item_title}
-                            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-divider shrink-0 shadow-xs"
+                            className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-divider shrink-0 shadow-xs"
                           />
 
                           <div className="space-y-1">
@@ -1255,14 +1260,14 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
                       {/* Requester note if any */}
                       {booking.message && (
-                        <div className="p-3 bg-canvas rounded-2xl border border-divider text-xs text-ink-secondary">
+                        <div className="p-3 bg-canvas rounded-2xl border-2 border-divider text-xs text-ink-secondary">
                           <span className="font-bold text-ink">Note from {partnerName}: </span>
                           <span>"{booking.message}"</span>
                         </div>
                       )}
 
                       {/* Logistics Info */}
-                      <div className="p-3 bg-canvas/60 rounded-2xl border border-divider text-xs text-ink-secondary flex items-center justify-between flex-wrap gap-2">
+                      <div className="p-3 bg-canvas/60 rounded-2xl border-2 border-divider text-xs text-ink-secondary flex items-center justify-between flex-wrap gap-2">
                         <div className="flex items-center gap-2">
                           <MapPin className="w-3.5 h-3.5 text-brand" />
                           <span>Pickup: {booking.requires_delivery ? 'Owner Delivers' : `Self Pickup (${booking.item_locality || 'Local Hub'})`} at {formatTime12(booking.start_time || '10:00')}</span>
@@ -1273,7 +1278,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       </div>
 
                       {/* Actions: Accept or Reject */}
-                      <div className="pt-2 border-t border-divider flex flex-col sm:flex-row items-center justify-between gap-3">
+                      <div className="pt-2 border-t-2 border-divider flex flex-col sm:flex-row items-center justify-between gap-3">
                         <div className="text-xs text-ink-secondary">
                           {isTimePassed
                             ? 'This request is expired because its scheduled pickup time has passed.'
@@ -1304,7 +1309,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleStatusUpdate(booking.id, 'ACCEPTED')}
-                                className="btn-primary text-xs px-6 py-2 shadow-pink font-bold cursor-pointer inline-flex items-center gap-1.5"
+                                className="btn-primary text-xs px-6 py-2 shadow-md font-bold cursor-pointer inline-flex items-center gap-1.5"
                               >
                                 <Check className="w-3.5 h-3.5 stroke-[3]" />
                                 <span>Accept Request & Book</span>
@@ -1332,11 +1337,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           {activeTab === 'finished' && (
             <div className="space-y-4">
               {finishedList.length === 0 ? (
-                <div className="py-20 text-center bg-surface border border-divider rounded-3xl p-8 max-w-2xl mx-auto space-y-2">
+                <div className="py-16 text-center bg-surface border-2 border-dashed border-divider rounded-[1.9rem] p-8 space-y-3">
                   <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center mx-auto mb-2">
                     <CheckCircle2 className="w-6 h-6 stroke-[1.8]" />
                   </div>
-                  <p className="text-base font-bold text-ink">No finished bookings yet</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-ink font-display">No finished bookings yet</p>
                   <p className="text-xs text-ink-secondary max-w-md mx-auto">
                     All completed rentals, verified returns, and past handoffs will be saved here along with reviews and trust scores.
                   </p>
@@ -1353,7 +1358,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       id={`booking-${booking.id}`}
                       className={`bg-surface border rounded-3xl p-5 sm:p-6 shadow-sm transition-all space-y-4 ${
                         highlightedBookingId === booking.id
-                          ? 'border-brand ring-4 ring-brand/60 shadow-pink'
+                          ? 'border-brand ring-4 ring-brand/60 shadow-md'
                           : 'border-divider hover:border-zinc-300 dark:hover:border-zinc-700'
                       }`}
                     >
@@ -1363,7 +1368,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                           <img
                             src={booking.item_images?.[0] || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80'}
                             alt={booking.item_title}
-                            className="w-16 h-16 rounded-2xl object-cover border border-divider shrink-0 opacity-90"
+                            className="w-16 h-16 rounded-2xl object-cover border-2 border-divider shrink-0 opacity-90"
                           />
 
                           <div className="space-y-1">
@@ -1402,7 +1407,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
                       {/* Review Section (If COMPLETED) */}
                       {booking.status === 'COMPLETED' && (
-                        <div className="p-4 rounded-2xl bg-canvas border border-divider flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                        <div className="p-4 rounded-2xl bg-canvas border-2 border-divider flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
                           <div>
                             {booking.user_review_id ? (
                               <div className="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
@@ -1428,7 +1433,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                             <button
                               type="button"
                               onClick={() => setReviewBooking(booking)}
-                              className="btn-primary text-xs px-4 py-2 font-bold shadow-pink cursor-pointer inline-flex items-center gap-1.5 shrink-0"
+                              className="btn-primary text-xs px-4 py-2 font-bold shadow-md cursor-pointer inline-flex items-center gap-1.5 shrink-0"
                             >
                               <Star className="w-3.5 h-3.5 fill-white text-white" />
                               <span>{booking.user_review_id ? 'Update Review' : 'Leave Review & Feedback'}</span>
@@ -1448,11 +1453,11 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           {activeTab === 'cancelled' && (
             <div className="space-y-4">
               {cancelledList.length === 0 ? (
-                <div className="py-20 text-center bg-surface border border-divider rounded-3xl p-8 max-w-2xl mx-auto space-y-2">
+                <div className="py-16 text-center bg-surface border-2 border-dashed border-divider rounded-[1.9rem] p-8 space-y-3">
                   <div className="w-12 h-12 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto mb-2">
                     <XCircle className="w-6 h-6 stroke-[1.8]" />
                   </div>
-                  <p className="text-base font-bold text-ink">No cancelled or declined bookings</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-ink font-display">No cancelled or declined bookings</p>
                   <p className="text-xs text-ink-secondary max-w-md mx-auto">
                     Any rental proposals that were declined or bookings cancelled for any reason will be archived here for your records.
                   </p>
@@ -1469,7 +1474,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       id={`booking-${booking.id}`}
                       className={`bg-surface border rounded-3xl p-5 sm:p-6 shadow-sm transition-all space-y-4 ${
                         highlightedBookingId === booking.id
-                          ? 'border-brand ring-4 ring-brand/60 shadow-pink'
+                          ? 'border-brand ring-4 ring-brand/60 shadow-md'
                           : 'border-divider hover:border-zinc-300 dark:hover:border-zinc-700'
                       }`}
                     >
@@ -1479,7 +1484,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                           <img
                             src={booking.item_images?.[0] || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80'}
                             alt={booking.item_title}
-                            className="w-16 h-16 rounded-2xl object-cover border border-divider shrink-0 opacity-80 grayscale-[25%]"
+                            className="w-16 h-16 rounded-2xl object-cover border-2 border-divider shrink-0 opacity-80 grayscale-[25%]"
                           />
 
                           <div className="space-y-1">
@@ -1517,7 +1522,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                       </div>
 
                       {/* Explanation Note Banner */}
-                      <div className="p-3 bg-canvas rounded-2xl border border-divider text-xs text-ink-secondary flex items-center gap-2">
+                      <div className="p-3 bg-canvas rounded-2xl border-2 border-divider text-xs text-ink-secondary flex items-center gap-2">
                         <Ban className="w-4 h-4 text-rose-500 shrink-0" />
                         <span>
                           {isDeclined
