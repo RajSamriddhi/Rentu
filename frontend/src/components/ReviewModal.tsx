@@ -117,11 +117,11 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div 
-        className="relative bg-surface w-full max-w-md rounded-3xl border border-divider shadow-2xl overflow-hidden my-auto text-ink"
+        className="relative bg-surface w-full max-w-md rounded-3xl border-2 border-divider shadow-2xl overflow-hidden my-auto text-ink"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Minimalist Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-divider bg-surface">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-divider bg-surface">
           <div>
             <h3 className="text-base sm:text-lg font-black text-ink font-display">
               Leave a Review
@@ -148,7 +148,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
           )}
 
           {/* Clean Item Context Snippet */}
-          <div className="p-3 bg-canvas rounded-2xl border border-divider flex items-center gap-3">
+          <div className="p-3 bg-canvas rounded-2xl border-2 border-divider flex items-center gap-3">
             <img
               src={booking.item_images?.[0] || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80'}
               alt={booking.item_title}
@@ -163,7 +163,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
           </div>
 
           {/* Star Rating Selector */}
-          <div className="text-center space-y-2 py-3 bg-canvas/40 rounded-2xl border border-divider">
+          <div className="text-center space-y-2 py-3 bg-canvas/40 rounded-2xl border-2 border-divider">
             <p className="text-xs font-bold text-ink">
               {isLender 
                 ? `How was ${targetPersonName}'s handling of your gear?` 
@@ -217,12 +217,12 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
                 ? `e.g. Prompt return, took great care of the gear!` 
                 : `e.g. Gear was in excellent condition, smooth handoff!`}
               rows={3}
-              className="w-full bg-canvas border border-divider rounded-2xl p-3 text-xs font-medium text-ink outline-none focus:border-brand resize-none placeholder:text-ink-secondary/50"
+              className="w-full bg-canvas border-2 border-divider rounded-2xl p-3 text-xs font-medium text-ink outline-none focus:border-brand resize-none placeholder:text-ink-secondary/50"
             />
           </div>
 
           {/* Submit CTA */}
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-divider">
+          <div className="flex items-center justify-end gap-2 pt-2 border-t-2 border-divider">
             <button
               type="button"
               onClick={onClose}
@@ -234,7 +234,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="btn-primary text-xs px-5 py-2 shadow-pink cursor-pointer inline-flex items-center gap-1.5 font-bold disabled:opacity-50"
+              className="btn-primary text-xs px-5 py-2 shadow-md cursor-pointer inline-flex items-center gap-1.5 font-bold disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
