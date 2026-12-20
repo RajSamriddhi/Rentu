@@ -248,10 +248,10 @@ export const ChatModal: React.FC<ChatModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
-      <div className="relative bg-surface rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto border border-divider h-[88vh] max-h-[680px] min-h-[420px] flex flex-col">
+      <div className="relative bg-surface rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden my-auto border-2 border-divider h-[88vh] max-h-[680px] min-h-[420px] flex flex-col">
         
         {/* Top Header */}
-        <div className="shrink-0 flex items-center justify-between px-5 sm:px-6 py-3.5 border-b border-divider bg-surface">
+        <div className="shrink-0 flex items-center justify-between px-5 sm:px-6 py-3.5 border-b-2 border-divider bg-surface">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-brand-soft text-brand flex items-center justify-center shrink-0">
               <MessageSquare className="w-4 h-4" />
@@ -280,7 +280,7 @@ export const ChatModal: React.FC<ChatModalProps> = ({
           {/* Left Column: Conversation List */}
           <div className={`md:col-span-4 border-r border-divider flex flex-col bg-canvas/40 h-full min-h-0 overflow-hidden ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
             {/* Search messages */}
-            <div className="shrink-0 p-3 border-b border-divider bg-surface/60">
+            <div className="shrink-0 p-3 border-b-2 border-divider bg-surface/60">
               <div className="flex items-center gap-2 bg-surface border border-divider rounded-full px-3 py-1.5 text-xs">
                 <Search className="w-3.5 h-3.5 text-ink-muted shrink-0" />
                 <input
@@ -358,7 +358,7 @@ export const ChatModal: React.FC<ChatModalProps> = ({
             {activeConversation ? (
               <>
                 {/* Active Thread Header */}
-                <div className="shrink-0 px-4 sm:px-6 py-3 border-b border-divider flex items-center justify-between gap-3 bg-surface z-10">
+                <div className="shrink-0 px-4 sm:px-6 py-3 border-b-2 border-divider flex items-center justify-between gap-3 bg-surface z-10">
                   <div className="flex items-center gap-3 min-w-0">
                     <button
                       onClick={() => setShowMobileThread(false)}
@@ -461,7 +461,7 @@ export const ChatModal: React.FC<ChatModalProps> = ({
                             className={`max-w-[78%] sm:max-w-[70%] rounded-2xl px-4 py-2.5 text-xs font-medium leading-relaxed shadow-xs break-words whitespace-pre-wrap overflow-hidden ${
                               isMe
                                 ? 'bg-brand text-white rounded-br-xs'
-                                : 'bg-surface border border-divider text-ink rounded-bl-xs'
+                                : 'bg-surface border-2 border-divider text-ink rounded-bl-xs'
                             }`}
                           >
                             {!isMe && m.sender_name && (
@@ -490,7 +490,7 @@ export const ChatModal: React.FC<ChatModalProps> = ({
                 {/* Reply Input Bar */}
                 <form
                   onSubmit={handleSendMessage}
-                  className="shrink-0 p-3 sm:p-3.5 border-t border-divider bg-surface flex items-center gap-2"
+                  className="shrink-0 p-3 sm:p-3.5 border-t-2 border-divider bg-surface flex items-center gap-2"
                 >
                   <input
                     ref={inputRef}
@@ -503,7 +503,7 @@ export const ChatModal: React.FC<ChatModalProps> = ({
                   <button
                     type="submit"
                     disabled={!inputText.trim() || isSending}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand text-white flex items-center justify-center shrink-0 shadow-pink transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 cursor-pointer"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand text-white flex items-center justify-center shrink-0 shadow-md transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 cursor-pointer"
                     aria-label="Send Message"
                   >
                     {isSending ? (
@@ -516,7 +516,7 @@ export const ChatModal: React.FC<ChatModalProps> = ({
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3 text-ink-secondary">
-                <div className="w-12 h-12 rounded-2xl bg-canvas border border-divider flex items-center justify-center text-ink-muted">
+                <div className="w-12 h-12 rounded-2xl bg-canvas border-2 border-divider flex items-center justify-center text-ink-muted">
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <h4 className="text-sm font-extrabold text-ink">Select a Conversation</h4>
