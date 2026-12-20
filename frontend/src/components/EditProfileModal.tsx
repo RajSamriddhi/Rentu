@@ -353,10 +353,10 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-      <div className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden my-4 border border-divider">
+      <div className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden my-4 border-2 border-divider">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-divider bg-surface">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-divider bg-surface">
           <div>
             <h3 className="text-base font-extrabold text-ink font-display">Edit Profile</h3>
             <p className="text-xs text-ink-secondary">Manage your identity, photos, and handoff address</p>
@@ -381,7 +381,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
           {/* Profile Media: Cover Banner & Overlapping Avatar */}
           <div className="space-y-3">
-            <div className="relative rounded-2xl overflow-hidden border border-divider bg-zinc-800">
+            <div className="relative rounded-2xl overflow-hidden border-2 border-divider bg-zinc-800">
               <div className="relative h-28 sm:h-32 w-full group">
                 <img
                   src={bannerUrl}
@@ -563,7 +563,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           {/* Location & Address */}
-          <div className="space-y-4 pt-3 border-t border-divider">
+          <div className="space-y-4 pt-3 border-t-2 border-divider">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-xs font-bold text-ink flex items-center gap-1.5">
@@ -735,7 +735,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
           </div>
 
           {/* Submit CTA */}
-          <div className="pt-4 border-t border-divider flex items-center justify-end gap-2">
+          <div className="pt-4 border-t-2 border-divider flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
@@ -746,7 +746,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
             <button
               type="submit"
               disabled={isSaving || isUploadingAvatar || isUploadingBanner}
-              className="btn-primary text-xs cursor-pointer shadow-pink px-6 py-2 inline-flex items-center gap-1.5"
+              className="btn-primary text-xs cursor-pointer shadow-md px-6 py-2 inline-flex items-center gap-1.5"
             >
               {isSaving ? (
                 <>
