@@ -776,28 +776,28 @@ export const App: React.FC = () => {
 
                 {/* Popular Gear Near You */}
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="flex items-center justify-between mb-5">
-                    <div>
-                      <h2 className="text-lg sm:text-xl font-bold text-ink">
-                        Popular near you
-                      </h2>
-                    </div>
+                  <div className="section-head mb-7 mt-6">
+                    <span className="num">03</span>
+                    <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
+                      Popular near you
+                    </h2>
+                    <span className="flex-1" />
                     <button
                       onClick={() => setActiveTab('explore')}
-                      className="text-xs font-semibold text-brand hover:underline cursor-pointer"
+                      className="text-sm font-bold text-ink underline underline-offset-4 hover:text-brand cursor-pointer"
                     >
                       {isLoading ? 'View all →' : `View all (${(items || []).length}) →`}
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                     {isLoading ? (
                       [1, 2, 3, 4].map((i) => (
-                        <div key={i} className="bg-surface border border-divider rounded-2xl p-3 sm:p-4 space-y-2.5 animate-pulse">
+                        <div key={i} className="bg-surface border-2 border-divider rounded-[1.6rem] p-3 sm:p-4 space-y-2.5 animate-pulse shadow-md">
                           <div className="aspect-[4/3] w-full rounded-xl bg-zinc-200 dark:bg-zinc-800" />
                           <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-md w-3/4" />
                           <div className="h-3 bg-zinc-200 dark:bg-zinc-800 rounded-md w-1/2" />
-                          <div className="pt-2 border-t border-divider flex items-center justify-between">
+                          <div className="pt-2 border-t-2 border-divider flex items-center justify-between">
                             <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-md w-1/3" />
                             <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-full w-12" />
                           </div>
@@ -1063,7 +1063,7 @@ export const App: React.FC = () => {
 
       {/* Floating In-App Toast Notification */}
       {toast && (
-        <div className="fixed top-20 right-4 sm:right-8 z-[100] max-w-md w-[calc(100vw-32px)] sm:w-full bg-surface/95 dark:bg-zinc-900/95 backdrop-blur-md border border-divider shadow-2xl rounded-2xl p-4 animate-in slide-in-from-top-4 fade-in duration-200">
+        <div className="fixed top-20 right-4 sm:right-8 z-[100] max-w-md w-[calc(100vw-32px)] sm:w-full bg-surface/95 dark:bg-zinc-900/95 backdrop-blur-md border-2 border-divider shadow-2xl rounded-2xl p-4 animate-in slide-in-from-top-4 fade-in duration-200">
           <div className="flex items-start gap-3">
             <div className="shrink-0 mt-0.5">
               {toast.avatar ? (
