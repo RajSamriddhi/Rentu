@@ -244,10 +244,10 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
     <div className="space-y-6">
       
       {/* Calendar Card Container */}
-      <div className="bg-white dark:bg-[#171821] border border-divider rounded-3xl p-4 sm:p-6 shadow-sm">
+      <div className="bg-white dark:bg-[#171821] border-2 border-divider rounded-3xl p-4 sm:p-6 shadow-sm">
         
         {/* Month Header Navigation & Actions */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-divider">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b-2 border-divider">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center shrink-0">
               <CalendarIcon className="w-5 h-5 stroke-[2.2]" />
@@ -289,7 +289,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
         </div>
 
         {/* 4 STAGES STATUS LEGEND */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-5 text-xs font-bold py-3.5 border-b border-divider/60">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-5 text-xs font-bold py-3.5 border-b-2 border-divider/60">
           <span className="text-[10px] font-black uppercase text-ink-muted tracking-wider">Statuses:</span>
           
           <div className="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-full">
@@ -437,7 +437,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
 
         {/* Selected Handoffs List */}
         {selectedHandoffs.length === 0 ? (
-          <div className="p-8 sm:p-10 text-center bg-white dark:bg-[#171821] border border-divider rounded-3xl space-y-2">
+          <div className="p-8 sm:p-10 text-center bg-white dark:bg-[#171821] border-2 border-divider rounded-3xl space-y-2">
             <div className="w-12 h-12 rounded-2xl bg-brand-soft/50 text-brand flex items-center justify-center mx-auto mb-2">
               <CalendarIcon className="w-6 h-6 stroke-[1.8]" />
             </div>
@@ -461,7 +461,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
               return (
                 <div
                   key={booking.id}
-                  className="bg-white dark:bg-[#171821] border border-divider rounded-3xl p-5 sm:p-6 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all space-y-4"
+                  className="bg-white dark:bg-[#171821] border-2 border-divider rounded-3xl p-5 sm:p-6 shadow-sm hover:border-zinc-300 dark:hover:border-zinc-700 transition-all space-y-4"
                 >
                   {/* Top Row: Item Image + Title + Status + Price */}
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -469,7 +469,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                       <img
                         src={booking.item_images?.[0] || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80'}
                         alt={booking.item_title}
-                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-divider shrink-0 shadow-xs"
+                        className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-divider shrink-0 shadow-xs"
                       />
 
                       <div className="space-y-1">
@@ -527,7 +527,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                   </div>
 
                   {/* Logistics info */}
-                  <div className="p-3 bg-canvas rounded-2xl border border-divider text-xs text-ink-secondary grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div className="p-3 bg-canvas rounded-2xl border-2 border-divider text-xs text-ink-secondary grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div className="flex items-start gap-2">
                       <Truck className="w-4 h-4 text-brand shrink-0 mt-0.5" />
                       <div>
@@ -563,7 +563,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                   {/* ACTIONS FOR STAGE 1: PENDING                             */}
                   {/* ======================================================== */}
                   {booking.status === 'PENDING' && (
-                    <div className="pt-2 border-t border-divider flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="pt-2 border-t-2 border-divider flex flex-col sm:flex-row items-center justify-between gap-3">
                       <div className="text-xs text-ink-secondary">
                         {isLender
                           ? 'Review proposal dates & times above. You can accept or decline.'
@@ -592,7 +592,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                               await onStatusUpdate(booking.id, 'ACCEPTED');
                               setActionLoadingId(null);
                             }}
-                            className="btn-primary text-xs px-6 py-2 shadow-pink font-bold cursor-pointer inline-flex items-center gap-1.5"
+                            className="btn-primary text-xs px-6 py-2 shadow-md font-bold cursor-pointer inline-flex items-center gap-1.5"
                           >
                             {actionLoadingId === booking.id ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -698,7 +698,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                                       setVerifyingId(null);
                                     }
                                   }}
-                                  className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-pink shrink-0"
+                                  className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-md shrink-0"
                                 >
                                   {verifyingId === booking.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <ShieldCheck className="w-3.5 h-3.5" />}
                                   <span>Verify Handover</span>
@@ -775,7 +775,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                                       setVerifyingId(null);
                                     }
                                   }}
-                                  className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-pink shrink-0"
+                                  className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-md shrink-0"
                                 >
                                   {verifyingId === booking.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
                                   <span>Complete Return</span>
@@ -807,7 +807,7 @@ export const BookingScheduleCalendar: React.FC<BookingScheduleCalendarProps> = (
                         <button
                           type="button"
                           onClick={() => onOpenReview(booking)}
-                          className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-pink shrink-0"
+                          className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-md shrink-0"
                         >
                           <Star className="w-3.5 h-3.5 fill-current" />
                           <span>Leave Review</span>
