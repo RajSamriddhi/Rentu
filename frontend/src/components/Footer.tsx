@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={() => handleNavClick('home')}
               className="font-extrabold text-2xl tracking-tight text-[#FFF8EF] font-display cursor-pointer"
             >
-              Rentu
+              Rentu<sup className="text-pastel-rose font-black text-sm">*</sup>
             </button>
             <span className="text-[#6B655D]">•</span>
             <span className="text-[#D9D2C8]">© {new Date().getFullYear()} Rentu</span>
