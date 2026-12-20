@@ -95,10 +95,10 @@ export const FollowListModal: React.FC<FollowListModalProps> = ({
     >
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="bg-surface border border-divider rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-200"
+        className="bg-surface border-2 border-divider rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-200"
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-divider flex items-center justify-between bg-surface/90 backdrop-blur-md sticky top-0 z-10">
+        <div className="px-5 py-4 border-b-2 border-divider flex items-center justify-between bg-surface/90 backdrop-blur-md sticky top-0 z-10">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-full bg-brand/10 text-brand flex items-center justify-center font-bold">
               <Users className="w-4 h-4" />
