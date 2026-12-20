@@ -260,11 +260,11 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div 
-        className="relative bg-surface w-full max-w-lg rounded-3xl border border-divider shadow-2xl overflow-hidden my-auto text-ink"
+        className="relative bg-surface w-full max-w-lg rounded-3xl border-2 border-divider shadow-2xl overflow-hidden my-auto text-ink"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-divider bg-surface">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-divider bg-surface">
           <div>
             <h3 className="text-base sm:text-lg font-extrabold text-ink font-display">
               Edit Gear Request
@@ -294,7 +294,7 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
               Reference Picture <span className="font-normal text-ink-secondary">(Optional)</span>
             </label>
             <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl bg-canvas border border-divider overflow-hidden shrink-0 relative group flex items-center justify-center">
+              <div className="w-20 h-20 rounded-2xl bg-canvas border-2 border-divider overflow-hidden shrink-0 relative group flex items-center justify-center">
                 {imageUrl ? (
                   <img
                     src={imageUrl}
@@ -451,7 +451,7 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
           </div>
 
           {/* Transport & Handover Preference Toggles */}
-          <div className="space-y-3 pt-1 border-t border-divider">
+          <div className="space-y-3 pt-1 border-t-2 border-divider">
             <label className="block text-xs font-bold text-ink">Transport & Handover Preference</label>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -541,7 +541,7 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
           </div>
 
           {/* Destination Location */}
-          <div className="space-y-2 pt-1 border-t border-divider">
+          <div className="space-y-2 pt-1 border-t-2 border-divider">
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-bold text-ink">Item Destination Location</label>
               <button
@@ -627,7 +627,7 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-divider flex items-center justify-between gap-3">
+          <div className="pt-4 border-t-2 border-divider flex items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleDelete}
@@ -650,7 +650,7 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
               <button
                 type="submit"
                 disabled={isSaving || isDeleting}
-                className="btn-primary text-xs px-5 py-2.5 shadow-pink cursor-pointer inline-flex items-center gap-1.5 font-bold disabled:opacity-50"
+                className="btn-primary text-xs px-5 py-2.5 shadow-md cursor-pointer inline-flex items-center gap-1.5 font-bold disabled:opacity-50"
               >
                 {isSaving ? (
                   <>
