@@ -287,12 +287,12 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
         role="dialog"
         aria-modal="true"
         aria-labelledby="help-support-modal-title"
-        className="relative bg-surface rounded-2xl sm:rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden my-auto border border-divider max-h-[90dvh] flex flex-col"
+        className="relative bg-surface rounded-2xl sm:rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden my-auto border-2 border-divider max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
 
         {/* Header */}
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-divider bg-canvas/30 flex items-center justify-between shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b-2 border-divider bg-canvas/30 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center shrink-0">
               <HelpCircle className="w-4 h-4" />
@@ -317,7 +317,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
         </div>
 
         {/* Top Mode Tabs: New Submission vs My History */}
-        <div className="flex border-b border-divider text-xs font-bold bg-canvas/20 shrink-0">
+        <div className="flex border-b-2 border-divider text-xs font-bold bg-canvas/20 shrink-0">
           <button
             onClick={() => { setActiveTab('NEW'); handleResetForm(); }}
             className={`flex-1 py-2.5 sm:py-3 text-center border-b-2 transition-colors cursor-pointer ${activeTab === 'NEW'
@@ -374,7 +374,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
                   </button>
                   <button
                     onClick={onClose}
-                    className="btn-primary text-xs px-6 py-2 shadow-pink cursor-pointer font-bold"
+                    className="btn-primary text-xs px-6 py-2 shadow-md cursor-pointer font-bold"
                   >
                     Done
                   </button>
@@ -514,7 +514,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
                   </button>
 
                   {showAdvanced && (
-                    <div className="p-3 border-t border-divider/60 space-y-3 bg-surface/50 animate-in fade-in duration-150">
+                    <div className="p-3 border-t-2 border-divider/60 space-y-3 bg-surface/50 animate-in fade-in duration-150">
                       <div>
                         <label className="block text-[11px] font-bold text-ink mb-1">
                           Subject Summary (Optional)
@@ -610,7 +610,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
                 )}
 
                 {/* Actions */}
-                <div className="pt-2 border-t border-divider flex items-center justify-end gap-2">
+                <div className="pt-2 border-t-2 border-divider flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={onClose}
@@ -621,7 +621,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-primary text-xs px-6 py-2 shadow-pink cursor-pointer font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
+                    className="btn-primary text-xs px-6 py-2 shadow-md cursor-pointer font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -664,7 +664,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
                 <span>Loading your past concerns & replies...</span>
               </div>
             ) : historyError && myTickets.length === 0 ? (
-              <div className="py-12 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+              <div className="py-12 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                 <div className="w-10 h-10 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                   <AlertCircle className="w-5 h-5" />
                 </div>
@@ -693,7 +693,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
               myTickets.map((t) => (
                 <div
                   key={t.id}
-                  className="p-4 rounded-2xl bg-canvas border border-divider space-y-2.5 text-xs"
+                  className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-2.5 text-xs"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -738,7 +738,7 @@ export const HelpSupportModal: React.FC<HelpSupportModalProps> = ({ isOpen, onCl
                     </div>
                   )}
 
-                  <div className="text-[10px] text-ink-muted pt-1 flex items-center justify-between border-t border-divider/50">
+                  <div className="text-[10px] text-ink-muted pt-1 flex items-center justify-between border-t-2 border-divider/50">
                     <span>Submitted on {new Date(t.created_at).toLocaleDateString()}</span>
                     {t.status === 'RESOLVED' && t.resolved_at && (
                       <span className="text-emerald-500 font-bold">
