@@ -1,30 +1,32 @@
 import React from 'react';
-import { 
-  Wrench, 
-  Tv, 
-  Tent, 
-  Coffee, 
-  Shirt, 
-  BookOpen, 
-  Dumbbell, 
-  Sparkles 
+import {
+  Wrench,
+  Tv,
+  Tent,
+  Coffee,
+  Shirt,
+  BookOpen,
+  Dumbbell,
+  Sparkles,
+  LayoutGrid,
 } from 'lucide-react';
 
 export interface CategoryItem {
   name: string;
   label: string;
   icon: React.ReactNode;
+  tint?: string;
 }
 
 export const CATEGORIES: CategoryItem[] = [
-  { name: 'Tools & DIY', label: 'Tools', icon: <Wrench className="w-5 h-5" /> },
-  { name: 'Electronics & Tech', label: 'Tech', icon: <Tv className="w-5 h-5" /> },
-  { name: 'Camping & Outdoor', label: 'Outdoor', icon: <Tent className="w-5 h-5" /> },
-  { name: 'Home & Appliances', label: 'Home', icon: <Coffee className="w-5 h-5" /> },
-  { name: 'Clothing & Fits', label: 'Fashion', icon: <Shirt className="w-5 h-5" /> },
-  { name: 'Books & Media', label: 'Books', icon: <BookOpen className="w-5 h-5" /> },
-  { name: 'Sports & Fitness', label: 'Sports', icon: <Dumbbell className="w-5 h-5" /> },
-  { name: 'Other', label: 'More', icon: <Sparkles className="w-5 h-5" /> },
+  { name: 'Tools & DIY', label: 'Tools', icon: <Wrench className="w-[18px] h-[18px]" />, tint: '#FFE58A' },
+  { name: 'Electronics & Tech', label: 'Tech', icon: <Tv className="w-[18px] h-[18px]" />, tint: '#A8D8FF' },
+  { name: 'Camping & Outdoor', label: 'Outdoor', icon: <Tent className="w-[18px] h-[18px]" />, tint: '#B8F2D0' },
+  { name: 'Home & Appliances', label: 'Home', icon: <Coffee className="w-[18px] h-[18px]" />, tint: '#FFCBA4' },
+  { name: 'Clothing & Fits', label: 'Fashion', icon: <Shirt className="w-[18px] h-[18px]" />, tint: '#FFC8DD' },
+  { name: 'Books & Media', label: 'Books', icon: <BookOpen className="w-[18px] h-[18px]" />, tint: '#CDB4FF' },
+  { name: 'Sports & Fitness', label: 'Sports', icon: <Dumbbell className="w-[18px] h-[18px]" />, tint: '#FFE58A' },
+  { name: 'Other', label: 'More', icon: <Sparkles className="w-[18px] h-[18px]" />, tint: '#B8F2D0' },
 ];
 
 interface CategoryTilesProps {
@@ -36,41 +38,38 @@ export const CategoryTiles: React.FC<CategoryTilesProps> = ({
   selectedCategory,
   onSelectCategory,
 }) => {
+  const chips: CategoryItem[] = [
+    { name: 'All', label: 'All', icon: <LayoutGrid className="w-[18px] h-[18px]" />, tint: '#FFFFFF' },
+    ...CATEGORIES,
+  ];
+
   return (
-    <div className="py-6">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-base sm:text-lg font-bold text-ink">
-          Categories
-        </h2>
-        {selectedCategory !== 'All' && (
-          <button
-            onClick={() => onSelectCategory('All')}
-            className="text-xs font-semibold text-brand hover:underline cursor-pointer"
-          >
-            Show All
-          </button>
-        )}
+    <div className="py-8">
+      <div className="section-head mb-6">
+        <span className="num">02</span>
+        <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">Browse by category</h2>
       </div>
 
-      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3">
-        {CATEGORIES.map((cat) => {
+      <div className="flex flex-wrap gap-2.5 sm:gap-3">
+        {chips.map((cat) => {
           const isSelected = selectedCategory === cat.name;
           return (
             <button
               key={cat.name}
-              onClick={() => onSelectCategory(isSelected ? 'All' : cat.name)}
-              className={`flex flex-col items-center justify-center p-3 sm:py-3.5 rounded-2xl text-center cursor-pointer transition-all border ${
-                isSelected
-                  ? 'bg-brand/10 border-brand text-brand ring-1 ring-brand/30 shadow-xs'
-                  : 'bg-surface border-divider hover:border-zinc-300 dark:hover:border-zinc-700 text-ink hover:text-brand shadow-xs'
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onSelectCategory(isSelected && cat.name !== 'All' ? 'All' : cat.name)}
+              className={`group inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-2xl border-2 border-[#1A1A1A] font-bold text-sm shadow-md press cursor-pointer ${
+                isSelected ? 'bg-[#1A1A1A] text-[#FFF8EF]' : 'bg-surface text-ink'
               }`}
             >
-              <div className={`mb-1.5 transition-colors ${isSelected ? 'text-brand' : 'text-ink-secondary group-hover:text-brand'}`}>
+              <span
+                className="w-8 h-8 rounded-xl border-2 border-[#1A1A1A] grid place-items-center text-[#1A1A1A] transition-transform group-hover:-rotate-12"
+                style={{ background: cat.tint }}
+              >
                 {cat.icon}
-              </div>
-              <span className="text-[11px] font-semibold leading-tight truncate max-w-full">
-                {cat.label}
               </span>
+              {cat.label}
             </button>
           );
         })}
