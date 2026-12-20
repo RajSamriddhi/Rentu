@@ -137,7 +137,7 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-150">
       
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-divider">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b-2 border-divider">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center shrink-0">
@@ -166,14 +166,14 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search your saved gear..."
-              className="w-full bg-surface border border-divider rounded-2xl pl-9.5 pr-4 py-2 text-xs font-semibold text-ink outline-none focus:border-brand shadow-xs"
+              className="w-full bg-surface border-2 border-divider rounded-2xl pl-9.5 pr-4 py-2 text-xs font-semibold text-ink outline-none focus:border-brand shadow-xs"
             />
           </div>
         )}
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 mt-6 overflow-x-auto scrollbar-none pb-2 border-b border-divider/60">
+      <div className="flex items-center gap-2 mt-6 overflow-x-auto scrollbar-none pb-2 border-b-2 border-divider/60">
         <button
           onClick={() => setActiveTab('all')}
           className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
@@ -235,7 +235,7 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
           </div>
         ) : totalSavedCount === 0 ? (
           /* Empty State */
-          <div className="py-20 text-center space-y-4 max-w-md mx-auto bg-surface border border-divider rounded-3xl p-8 shadow-xs">
+          <div className="py-20 text-center space-y-4 max-w-md mx-auto bg-surface border-2 border-divider rounded-3xl p-8 shadow-xs">
             <div className="w-16 h-16 rounded-3xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
               <Heart className="w-8 h-8 text-brand" />
             </div>
@@ -249,7 +249,7 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
               <button
                 type="button"
                 onClick={onExploreMarketplace}
-                className="btn-primary text-xs px-5 py-2.5 font-bold cursor-pointer w-full sm:w-auto flex items-center justify-center gap-1.5 shadow-pink"
+                className="btn-primary text-xs px-5 py-2.5 font-bold cursor-pointer w-full sm:w-auto flex items-center justify-center gap-1.5 shadow-md"
               >
                 <Compass className="w-4 h-4" />
                 <span>Explore Marketplace</span>
@@ -277,7 +277,7 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
                 </div>
 
                 {filteredItems.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-ink-secondary bg-surface rounded-2xl border border-divider">
+                  <div className="p-8 text-center text-xs text-ink-secondary bg-surface rounded-2xl border-2 border-divider">
                     No gear items match your search.
                   </div>
                 ) : (
@@ -305,7 +305,7 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
                 </div>
 
                 {filteredRequests.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-ink-secondary bg-surface rounded-2xl border border-divider">
+                  <div className="p-8 text-center text-xs text-ink-secondary bg-surface rounded-2xl border-2 border-divider">
                     No community wishes match your search.
                   </div>
                 ) : (
