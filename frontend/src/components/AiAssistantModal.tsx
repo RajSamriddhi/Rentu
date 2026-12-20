@@ -185,7 +185,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
             onClick={onOpen}
             id="rentu-ai-launcher-btn"
             aria-label="Open Rentu AI Assistant"
-            className="group relative bg-white dark:bg-[#181924] border-2 border-[#E11D74] hover:border-[#C2185B] p-1.5 pr-4 sm:pr-5 rounded-full shadow-pink hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer"
+            className="group relative bg-white dark:bg-[#181924] border-2 border-[#E11D74] hover:border-[#C2185B] p-1.5 pr-4 sm:pr-5 rounded-full shadow-md hover:scale-105 active:scale-95 transition-all flex items-center gap-2.5 cursor-pointer"
           >
             {/* Mascot Avatar with gentle floating bounce */}
             <div className="group-hover:animate-bounce">
@@ -210,14 +210,14 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
       {/* 2. Floating AI Assistant Chat Panel */}
       {isOpen && (
         <div 
-          className={`fixed z-50 transition-all duration-200 ease-out flex flex-col bg-surface border border-divider shadow-2xl overflow-hidden ${
+          className={`fixed z-50 transition-all duration-200 ease-out flex flex-col bg-surface border-2 border-divider shadow-2xl overflow-hidden ${
             isExpanded
               ? 'inset-2 sm:inset-6 rounded-3xl'
               : 'bottom-20 sm:bottom-6 right-3 sm:right-6 w-[calc(100vw-24px)] sm:w-[460px] h-[600px] sm:h-[660px] max-h-[85vh] rounded-3xl'
           }`}
         >
           {/* Header */}
-          <div className="px-4 sm:px-5 py-3.5 border-b border-divider bg-canvas/70 backdrop-blur-md flex items-center justify-between shrink-0">
+          <div className="px-4 sm:px-5 py-3.5 border-b-2 border-divider bg-canvas/70 backdrop-blur-md flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
               <CuteBotAvatar size="sm" expression={botExpression} showSparkle />
               
@@ -330,7 +330,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                       <button
                         key={i}
                         onClick={() => handleSendMessage(prompt)}
-                        className="text-left text-xs font-semibold px-3.5 py-2.5 rounded-2xl bg-surface hover:bg-surface-hover border border-divider hover:border-brand/40 text-ink transition-all cursor-pointer flex items-center justify-between group shadow-2xs"
+                        className="text-left text-xs font-semibold px-3.5 py-2.5 rounded-2xl bg-surface hover:bg-surface-hover border-2 border-divider hover:border-brand/40 text-ink transition-all cursor-pointer flex items-center justify-between group shadow-2xs"
                       >
                         <span>{prompt}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-ink-muted group-hover:text-brand group-hover:translate-x-0.5 transition-all" />
@@ -363,7 +363,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
                       className={`relative rounded-3xl px-4 py-3 text-xs leading-relaxed shadow-xs group ${
                         isUser
                           ? 'bg-[#E11D74] text-white rounded-br-xs font-medium'
-                          : 'bg-surface border border-divider text-ink rounded-bl-xs'
+                          : 'bg-surface border-2 border-divider text-ink rounded-bl-xs'
                       }`}
                     >
                       {isUser ? (
@@ -471,7 +471,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
           {/* Input Bar */}
           <form
             onSubmit={handleFormSubmit}
-            className="p-3 sm:p-4 border-t border-divider bg-surface flex items-center gap-2 shrink-0"
+            className="p-3 sm:p-4 border-t-2 border-divider bg-surface flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
@@ -485,7 +485,7 @@ export const AiAssistantModal: React.FC<AiAssistantModalProps> = ({
             <button
               type="submit"
               disabled={!inputValue.trim() || isLoading}
-              className="w-10 h-10 rounded-full bg-[#E11D74] hover:bg-[#C2185B] text-white flex items-center justify-center shrink-0 shadow-pink hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 transition-all cursor-pointer"
+              className="w-10 h-10 rounded-full bg-[#E11D74] hover:bg-[#C2185B] text-white flex items-center justify-center shrink-0 shadow-md hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 transition-all cursor-pointer"
               title="Send question"
             >
               <Send className="w-4 h-4 ml-0.5" />
