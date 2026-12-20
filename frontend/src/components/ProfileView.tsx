@@ -240,7 +240,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
   if (!user) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center animate-in fade-in">
-        <div className="bg-surface border border-divider rounded-3xl p-10 shadow-sm max-w-md mx-auto space-y-4">
+        <div className="bg-surface border-2 border-divider rounded-3xl p-10 shadow-sm max-w-md mx-auto space-y-4">
           <div className="w-16 h-16 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
             <Sparkles className="w-8 h-8" />
           </div>
@@ -251,7 +251,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           {onOpenAuth && (
             <button
               onClick={onOpenAuth}
-              className="btn-primary text-xs px-6 py-2.5 shadow-pink cursor-pointer mt-2"
+              className="btn-primary text-xs px-6 py-2.5 shadow-md cursor-pointer mt-2"
             >
               Sign In to Continue
             </button>
@@ -265,7 +265,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 animate-in fade-in duration-200">
 
       {/* Profile Header & Hero Card */}
-      <div className="bg-surface border border-divider rounded-3xl overflow-hidden shadow-sm transition-all">
+      <div className="bg-surface border-2 border-divider rounded-3xl overflow-hidden shadow-sm transition-all">
 
         {/* Panoramic Banner Area */}
         <div className="h-48 sm:h-64 lg:h-72 w-full relative bg-zinc-900 group overflow-hidden">
@@ -341,7 +341,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               <button
                 id="edit-profile-btn"
                 onClick={() => setIsEditModalOpen(true)}
-                className="bg-brand hover:bg-brand-hover text-white px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-pink inline-flex items-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="bg-brand hover:bg-brand-hover text-white px-4 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md inline-flex items-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 <span>Edit Profile</span>
@@ -467,7 +467,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </div>
 
         {/* Minimalist Professional Stats Bar */}
-        <div className="border-t border-divider grid grid-cols-2 sm:grid-cols-4 bg-canvas/30 divide-y sm:divide-y-0 sm:divide-x divide-divider">
+        <div className="border-t-2 border-divider grid grid-cols-2 sm:grid-cols-4 bg-canvas/30 divide-y sm:divide-y-0 sm:divide-x divide-divider">
           <div className="p-4 sm:p-5 text-center sm:text-left">
             <div className="text-xl sm:text-2xl font-black text-ink font-display">{myItems.length}</div>
             <div className="text-[11px] font-bold text-ink-secondary uppercase tracking-wider mt-0.5">Gear Listed</div>
@@ -582,7 +582,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {activeTab === 'listings' && (
           <div>
             {myItems.length === 0 ? (
-              <div className="py-16 px-6 text-center bg-surface border border-divider rounded-3xl shadow-xs max-w-2xl mx-auto space-y-4">
+              <div className="py-16 px-6 text-center bg-surface border-2 border-divider rounded-3xl shadow-xs max-w-2xl mx-auto space-y-4">
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand/20 via-pink-500/10 to-purple-500/10 text-brand flex items-center justify-center mx-auto shadow-inner">
                   <Package className="w-8 h-8" />
                 </div>
@@ -599,7 +599,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 <div className="pt-2">
                   <button
                     onClick={onOpenDropGear}
-                    className="btn-primary text-xs px-6 py-2.5 shadow-pink cursor-pointer inline-flex items-center gap-2"
+                    className="btn-primary text-xs px-6 py-2.5 shadow-md cursor-pointer inline-flex items-center gap-2"
                   >
                     <Plus className="w-4 h-4 stroke-[3]" />
                     <span>List Your First Item</span>
@@ -607,7 +607,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </div>
 
                 {/* 3 Perks Pill Tags */}
-                <div className="pt-6 border-t border-divider grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] font-bold text-ink-secondary">
+                <div className="pt-6 border-t-2 border-divider grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] font-bold text-ink-secondary">
                   <div className="flex items-center justify-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
                     <span>Verified Neighbors</span>
@@ -640,7 +640,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         {activeTab === 'requests' && (
           <div className="space-y-3">
             {myRequests.length === 0 ? (
-              <div className="py-16 px-6 text-center bg-surface border border-divider rounded-3xl shadow-xs max-w-2xl mx-auto space-y-4">
+              <div className="py-16 px-6 text-center bg-surface border-2 border-divider rounded-3xl shadow-xs max-w-2xl mx-auto space-y-4">
                 <div className="w-16 h-16 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
                   <Sparkles className="w-8 h-8" />
                 </div>
@@ -652,7 +652,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 </div>
                 <button
                   onClick={onOpenDropWish}
-                  className="btn-primary text-xs px-6 py-2.5 shadow-pink cursor-pointer inline-flex items-center gap-2 mt-2"
+                  className="btn-primary text-xs px-6 py-2.5 shadow-md cursor-pointer inline-flex items-center gap-2 mt-2"
                 >
                   <Plus className="w-4 h-4 stroke-[3]" />
                   <span>Post a Gear Request</span>
@@ -678,7 +678,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
           <div className="space-y-6 max-w-4xl mx-auto">
 
             {/* Header Trust Overview */}
-            <div className="bg-surface border border-divider rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="bg-surface border-2 border-divider rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-lg font-black text-ink font-display">Reviews & Community Trust</h3>
@@ -718,7 +718,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             {/* Three Distinct Review Ratings Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {/* Type 1: Gear Owner Rating */}
-              <div className="bg-surface border border-divider rounded-2xl p-4 sm:p-5 space-y-2 shadow-xs">
+              <div className="bg-surface border-2 border-divider rounded-2xl p-4 sm:p-5 space-y-2 shadow-xs">
                 <div className="flex items-center justify-between">
                   <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                     <Package className="w-5 h-5" />
@@ -743,7 +743,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </div>
 
               {/* Type 2: Renter Rating */}
-              <div className="bg-surface border border-divider rounded-2xl p-4 sm:p-5 space-y-2 shadow-xs">
+              <div className="bg-surface border-2 border-divider rounded-2xl p-4 sm:p-5 space-y-2 shadow-xs">
                 <div className="flex items-center justify-between">
                   <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                     <ShieldCheck className="w-5 h-5" />
@@ -768,7 +768,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
               </div>
 
               {/* Type 3: Free Community Lender Rating */}
-              <div className="bg-surface border border-divider rounded-2xl p-4 sm:p-5 space-y-2 shadow-xs">
+              <div className="bg-surface border-2 border-divider rounded-2xl p-4 sm:p-5 space-y-2 shadow-xs">
                 <div className="flex items-center justify-between">
                   <div className="w-9 h-9 rounded-xl bg-pink-500/10 text-brand flex items-center justify-center">
                     <Sparkles className="w-5 h-5" />
@@ -811,7 +811,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                 const completedBookings = myBookings.filter((b) => b.status === 'COMPLETED');
                 if (completedBookings.length === 0) {
                   return (
-                    <div className="p-6 bg-surface border border-divider rounded-2xl text-center space-y-1">
+                    <div className="p-6 bg-surface border-2 border-divider rounded-2xl text-center space-y-1">
                       <p className="text-xs font-bold text-ink">No completed rentals to review</p>
                       <p className="text-xs text-ink-secondary">
                         Once a rental return is verified, you have 3 days to exchange reviews with each other.
@@ -832,7 +832,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                   return (
                     <div
                       key={b.id}
-                      className="p-4 sm:p-5 bg-surface border border-divider rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
+                      className="p-4 sm:p-5 bg-surface border-2 border-divider rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
                     >
                       <div className="flex items-center gap-3.5">
                         <img
@@ -873,7 +873,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                             setReviewingBooking(b);
                           }}
                           disabled={!isWithin3Days}
-                          className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-pink disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="btn-primary text-xs px-4 py-2 font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-md disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           <Star className="w-3.5 h-3.5 fill-white text-white" />
                           <span>{hasReviewed ? 'Edit Review' : 'Write Review'}</span>
@@ -886,7 +886,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
             </div>
 
             {/* Section 2: Reviews People Have Given Me */}
-            <div className="space-y-4 pt-4 border-t border-divider">
+            <div className="space-y-4 pt-4 border-t-2 border-divider">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                 <div>
                   <h4 className="text-sm font-extrabold text-ink font-display flex items-center gap-2">
@@ -928,7 +928,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
 
                 if (displayedReviews.length === 0) {
                   return (
-                    <div className="p-8 text-center bg-surface border border-divider rounded-2xl space-y-2">
+                    <div className="p-8 text-center bg-surface border-2 border-divider rounded-2xl space-y-2">
                       <p className="text-xs font-bold text-ink">
                         {reviewTypeFilter === 'ALL'
                           ? 'No community reviews received yet'
@@ -948,7 +948,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
                       return (
                         <div
                           key={rev.id}
-                          className="p-4 sm:p-5 bg-surface border border-divider rounded-2xl space-y-2 shadow-xs"
+                          className="p-4 sm:p-5 bg-surface border-2 border-divider rounded-2xl space-y-2 shadow-xs"
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
