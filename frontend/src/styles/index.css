@@ -2,16 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Rentu — pastel neo-brutalist theme
+   cream canvas · ink outlines · hard offset shadows · pastel accents
+   ========================================================================== */
+
 :root,
 html {
-  --color-canvas: #FAFAFA;
+  --color-canvas: #FFF8EF;
   --color-surface: #FFFFFF;
-  --color-surface-hover: #F9FAFB;
-  --color-brand-soft: #FFF0F5;
-  --color-ink: #111827;
-  --color-ink-secondary: #6B7280;
-  --color-ink-muted: #9CA3AF;
-  --color-divider: #E5E7EB;
+  --color-surface-hover: #FFF1DF;
+  --color-brand-soft: #FFE3EE;
+  --color-ink: #1A1A1A;
+  --color-ink-secondary: #4A4A4A;
+  --color-ink-muted: #6B655D;
+  --color-divider: #1A1A1A;
+  --shadow-ink: #1A1A1A;
+
+  --pastel-pink: #FFC8DD;
+  --pastel-rose: #FF8FB8;
+  --pastel-lilac: #CDB4FF;
+  --pastel-mint: #B8F2D0;
+  --pastel-butter: #FFE58A;
+  --pastel-sky: #A8D8FF;
+  --pastel-peach: #FFCBA4;
 }
 
 :root.dark,
@@ -19,22 +33,23 @@ html.dark,
 body.dark,
 [data-theme="dark"],
 .dark {
-  --color-canvas: #0F1015 !important;
-  --color-surface: #171821 !important;
-  --color-surface-hover: #22232E !important;
-  --color-brand-soft: rgba(225, 29, 116, 0.16) !important;
-  --color-ink: #F9FAFB !important;
-  --color-ink-secondary: #9CA3AF !important;
-  --color-ink-muted: #6B7280 !important;
-  --color-divider: #262734 !important;
+  --color-canvas: #16151A !important;
+  --color-surface: #211F27 !important;
+  --color-surface-hover: #2B2932 !important;
+  --color-brand-soft: rgba(255, 143, 184, 0.16) !important;
+  --color-ink: #FFF8EF !important;
+  --color-ink-secondary: #CFC8BE !important;
+  --color-ink-muted: #A39C92 !important;
+  --color-divider: #4A4753 !important;
+  --shadow-ink: #000000 !important;
 }
 
 @layer base {
   html.dark,
   body.dark,
   .dark {
-    background-color: #0F1015;
-    color: #F9FAFB;
+    background-color: #16151A;
+    color: #FFF8EF;
   }
 
   html, body {
@@ -46,10 +61,25 @@ body.dark,
   body {
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    font-family: 'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.2s ease, color 0.2s ease;
     touch-action: manipulation;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--pastel-butter);
+    color: #1A1A1A;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
   }
 
   /* Prevent annoying auto-zoom on mobile iOS Safari when focusing form inputs */
@@ -80,62 +110,137 @@ body.dark,
   scrollbar-width: none;
 }
 
-/* Primary Hot Pink CTA Button matching design */
+/* ---------- Buttons ---------- */
+
+/* Primary: pastel pink, ink outline, hard shadow that "presses" */
 .btn-primary {
-  background-color: #E11D74;
-  color: #ffffff;
+  background-color: var(--pastel-rose);
+  color: #1A1A1A !important;
   font-weight: 700;
-  border-radius: 9999px;
+  border-radius: 1rem;
+  border: 2px solid #1A1A1A;
   padding: 0.625rem 1.25rem;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 10px rgba(225, 29, 116, 0.25);
+  box-shadow: 4px 4px 0 0 #1A1A1A;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
 }
-
 .btn-primary:hover {
-  background-color: #C2185B;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(225, 29, 116, 0.35);
+  background-color: #FF7AAA;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 #1A1A1A;
 }
-
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 0 #1A1A1A;
+}
+.btn-primary:disabled {
+  opacity: .55;
+  transform: none;
+  box-shadow: 2px 2px 0 0 #1A1A1A;
 }
 
-/* Secondary Button */
+/* Ink: solid dark CTA */
+.btn-ink {
+  background-color: #1A1A1A;
+  color: #FFF8EF;
+  font-weight: 700;
+  border-radius: 1rem;
+  border: 2px solid #1A1A1A;
+  padding: 0.75rem 1.375rem;
+  box-shadow: 4px 4px 0 0 var(--pastel-rose);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-ink:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--pastel-rose); }
+.btn-ink:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--pastel-rose); }
+
+/* Secondary: white, ink outline */
 .btn-secondary {
   background-color: var(--color-surface);
   color: var(--color-ink);
-  font-weight: 600;
-  border-radius: 9999px;
-  border: 1px solid var(--color-divider);
+  font-weight: 700;
+  border-radius: 1rem;
+  border: 2px solid var(--color-divider);
   padding: 0.625rem 1.25rem;
-  transition: all 0.15s ease;
+  box-shadow: 3px 3px 0 0 var(--shadow-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
 }
-
 .btn-secondary:hover {
   background-color: var(--color-surface-hover);
-  border-color: #6B7280;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 0 var(--shadow-ink);
 }
+.btn-secondary:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--shadow-ink); }
 
-/* Clean Card */
+/* Generic "press" behaviour for any brutal element */
+.press { transition: transform .12s ease, box-shadow .12s ease; }
+.press:hover { transform: translate(-2px, -2px); }
+.press:active { transform: translate(2px, 2px); }
+
+/* ---------- Cards & surfaces ---------- */
+
 .clean-card {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-divider);
-  border-radius: 1.25rem;
-  transition: all 0.2s ease;
+  border: 2px solid var(--color-divider);
+  border-radius: 1.5rem;
+  box-shadow: 4px 4px 0 0 var(--shadow-ink);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.clean-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 7px 0 0 var(--shadow-ink);
 }
 
-.clean-card:hover {
-  border-color: #6B7280;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+.brutal-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-divider);
+  border-radius: 1.5rem;
+  box-shadow: 5px 5px 0 0 var(--shadow-ink);
+}
+
+.lift { transition: transform .18s ease; }
+.lift:hover { transform: translateY(-4px) rotate(-0.6deg); }
+
+/* Pastel tile backgrounds (always ink text, also in dark mode) */
+.tile-pink   { background: var(--pastel-pink);   color: #1A1A1A; }
+.tile-rose   { background: var(--pastel-rose);   color: #1A1A1A; }
+.tile-lilac  { background: var(--pastel-lilac);  color: #1A1A1A; }
+.tile-mint   { background: var(--pastel-mint);   color: #1A1A1A; }
+.tile-butter { background: var(--pastel-butter); color: #1A1A1A; }
+.tile-sky    { background: var(--pastel-sky);    color: #1A1A1A; }
+.tile-peach  { background: var(--pastel-peach);  color: #1A1A1A; }
+
+.ink-border { border: 2px solid #1A1A1A; }
+
+/* Numbered Swiss-style section heading */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 2px solid var(--color-divider);
+  padding-bottom: .875rem;
+}
+.section-head .num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.eyebrow {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 
 /* Sticker badges */
@@ -145,25 +250,41 @@ body.dark,
   gap: 0.375rem;
   font-weight: 800;
   font-size: 0.6875rem;
-  letter-spacing: 0.025em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.25rem 0.625rem;
   border-radius: 9999px;
-  border: 1px solid var(--color-divider);
+  border: 2px solid var(--color-divider);
 }
+
+/* Form fields get the same outline language */
+.field {
+  background: var(--color-canvas);
+  border: 2px solid var(--color-divider);
+  border-radius: .875rem;
+  padding: .75rem .875rem;
+  color: var(--color-ink);
+  transition: box-shadow .15s ease;
+}
+.field:focus { outline: none; box-shadow: 4px 4px 0 0 var(--shadow-ink); }
 
 /* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-divider);
+  background: var(--color-ink-muted);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #6B7280;
+  background: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press, .lift, .clean-card, .btn-primary, .btn-ink, .btn-secondary { transition: none; }
+  .press:hover, .lift:hover, .clean-card:hover, .btn-primary:hover, .btn-ink:hover, .btn-secondary:hover { transform: none; }
 }
