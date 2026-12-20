@@ -687,7 +687,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header 
-      className="sticky top-0 z-50 bg-white/95 dark:bg-[#111218]/95 backdrop-blur-md border-b border-divider transition-colors header-safe"
+      className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-md border-b-2 border-divider transition-colors header-safe"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
@@ -700,17 +700,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 group text-left cursor-pointer focus:outline-none"
               title="Rentu⁺ Home"
             >
-              <span className="font-extrabold text-2xl sm:text-3xl tracking-tight text-ink font-display">
-                Rentu<sup className="text-brand font-black text-lg">⁺</sup>
+              <span className="font-extrabold text-2xl sm:text-3xl tracking-tight text-ink font-display flex items-start gap-0.5">
+                Rentu<svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 mt-1"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#E11D74" /></svg>
               </span>
             </button>
 
             {/* Nav links: Marketplace, Bookings, Community */}
-            <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-bold">
+            <nav className="hidden md:flex items-center gap-1.5 text-[15px] font-semibold">
               <button
                 onClick={() => setActiveTab('explore')}
-                className={`transition-colors cursor-pointer ${
-                  activeTab === 'explore' || activeTab === 'requests' ? 'text-brand' : 'text-ink-secondary hover:text-ink'
+                className={`px-3.5 py-2 rounded-full transition-colors cursor-pointer ${
+                  activeTab === 'explore' || activeTab === 'requests' ? 'bg-[#1A1A1A] text-[#FFF8EF] dark:bg-[#FFF8EF] dark:text-[#1A1A1A]' : 'text-ink hover:bg-surface'
                 }`}
               >
                 Marketplace
@@ -724,8 +724,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setActiveTab('bookings');
                   }
                 }}
-                className={`transition-colors cursor-pointer flex items-center gap-1.5 ${
-                  activeTab === 'bookings' ? 'text-brand' : 'text-ink-secondary hover:text-ink'
+                className={`px-3.5 py-2 rounded-full transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  activeTab === 'bookings' ? 'bg-[#1A1A1A] text-[#FFF8EF] dark:bg-[#FFF8EF] dark:text-[#1A1A1A]' : 'text-ink hover:bg-surface'
                 }`}
                 title="View your gear rental bookings and handoffs"
               >
@@ -735,8 +735,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <button
                 onClick={() => setActiveTab('community')}
-                className={`transition-colors cursor-pointer ${
-                  activeTab === 'community' ? 'text-brand' : 'text-ink-secondary hover:text-ink'
+                className={`px-3.5 py-2 rounded-full transition-colors cursor-pointer ${
+                  activeTab === 'community' ? 'bg-[#1A1A1A] text-[#FFF8EF] dark:bg-[#FFF8EF] dark:text-[#1A1A1A]' : 'text-ink hover:bg-surface'
                 }`}
               >
                 Community
@@ -752,7 +752,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setShowUserDropdown(false);
                 onSearch(); 
               }}
-              className="relative flex items-center bg-canvas border border-divider hover:border-zinc-300 dark:hover:border-zinc-600 rounded-full px-3.5 py-2 transition-all focus-within:border-brand focus-within:bg-surface shadow-xs"
+              className="relative flex items-center bg-surface border-2 border-divider rounded-2xl px-3.5 py-2 transition-all focus-within:shadow-md"
             >
               <Search className="w-4 h-4 text-ink-muted mr-2 shrink-0" />
               <input
@@ -959,8 +959,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
 
                   {showNotifications && (
-                    <div className="fixed sm:absolute right-2 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-1rem)] sm:w-96 max-w-sm sm:max-w-md bg-surface border border-divider rounded-2xl shadow-2xl overflow-hidden z-50 text-xs animate-in fade-in zoom-in-95 duration-150">
-                      <div className="px-4 py-3 border-b border-divider flex items-center justify-between bg-canvas/40">
+                    <div className="fixed sm:absolute right-2 sm:right-0 top-16 sm:top-full mt-2 w-[calc(100vw-1rem)] sm:w-96 max-w-sm sm:max-w-md bg-surface border-2 border-divider rounded-2xl shadow-2xl overflow-hidden z-50 text-xs animate-in fade-in zoom-in-95 duration-150">
+                      <div className="px-4 py-3 border-b-2 border-divider flex items-center justify-between bg-canvas/40">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-ink text-sm">Notifications</span>
                           {notifications.length > 0 && (
@@ -1080,7 +1080,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                             {/* Show More Notifications Button */}
                             {(notifications.length > visibleLimit || hasMoreServer) && (
-                              <div className="p-3 text-center bg-canvas/40 border-t border-divider">
+                              <div className="p-3 text-center bg-canvas/40 border-t-2 border-divider">
                                 <button
                                   type="button"
                                   onClick={handleShowMore}
@@ -1162,7 +1162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     id="post-menu-btn"
                     onClick={() => setShowPostMenu(!showPostMenu)}
-                    className="btn-primary text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 cursor-pointer shadow-pink inline-flex items-center gap-1"
+                    className="btn-primary text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 cursor-pointer shadow-md inline-flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[3]" />
                     <span>Post</span>
@@ -1170,7 +1170,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
 
                   {showPostMenu && (
-                    <div className="absolute right-0 mt-2 w-60 bg-surface border border-divider rounded-2xl shadow-xl p-2 z-50 animate-in fade-in zoom-in-95 duration-100 text-xs text-ink">
+                    <div className="absolute right-0 mt-2 w-60 bg-surface border-2 border-divider rounded-2xl shadow-xl p-2 z-50 animate-in fade-in zoom-in-95 duration-100 text-xs text-ink">
                       <button
                         onClick={() => { setShowPostMenu(false); onOpenDropGear(); }}
                         className="w-full text-left p-2.5 rounded-xl hover:bg-canvas transition-colors flex items-center gap-2.5 font-bold text-ink cursor-pointer"
@@ -1260,7 +1260,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
                       </div>
 
-                      <div className="border-b border-divider/60 my-1.5" />
+                      <div className="border-b-2 border-divider/60 my-1.5" />
 
                       {/* 1. My Profile & Listings */}
                       <button
@@ -1328,7 +1328,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <span>Help & Support</span>
                       </button>
 
-                      <div className="border-b border-divider/60 my-1.5" />
+                      <div className="border-b-2 border-divider/60 my-1.5" />
 
                       {/* 4. Sign Out */}
                       <button
@@ -1354,22 +1354,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className="px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-bold text-ink hover:text-brand transition-colors cursor-pointer rounded-full hover:bg-canvas flex items-center gap-1.5"
                   title="Help & Community Support"
                 >
-                  <HelpCircle className="w-4 h-4 text-brand" />
+                  <HelpCircle className="w-4 h-4" />
                   <span className="hidden sm:inline">Help</span>
                 </button>
                 <button
                   id="navbar-login-btn"
                   onClick={() => onOpenAuth('login')}
-                  className="px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs font-bold text-ink hover:text-brand transition-colors cursor-pointer rounded-full hover:bg-canvas"
+                  className="hidden sm:block px-3 sm:px-3.5 py-1.5 sm:py-2 text-sm font-bold text-ink hover:underline underline-offset-4 transition-colors cursor-pointer rounded-full"
                 >
-                  Log In
+                  Log in
                 </button>
                 <button
                   id="navbar-signup-btn"
                   onClick={() => onOpenAuth('signup')}
-                  className="btn-primary text-xs px-3.5 sm:px-4 py-1.5 sm:py-2 cursor-pointer shadow-pink font-bold"
+                  className="btn-primary text-xs sm:text-sm !px-3 sm:!px-4 !py-1.5 sm:!py-2 !shadow-sm cursor-pointer font-bold"
                 >
-                  Sign Up
+                  Sign up
                 </button>
               </div>
             )}
@@ -1396,7 +1396,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Search Input Dropdown */}
         {showMobileSearch && (
-          <div ref={mobileSearchBoxRef} className="lg:hidden pb-3 pt-1 animate-in slide-in-from-top-2 duration-150 border-t border-divider/40 mt-1 relative">
+          <div ref={mobileSearchBoxRef} className="lg:hidden pb-3 pt-1 animate-in slide-in-from-top-2 duration-150 border-t-2 border-divider/40 mt-1 relative">
             <form 
               onSubmit={(e) => { 
                 e.preventDefault(); 
@@ -1679,7 +1679,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {latestToast && (
         <div 
           onClick={() => handleNotificationClick(latestToast)}
-          className="fixed top-20 right-4 sm:right-8 z-50 max-w-sm w-full bg-surface/95 backdrop-blur-md border border-divider shadow-2xl rounded-2xl p-3 flex items-center gap-3 cursor-pointer animate-in slide-in-from-top-4 duration-200 hover:scale-[1.01] transition-transform"
+          className="fixed top-20 right-4 sm:right-8 z-50 max-w-sm w-full bg-surface/95 backdrop-blur-md border-2 border-divider shadow-2xl rounded-2xl p-3 flex items-center gap-3 cursor-pointer animate-in slide-in-from-top-4 duration-200 hover:scale-[1.01] transition-transform"
         >
           <div className="relative shrink-0">
             {latestToast.sender_avatar ? (
