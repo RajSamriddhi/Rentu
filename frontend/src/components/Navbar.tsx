@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import { RentuWordmark } from './RentuWordmark';
 import { 
   Plus, 
   MapPin, 
@@ -700,9 +701,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center gap-1.5 group text-left cursor-pointer focus:outline-none"
               title="Rentu⁺ Home"
             >
-              <span className="font-extrabold text-2xl sm:text-3xl tracking-tight text-ink font-display flex items-start gap-0.5">
-                Rentu<svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 mt-1"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#E11D74" /></svg>
-              </span>
+              <RentuWordmark className="h-9 sm:h-11 w-auto transition-transform group-hover:-rotate-2 group-hover:scale-[1.03]" />
             </button>
 
             {/* Nav links: Marketplace, Bookings, Community */}
@@ -1522,9 +1521,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Drawer Top Header: Brand Logo & Close Button */}
               <div className="px-5 pt-2 pb-3 flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-2xl tracking-tight text-[#111827] dark:text-white font-display">
-                    Rentu<sup className="text-brand font-black text-base">⁺</sup>
-                  </span>
+                  <RentuWordmark className="h-9 w-auto" />
                 </div>
                 <button
                   type="button"
