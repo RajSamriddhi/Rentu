@@ -649,7 +649,7 @@ export const HustleHub: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-150">
       
-      <div className="bg-surface border border-divider rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-12 min-h-[650px]">
+      <div className="bg-surface border-2 border-divider rounded-3xl overflow-hidden shadow-sm grid grid-cols-1 md:grid-cols-12 min-h-[650px]">
         
         {/* Left Sidebar (3 cols) */}
         <aside className="md:col-span-3 border-r border-divider p-5 bg-canvas/40 space-y-6">
@@ -685,7 +685,7 @@ export const HustleHub: React.FC = () => {
             })}
           </nav>
 
-          <div className="pt-4 border-t border-divider/60 px-3 space-y-1">
+          <div className="pt-4 border-t-2 border-divider/60 px-3 space-y-1">
             <span className="text-[10px] uppercase font-black text-ink-muted tracking-wider block">Authorized Admin</span>
             <span className="text-xs font-bold text-ink truncate block">{user?.email}</span>
             <span className="text-[10px] text-emerald-500 font-bold flex items-center gap-1">
@@ -701,7 +701,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 1: OVERVIEW */}
           {activeSidebar === 'Overview' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display">
                     Community Overview
@@ -716,7 +716,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {overviewError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -782,7 +782,7 @@ export const HustleHub: React.FC = () => {
 
               {/* Top 4 Metrics Cards */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                   <div className="text-xs font-semibold text-ink-secondary">Total Users</div>
                   {isLoading ? (
                     <div className="h-8 w-16 bg-zinc-200 dark:bg-zinc-800 rounded-md animate-pulse my-1" />
@@ -794,7 +794,7 @@ export const HustleHub: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                   <div className="text-xs font-semibold text-ink-secondary">Active Lenders</div>
                   {isLoading ? (
                     <div className="h-8 w-16 bg-zinc-200 dark:bg-zinc-800 rounded-md animate-pulse my-1" />
@@ -806,7 +806,7 @@ export const HustleHub: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                   <div className="text-xs font-semibold text-ink-secondary">Active Borrowers</div>
                   {isLoading ? (
                     <div className="h-8 w-16 bg-zinc-200 dark:bg-zinc-800 rounded-md animate-pulse my-1" />
@@ -818,7 +818,7 @@ export const HustleHub: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                   <div className="text-xs font-semibold text-ink-secondary">Rental Value Handled</div>
                   {isLoading ? (
                     <div className="h-8 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-md animate-pulse my-1" />
@@ -844,7 +844,7 @@ export const HustleHub: React.FC = () => {
 
               {/* 2-Column Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-                <div className="bg-canvas border border-divider rounded-2xl p-5 space-y-4">
+                <div className="bg-canvas border-2 border-divider rounded-2xl p-5 space-y-4">
                   <h4 className="text-sm font-extrabold text-ink">Most Active Categories</h4>
                   {categories.length === 0 ? (
                     <div className="py-8 text-center text-xs text-ink-secondary font-medium">
@@ -874,7 +874,7 @@ export const HustleHub: React.FC = () => {
                   )}
                 </div>
 
-                <div className="bg-canvas border border-divider rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+                <div className="bg-canvas border-2 border-divider rounded-2xl p-5 space-y-4 flex flex-col justify-between">
                   <h4 className="text-sm font-extrabold text-ink">Users by Locality</h4>
                   {localities.length === 0 ? (
                     <div className="py-8 text-center text-xs text-ink-secondary font-medium">
@@ -904,7 +904,7 @@ export const HustleHub: React.FC = () => {
                     </div>
                   )}
 
-                  <div className="text-[11px] text-ink-secondary text-center pt-2 border-t border-divider">
+                  <div className="text-[11px] text-ink-secondary text-center pt-2 border-t-2 border-divider">
                     Verified community statistics from live database.
                   </div>
                 </div>
@@ -917,7 +917,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 2: CONCERNS & FEEDBACK */}
           {activeSidebar === 'Concerns & Feedback' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display flex items-center gap-2">
                     <span>Community Concerns & Feedback</span>
@@ -940,7 +940,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border border-divider text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border-2 border-divider text-xs">
                 <div className="flex items-center gap-1.5">
                   <span className="font-bold text-ink mr-1">Type:</span>
                   {(['ALL', 'CONCERN', 'FEEDBACK'] as const).map(t => (
@@ -979,7 +979,7 @@ export const HustleHub: React.FC = () => {
                   <span>Loading support tickets...</span>
                 </div>
               ) : ticketsError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -995,7 +995,7 @@ export const HustleHub: React.FC = () => {
                   </button>
                 </div>
               ) : supportTickets.length === 0 ? (
-                <div className="py-20 text-center space-y-2 bg-canvas rounded-2xl border border-divider">
+                <div className="py-20 text-center space-y-2 bg-canvas rounded-2xl border-2 border-divider">
                   <div className="w-12 h-12 rounded-full bg-surface border border-divider flex items-center justify-center mx-auto text-emerald-500">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
@@ -1011,7 +1011,7 @@ export const HustleHub: React.FC = () => {
                     return (
                       <div
                         key={ticket.id}
-                        className="p-5 rounded-2xl bg-canvas border border-divider space-y-3.5 transition-all hover:border-divider/80"
+                        className="p-5 rounded-2xl bg-canvas border-2 border-divider space-y-3.5 transition-all hover:border-divider/80"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -1082,7 +1082,7 @@ export const HustleHub: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="pt-2 border-t border-divider flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                        <div className="pt-2 border-t-2 border-divider flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                           <div className="flex-1 flex items-center gap-2">
                             <input
                               type="text"
@@ -1108,7 +1108,7 @@ export const HustleHub: React.FC = () => {
                               <button
                                 disabled={isUpdating}
                                 onClick={() => handleUpdateTicket(ticket.id, 'RESOLVED')}
-                                className="btn-primary text-xs px-4 py-1.5 shadow-pink font-bold inline-flex items-center gap-1 cursor-pointer"
+                                className="btn-primary text-xs px-4 py-1.5 shadow-md font-bold inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                 <span>{ticket.user_id ? 'Resolve & Notify User' : 'Resolve Ticket (Guest)'}</span>
@@ -1135,7 +1135,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 3: USERS */}
           {activeSidebar === 'Users' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display flex items-center gap-2">
                     <span>Registered Community Members</span>
@@ -1174,7 +1174,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border border-divider">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border-2 border-divider">
                 <div className="relative flex-1">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-ink-muted" />
                   <input
@@ -1211,7 +1211,7 @@ export const HustleHub: React.FC = () => {
                   <span>Loading community members...</span>
                 </div>
               ) : usersError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -1227,9 +1227,9 @@ export const HustleHub: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-divider bg-canvas">
+                <div className="overflow-x-auto rounded-2xl border-2 border-divider bg-canvas">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-surface/80 border-b border-divider text-ink font-black uppercase text-[10px] tracking-wider">
+                    <thead className="bg-surface/80 border-b-2 border-divider text-ink font-black uppercase text-[10px] tracking-wider">
                       <tr>
                         <th className="p-3.5">User</th>
                         <th className="p-3.5">Locality</th>
@@ -1367,8 +1367,8 @@ export const HustleHub: React.FC = () => {
               {/* Blacklist User Modal */}
               {(blacklistModalUser || isManualBlacklistOpen) && (
                 <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-                  <div className="bg-canvas border border-divider rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-150">
-                    <div className="p-5 border-b border-divider flex items-center justify-between">
+                  <div className="bg-canvas border-2 border-divider rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-150">
+                    <div className="p-5 border-b-2 border-divider flex items-center justify-between">
                       <div className="flex items-center gap-2 text-rose-500 font-bold text-base">
                         <Ban className="w-5 h-5" />
                         <span>Blacklist User / Email</span>
@@ -1462,7 +1462,7 @@ export const HustleHub: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="p-4 bg-surface/50 border-t border-divider flex items-center justify-end gap-2">
+                    <div className="p-4 bg-surface/50 border-t-2 border-divider flex items-center justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -1492,7 +1492,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 4: LISTINGS */}
           {activeSidebar === 'Listings' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display flex items-center gap-2">
                     <span>Gear Listings Management</span>
@@ -1515,7 +1515,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-col gap-3 bg-canvas p-3.5 rounded-2xl border border-divider">
+              <div className="flex flex-col gap-3 bg-canvas p-3.5 rounded-2xl border-2 border-divider">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <div className="relative flex-1">
                     <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-ink-muted" />
@@ -1545,7 +1545,7 @@ export const HustleHub: React.FC = () => {
                 </div>
 
                 {/* Approval Filter Bar */}
-                <div className="pt-2.5 border-t border-divider flex items-center gap-1.5 text-xs flex-wrap">
+                <div className="pt-2.5 border-t-2 border-divider flex items-center gap-1.5 text-xs flex-wrap">
                   <span className="font-bold text-ink mr-1 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-brand" />
                     <span>Approval:</span>
@@ -1583,7 +1583,7 @@ export const HustleHub: React.FC = () => {
                   <span>Loading listings...</span>
                 </div>
               ) : listingsError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -1599,9 +1599,9 @@ export const HustleHub: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-divider bg-canvas">
+                <div className="overflow-x-auto rounded-2xl border-2 border-divider bg-canvas">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-surface/80 border-b border-divider text-ink font-black uppercase text-[10px] tracking-wider">
+                    <thead className="bg-surface/80 border-b-2 border-divider text-ink font-black uppercase text-[10px] tracking-wider">
                       <tr>
                         <th className="p-3.5">Gear Item</th>
                         <th className="p-3.5">Category</th>
@@ -1745,7 +1745,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 5: REQUESTS */}
           {activeSidebar === 'Requests' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display flex items-center gap-2">
                     <span>Community Gear Wishes & Requests</span>
@@ -1768,7 +1768,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-col gap-3 bg-canvas p-3.5 rounded-2xl border border-divider">
+              <div className="flex flex-col gap-3 bg-canvas p-3.5 rounded-2xl border-2 border-divider">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <div className="relative flex-1">
                     <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-ink-muted" />
@@ -1798,7 +1798,7 @@ export const HustleHub: React.FC = () => {
                 </div>
 
                 {/* Approval Filter Bar */}
-                <div className="pt-2.5 border-t border-divider flex items-center gap-1.5 text-xs flex-wrap">
+                <div className="pt-2.5 border-t-2 border-divider flex items-center gap-1.5 text-xs flex-wrap">
                   <span className="font-bold text-ink mr-1 flex items-center gap-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-brand" />
                     <span>Approval:</span>
@@ -1836,7 +1836,7 @@ export const HustleHub: React.FC = () => {
                   <span>Loading community wishes...</span>
                 </div>
               ) : requestsError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -1852,9 +1852,9 @@ export const HustleHub: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-divider bg-canvas">
+                <div className="overflow-x-auto rounded-2xl border-2 border-divider bg-canvas">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-surface/80 border-b border-divider text-ink font-black uppercase text-[10px] tracking-wider">
+                    <thead className="bg-surface/80 border-b-2 border-divider text-ink font-black uppercase text-[10px] tracking-wider">
                       <tr>
                         <th className="p-3.5">Wish / Gear</th>
                         <th className="p-3.5">Category</th>
@@ -1979,7 +1979,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 6: BOOKINGS */}
           {activeSidebar === 'Bookings' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display flex items-center gap-2">
                     <span>Rental Transactions & Handoffs</span>
@@ -2002,7 +2002,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {/* Filters */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border border-divider">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border-2 border-divider">
                 <div className="relative flex-1">
                   <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-ink-muted" />
                   <input
@@ -2037,7 +2037,7 @@ export const HustleHub: React.FC = () => {
                   <span>Loading bookings...</span>
                 </div>
               ) : bookingsError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -2053,9 +2053,9 @@ export const HustleHub: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-divider bg-canvas">
+                <div className="overflow-x-auto rounded-2xl border-2 border-divider bg-canvas">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-surface/80 border-b border-divider text-ink font-black uppercase text-[10px] tracking-wider">
+                    <thead className="bg-surface/80 border-b-2 border-divider text-ink font-black uppercase text-[10px] tracking-wider">
                       <tr>
                         <th className="p-3.5">Item</th>
                         <th className="p-3.5">Borrower → Lender</th>
@@ -2136,7 +2136,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 7: ANALYTICS */}
           {activeSidebar === 'Analytics' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display">
                     Performance & Marketplace Analytics
@@ -2154,7 +2154,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {overviewError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -2173,25 +2173,25 @@ export const HustleHub: React.FC = () => {
                 <>
                   {/* KPI Grid */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Gross Volume</span>
                       <div className="text-2xl font-black text-brand font-display">₹{totalVolume.toLocaleString('en-IN')}</div>
                       <span className="text-[10px] text-emerald-500 font-bold">100% Peer Commission-Free</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Handoff Success</span>
                       <div className="text-2xl font-black text-ink font-display">{pulse?.handoff_success_rate ?? 100}%</div>
                       <span className="text-[10px] text-ink-muted">{pulse?.reported_disputes ?? 0} Reported Disputes</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Avg Daily Rate</span>
                       <div className="text-2xl font-black text-ink font-display">₹{pulse?.avg_daily_rate ?? 0}</div>
                       <span className="text-[10px] text-ink-muted">Across All Categories</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Community Trust Avg</span>
                       <div className="text-2xl font-black text-emerald-500 font-display">{pulse?.avg_trust_score ?? 90}%</div>
                       <span className="text-[10px] text-ink-muted">Verified Neighbors</span>
@@ -2199,7 +2199,7 @@ export const HustleHub: React.FC = () => {
                   </div>
 
                   {/* Top Lenders Leaderboard */}
-                  <div className="bg-canvas border border-divider rounded-2xl p-5 space-y-4">
+                  <div className="bg-canvas border-2 border-divider rounded-2xl p-5 space-y-4">
                     <h3 className="text-sm font-extrabold text-ink flex items-center justify-between">
                       <span>Top Gear Champions (Lender Supply Leaders)</span>
                       <span className="text-[11px] text-brand font-bold">Top Verified</span>
@@ -2237,7 +2237,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 8: LOCALITY */}
           {activeSidebar === 'Locality' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display flex items-center gap-2">
                     <span>Locality & Geo-Zone Registry</span>
@@ -2260,7 +2260,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {/* Add Zone Form */}
-              <form onSubmit={handleAddLocalitySubmit} className="p-4 rounded-2xl bg-canvas border border-divider space-y-3">
+              <form onSubmit={handleAddLocalitySubmit} className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                 <h3 className="text-xs font-black text-ink uppercase tracking-wider flex items-center gap-1.5">
                   <Plus className="w-3.5 h-3.5 text-brand" />
                   <span>Register New Community Neighborhood</span>
@@ -2317,7 +2317,7 @@ export const HustleHub: React.FC = () => {
                     <button
                       type="submit"
                       disabled={isAddingLocality}
-                      className="w-full btn-primary py-2 px-3 text-xs font-bold rounded-xl shadow-pink cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full btn-primary py-2 px-3 text-xs font-bold rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {isAddingLocality ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2339,7 +2339,7 @@ export const HustleHub: React.FC = () => {
                   <span>Loading localities...</span>
                 </div>
               ) : localitiesError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -2355,9 +2355,9 @@ export const HustleHub: React.FC = () => {
                   </button>
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-divider bg-canvas">
+                <div className="overflow-x-auto rounded-2xl border-2 border-divider bg-canvas">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-surface/80 border-b border-divider text-ink font-black uppercase text-[10px] tracking-wider">
+                    <thead className="bg-surface/80 border-b-2 border-divider text-ink font-black uppercase text-[10px] tracking-wider">
                       <tr>
                         <th className="p-3.5">Pincode</th>
                         <th className="p-3.5">Locality / Neighborhood</th>
@@ -2396,7 +2396,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 9: REPORTS */}
           {activeSidebar === 'Reports' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display">
                     Platform Reports & Data Export
@@ -2414,7 +2414,7 @@ export const HustleHub: React.FC = () => {
               </div>
 
               {reportsError ? (
-                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border border-divider p-6">
+                <div className="py-16 text-center space-y-3 bg-canvas rounded-2xl border-2 border-divider p-6">
                   <div className="w-12 h-12 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
                     <AlertCircle className="w-6 h-6" />
                   </div>
@@ -2433,7 +2433,7 @@ export const HustleHub: React.FC = () => {
                 <>
                   {/* Health Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Database Status</span>
                       <div className={`text-xl font-black font-display flex items-center gap-1.5 ${
                         adminReports?.server_health?.database_connected && !reportsError ? 'text-emerald-500' : 'text-red-500'
@@ -2448,7 +2448,7 @@ export const HustleHub: React.FC = () => {
                       <span className="text-[10px] text-ink-muted">3NF Schema Relational Integrity</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Server Uptime</span>
                       <div className="text-xl font-black text-ink font-display">
                         {reportsError || !adminReports?.server_health?.uptime_seconds
@@ -2462,7 +2462,7 @@ export const HustleHub: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-1">
+                    <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-1">
                       <span className="text-[11px] font-bold text-ink-secondary">Tickets Resolved</span>
                       <div className="text-xl font-black text-ink font-display">
                         {adminReports?.stats?.resolved_support_tickets || 0} / {adminReports?.stats?.total_support_tickets || 0}
@@ -2472,7 +2472,7 @@ export const HustleHub: React.FC = () => {
                   </div>
 
                   {/* Data Export Cards */}
-                  <div className="bg-canvas border border-divider rounded-2xl p-5 space-y-4">
+                  <div className="bg-canvas border-2 border-divider rounded-2xl p-5 space-y-4">
                     <div>
                       <h3 className="text-sm font-extrabold text-ink">Export Live Platform Data (CSV)</h3>
                       <p className="text-xs text-ink-secondary">Single-click export of platform tables for offline auditing and reporting.</p>
@@ -2530,7 +2530,7 @@ export const HustleHub: React.FC = () => {
           {/* TAB 10: SETTINGS */}
           {activeSidebar === 'Settings' && (
             <div className="space-y-6 animate-in fade-in duration-150">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-divider">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b-2 border-divider">
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight font-display">
                     Platform & Security Settings
@@ -2541,7 +2541,7 @@ export const HustleHub: React.FC = () => {
 
               <div className="space-y-4">
                 {/* Authorized Admins Card */}
-                <div className="p-5 rounded-2xl bg-canvas border border-divider space-y-3">
+                <div className="p-5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="text-xs font-black text-ink uppercase tracking-wider">Authorized Platform Administrators</h3>
@@ -2576,7 +2576,7 @@ export const HustleHub: React.FC = () => {
                 </div>
 
                 {/* Platform Parameters */}
-                <div className="p-5 rounded-2xl bg-canvas border border-divider space-y-3">
+                <div className="p-5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                   <h3 className="text-xs font-black text-ink uppercase tracking-wider">Ecosystem Parameters</h3>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -2686,7 +2686,7 @@ export const HustleHub: React.FC = () => {
               </button>
             </div>
 
-            <div className="text-xs text-ink-secondary space-y-2 bg-canvas p-4 rounded-2xl border border-divider">
+            <div className="text-xs text-ink-secondary space-y-2 bg-canvas p-4 rounded-2xl border-2 border-divider">
               <p className="font-bold text-ink">The following will be completely erased back to 0:</p>
               <ul className="list-disc list-inside space-y-1 text-[11px]">
                 <li><strong className="text-red-500">All users</strong> in Firebase Authentication & Neon PostgreSQL</li>
@@ -2719,7 +2719,7 @@ export const HustleHub: React.FC = () => {
               </div>
             )}
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-divider">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t-2 border-divider">
               <button
                 type="button"
                 onClick={() => setIsResetModalOpen(false)}
