@@ -38,14 +38,18 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
 
   const reachDistanceText = getReachDistance(item, user);
 
+  // Stable pastel tint per item so the grid feels varied but not random on re-render
+  const TINTS = ['#FFC8DD', '#CDB4FF', '#FFE58A', '#B8F2D0', '#A8D8FF', '#FFCBA4'];
+  const tint = TINTS[Array.from(String(item.id || item.title || '')).reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
+
   return (
     <div
       onClick={onClick}
-      className="group relative bg-surface border border-divider hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-2.5 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between"
+      className="group relative bg-surface border-2 border-[#1A1A1A] dark:border-divider rounded-[1.6rem] p-2.5 shadow-md hover:shadow-lg lift cursor-pointer flex flex-col justify-between"
     >
       <div>
         {/* Photo Container */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-800">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.1rem] border-2 border-[#1A1A1A]" style={{ background: tint }}>
           {hasImage && !imageError ? (
             <img
               src={primaryImage}
@@ -55,18 +59,20 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
               loading="lazy"
             />
           ) : (
-            <div className="w-full h-full bg-zinc-100 dark:bg-zinc-800/60" />
+            <div className="w-full h-full grid place-items-center"><Package className="w-12 h-12 text-[#1A1A1A]" strokeWidth={1.4} aria-hidden="true" /></div>
           )}
 
           {/* Floating Favorite Heart Icon */}
           <button
             type="button"
             onClick={toggleFavorite}
-            className="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shadow-xs transition-transform active:scale-90 hover:bg-white dark:hover:bg-zinc-800 z-10"
+            className="absolute top-2 right-2 w-10 h-10 rounded-full bg-white border-2 border-[#1A1A1A] flex items-center justify-center shadow-sm press z-10"
+            aria-label={isLiked ? 'Remove from favorites' : 'Save to favorites'}
+            aria-pressed={isLiked}
             title="Save to favorites"
           >
             <Heart
-              className={`w-3.5 h-3.5 transition-colors ${isLiked ? 'fill-brand text-brand' : 'text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200'
+              className={`w-[18px] h-[18px] transition-colors ${isLiked ? 'fill-[#FF5C9A] text-[#1A1A1A]' : 'text-[#1A1A1A]'
                 }`}
             />
           </button>
@@ -88,21 +94,21 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
 
         {/* Content Info matching Screen 2 */}
         <div className="mt-2.5 px-0.5">
-          <h4 className="font-bold text-ink text-sm sm:text-base line-clamp-1 group-hover:text-brand transition-colors">
+          <h4 className="font-display font-bold text-ink text-base sm:text-lg leading-tight line-clamp-1">
             {formatCleanTitle(item.title)}
           </h4>
 
           <div className="mt-1 flex items-center justify-between gap-1 flex-wrap">
             {item.available_for_borrowing || Number(item.price_per_day) <= 0 ? (
               <div className="flex items-baseline gap-1">
-                <span className="text-sm sm:text-base font-black text-emerald-600 dark:text-emerald-400 font-display">
+                <span className="text-xs font-extrabold uppercase tracking-wider bg-[#1A1A1A] text-pastel-butter rounded-full px-2 py-0.5 -rotate-3 inline-block">
                   Free
                 </span>
                 <span className="text-[11px] text-ink-secondary font-medium">to borrow</span>
               </div>
             ) : (
               <div className="flex items-baseline gap-1">
-                <span className="text-sm sm:text-base font-extrabold text-ink font-display">
+                <span className="text-base sm:text-lg font-extrabold text-ink font-display">
                   ₹{Number(item.price_per_day)}
                 </span>
                 <span className="text-[11px] text-ink-secondary font-medium">/ day</span>
@@ -110,7 +116,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
             )}
 
             {item.available_for_borrowing && Number(item.price_per_day) > 0 && (
-              <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
+              <span className="text-[10px] font-extrabold text-[#1A1A1A] tile-mint px-2 py-0.5 rounded-full border-2 border-[#1A1A1A]">
                 Free Borrowing
               </span>
             )}
@@ -136,7 +142,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
           </div>
 
           {/* Owner info row with clickable avatar */}
-          <div className="mt-2.5 pt-2 border-t border-divider flex items-center justify-between text-xs">
+          <div className="mt-3 pt-2.5 border-t-2 border-dashed border-divider flex items-center justify-between text-xs">
             <button
               type="button"
               onClick={(e) => {
@@ -148,7 +154,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
               className="flex items-center gap-1.5 hover:text-brand transition-colors cursor-pointer text-left truncate group/owner"
               title={`View ${item.owner_name || 'owner'}'s profile`}
             >
-              <div className="w-5 h-5 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-700 shrink-0 border border-zinc-300 dark:border-zinc-600">
+              <div className="w-6 h-6 rounded-full overflow-hidden shrink-0 border-2 border-[#1A1A1A]" style={{ background: tint }}>
                 <img
                   src={item.owner_avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${encodeURIComponent(item.owner_name || item.owner_id || 'user')}`}
                   alt={item.owner_name || 'Owner'}
@@ -161,15 +167,15 @@ export const ItemCard: React.FC<ItemCardProps> = ({ item, onClick, onOpenUserPro
             </button>
 
             {item.status === 'RENTED' || (item as any).is_currently_booked ? (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" /> Currently Rented
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tile-butter border-2 border-[#1A1A1A]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A]" /> Currently rented
               </span>
             ) : item.status === 'UNAVAILABLE' ? (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-500/10 text-zinc-500 dark:text-zinc-400 border border-zinc-500/20">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface text-ink-secondary border-2 border-divider">
                 Unavailable
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-[#ECFDF5] text-[#059669] dark:bg-emerald-950/40 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tile-mint border-2 border-[#1A1A1A]">
                 <Check className="w-2.5 h-2.5 stroke-[2.5]" /> Available
               </span>
             )}
