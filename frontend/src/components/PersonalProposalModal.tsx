@@ -499,7 +499,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div
-        className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border border-divider text-ink flex flex-col max-h-[88vh]"
+        className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-2 border-divider text-ink flex flex-col max-h-[88vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Hidden file & camera inputs for photo upload */}
@@ -520,7 +520,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
         />
 
         {/* TOP MODAL HEADER */}
-        <div className="px-6 py-4 border-b border-divider bg-surface shrink-0">
+        <div className="px-6 py-4 border-b-2 border-divider bg-surface shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
@@ -546,7 +546,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
           </div>
 
           {/* TAB SWITCHER: Offer to Lend vs Request to Borrow */}
-          <div className="grid grid-cols-2 gap-2 p-1 bg-canvas rounded-2xl border border-divider mt-3">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-canvas rounded-2xl border-2 border-divider mt-3">
             <button
               type="button"
               onClick={() => {
@@ -588,7 +588,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
 
         {/* CAMERA VIEWFINDER OVERLAY IF ACTIVE */}
         {isCameraActive && (
-          <div className="p-4 mx-6 my-3 bg-canvas rounded-2xl border border-divider space-y-3 shrink-0 animate-in zoom-in-95 duration-150">
+          <div className="p-4 mx-6 my-3 bg-canvas rounded-2xl border-2 border-divider space-y-3 shrink-0 animate-in zoom-in-95 duration-150">
             <div className="relative aspect-video w-full max-w-md mx-auto bg-black rounded-xl overflow-hidden shadow-inner">
               <video
                 ref={videoRef}
@@ -605,7 +605,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               <button
                 type="button"
                 onClick={capturePhotoFromCamera}
-                className="btn-primary text-xs px-5 py-2 shadow-pink font-bold cursor-pointer inline-flex items-center gap-1.5"
+                className="btn-primary text-xs px-5 py-2 shadow-md font-bold cursor-pointer inline-flex items-center gap-1.5"
               >
                 <Camera className="w-3.5 h-3.5" />
                 <span>Click Photo</span>
@@ -712,7 +712,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 2: Photo Upload (Exactly like DropGearModal) */}
-            <div className="space-y-3 pt-2 border-t border-divider">
+            <div className="space-y-3 pt-2 border-t-2 border-divider">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-secondary">
                 2. Gear Photo <span className="text-brand">*</span>
               </h3>
@@ -720,7 +720,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               {!isCameraActive && (
                 <div>
                   {listingImage ? (
-                    <div className="flex items-center gap-4 p-3.5 bg-canvas rounded-2xl border border-divider">
+                    <div className="flex items-center gap-4 p-3.5 bg-canvas rounded-2xl border-2 border-divider">
                       <div className="w-20 h-20 rounded-xl overflow-hidden border border-divider shrink-0 relative group">
                         <img
                           src={listingImage}
@@ -815,7 +815,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 3: Pricing & Rental Terms */}
-            <div className="space-y-4 pt-2 border-t border-divider">
+            <div className="space-y-4 pt-2 border-t-2 border-divider">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-secondary">
                 3. Pricing & Rental Terms
               </h3>
@@ -890,7 +890,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               </div>
 
               {/* Rental Schedule Dates */}
-              <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-2.5">
+              <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-brand" />
@@ -923,7 +923,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               </div>
 
               {/* Handover & Delivery Options by Owner */}
-              <div className="space-y-3 pt-3 border-t border-divider">
+              <div className="space-y-3 pt-3 border-t-2 border-divider">
                 <div>
                   <h4 className="text-xs font-bold text-ink flex items-center gap-1.5">
                     <span>Delivery & Return Collection</span>
@@ -934,7 +934,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                 </div>
 
                 {/* Option 1: Delivery by Owner */}
-                <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-3">
+                <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
@@ -966,7 +966,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                   </div>
 
                   {listingOffersDelivery && (
-                    <div className="pt-2 border-t border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
+                    <div className="pt-2 border-t-2 border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
                       <div>
                         <label className="text-xs font-bold text-ink block">Delivery Fee (₹)</label>
                         <span className="text-[10px] text-ink-secondary">Set ₹0 for free delivery or your delivery charge</span>
@@ -987,7 +987,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                 </div>
 
                 {/* Option 2: Pickup by Owner upon return */}
-                <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-3">
+                <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
@@ -1019,7 +1019,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                   </div>
 
                   {listingOffersPickup && (
-                    <div className="pt-2 border-t border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
+                    <div className="pt-2 border-t-2 border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
                       <div>
                         <label className="text-xs font-bold text-ink block">Return Collection Fee (₹)</label>
                         <span className="text-[10px] text-ink-secondary">Set ₹0 for free collection or your pickup charge</span>
@@ -1042,7 +1042,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 4: Pickup & Drop Location (Exactly like DropGearModal) */}
-            <div className="space-y-3 pt-2 border-t border-divider">
+            <div className="space-y-3 pt-2 border-t-2 border-divider">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
@@ -1058,7 +1058,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddLocationOpen(true)}
-                  className="btn-primary text-[11px] font-bold px-3 py-1.5 shadow-pink cursor-pointer inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+                  className="btn-primary text-[11px] font-bold px-3 py-1.5 shadow-md cursor-pointer inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>+ Add Another Location</span>
@@ -1111,7 +1111,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* Custom Deal Notes */}
-            <div className="space-y-1.5 pt-2 border-t border-divider">
+            <div className="space-y-1.5 pt-2 border-t-2 border-divider">
               <label className="block text-xs font-bold text-ink">
                 Agreed Specifications & Inclusions (Notes)
               </label>
@@ -1217,7 +1217,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 2: Reference Photo (Optional) */}
-            <div className="space-y-3 pt-2 border-t border-divider">
+            <div className="space-y-3 pt-2 border-t-2 border-divider">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-secondary">
                   2. Reference Photo (Optional)
@@ -1228,7 +1228,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               {!isCameraActive && (
                 <div>
                   {requestImage ? (
-                    <div className="flex items-center gap-4 p-3.5 bg-canvas rounded-2xl border border-divider">
+                    <div className="flex items-center gap-4 p-3.5 bg-canvas rounded-2xl border-2 border-divider">
                       <div className="w-20 h-20 rounded-xl overflow-hidden border border-divider shrink-0 relative group">
                         <img
                           src={requestImage}
@@ -1277,7 +1277,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <div className="p-4 border border-divider rounded-2xl bg-canvas/40 flex items-center justify-between gap-3 flex-wrap">
+                    <div className="p-4 border-2 border-divider rounded-2xl bg-canvas/40 flex items-center justify-between gap-3 flex-wrap">
                       <div className="space-y-0.5">
                         <p className="text-xs font-bold text-ink">Have a photo of what you want?</p>
                         <p className="text-[11px] text-ink-secondary">Upload an image or take a quick photo for reference.</p>
@@ -1307,14 +1307,14 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 3: Rental Schedule & Offered Budget (Exactly like DropWishModal) */}
-            <div className="space-y-4 pt-2 border-t border-divider">
+            <div className="space-y-4 pt-2 border-t-2 border-divider">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-secondary">
                 3. Rental Schedule & Offered Budget
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {/* Start Date & Time */}
-                <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-2">
+                <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-2">
                   <label className="text-xs font-bold text-ink flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5 text-brand" />
                     <span>Needed From (Start Date & Time) *</span>
@@ -1339,7 +1339,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                 </div>
 
                 {/* Return Date & Time */}
-                <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-2">
+                <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-2">
                   <label className="text-xs font-bold text-ink flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-brand" />
                     <span>When will you return it? *</span>
@@ -1365,7 +1365,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               </div>
 
               {/* Offered Budget */}
-              <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-2">
+              <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-ink">
                     Your Offered Budget (₹) <span className="text-brand">*</span>
@@ -1393,13 +1393,13 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 4: Pickup & Return Logistics (Toggles & Extra Fee) */}
-            <div className="space-y-3 pt-2 border-t border-divider">
+            <div className="space-y-3 pt-2 border-t-2 border-divider">
               <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-secondary">
                 4. Pickup & Return Logistics
               </h3>
 
               {/* Pickup Toggle */}
-              <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-3">
+              <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
@@ -1431,7 +1431,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                 </div>
 
                 {!requestWillPickup && (
-                  <div className="pt-2 border-t border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
+                  <div className="pt-2 border-t-2 border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
                     <div>
                       <label className="text-xs font-bold text-ink block">Extra Fee for Delivery (₹)</label>
                       <span className="text-[10px] text-ink-secondary">Extra compensation to {partnerName} for delivering to you</span>
@@ -1452,7 +1452,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               </div>
 
               {/* Return Toggle */}
-              <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-3">
+              <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
@@ -1484,7 +1484,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                 </div>
 
                 {!requestWillDropBack && (
-                  <div className="pt-2 border-t border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
+                  <div className="pt-2 border-t-2 border-divider/60 flex items-center justify-between gap-3 animate-in fade-in">
                     <div>
                       <label className="text-xs font-bold text-ink block">Extra Fee for Return Pickup (₹)</label>
                       <span className="text-[10px] text-ink-secondary">Extra compensation to {partnerName} for return collection</span>
@@ -1506,7 +1506,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* SECTION 5: Destination Location (Where user wants item to be at - exactly like DropWishModal) */}
-            <div className="space-y-3 pt-2 border-t border-divider">
+            <div className="space-y-3 pt-2 border-t-2 border-divider">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
@@ -1523,7 +1523,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
                   type="button"
                   onClick={handleDetectRequestLocation}
                   disabled={isDetectingLocation}
-                  className="btn-primary text-[11px] font-bold px-3 py-1.5 shadow-pink cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                  className="btn-primary text-[11px] font-bold px-3 py-1.5 shadow-md cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                 >
                   {isDetectingLocation ? (
                     <Loader2 className="w-3 h-3 animate-spin" />
@@ -1609,7 +1609,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
             </div>
 
             {/* Custom Notes */}
-            <div className="space-y-1.5 pt-2 border-t border-divider">
+            <div className="space-y-1.5 pt-2 border-t-2 border-divider">
               <label className="block text-xs font-bold text-ink">
                 Agreed Specifications & Inclusions (Notes)
               </label>
@@ -1642,7 +1642,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
         )}
 
         {/* CLEAN NON-OVERLAPPING FIXED FOOTER */}
-        <div className="px-6 py-4 border-t border-divider bg-surface shrink-0 flex items-center justify-end gap-3">
+        <div className="px-6 py-4 border-t-2 border-divider bg-surface shrink-0 flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
@@ -1657,7 +1657,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               type="submit"
               form="personal-listing-form"
               disabled={isSubmitting || isUploading}
-              className="btn-primary text-xs px-6 py-2.5 shadow-pink cursor-pointer inline-flex items-center gap-2 font-bold disabled:opacity-50"
+              className="btn-primary text-xs px-6 py-2.5 shadow-md cursor-pointer inline-flex items-center gap-2 font-bold disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
@@ -1676,7 +1676,7 @@ export const PersonalProposalModal: React.FC<PersonalProposalModalProps> = ({
               type="submit"
               form="personal-request-form"
               disabled={isSubmitting || isUploading}
-              className="btn-primary text-xs px-6 py-2.5 shadow-pink cursor-pointer inline-flex items-center gap-2 font-bold disabled:opacity-50"
+              className="btn-primary text-xs px-6 py-2.5 shadow-md cursor-pointer inline-flex items-center gap-2 font-bold disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
