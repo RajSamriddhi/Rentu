@@ -220,24 +220,25 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-150">
       
       {/* Header Bar: Renamed Page Title + Subtitle + In-Page [Items | Requests] Segmented Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-divider">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b-2 border-divider">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-ink tracking-tight font-display">
-            Marketplace
+          <span className="eyebrow text-ink">01 / Marketplace</span>
+          <h1 className="mt-1.5 text-5xl sm:text-6xl lg:text-7xl font-extrabold text-ink tracking-tight leading-[0.95] font-display">
+            Browse the neighbourhood.
           </h1>
-          <p className="text-xs text-ink-secondary mt-0.5">
-            Browse gear or see what neighbors are looking for
+          <p className="text-base text-ink-secondary mt-3">
+            Browse gear or see what neighbours are looking for.
           </p>
         </div>
 
         {/* View Toggle: Items | Requests (Switches inline on the same page!) */}
-        <div className="flex items-center bg-zinc-100 dark:bg-zinc-800 p-1 rounded-full border border-zinc-200 dark:border-zinc-700 self-start sm:self-auto">
+        <div role="tablist" className="flex items-center bg-surface p-1 rounded-2xl border-2 border-divider gap-1 self-start sm:self-auto">
           <button
             onClick={() => setActiveView('items')}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeView === 'items'
-                ? 'bg-surface text-ink shadow-xs'
-                : 'text-ink-secondary hover:text-ink'
+                ? 'bg-[#1A1A1A] text-[#FFF8EF] dark:bg-[#FFF8EF] dark:text-[#1A1A1A]'
+                : 'text-ink hover:bg-canvas'
             }`}
           >
             <Package className="w-3.5 h-3.5" />
@@ -246,10 +247,10 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
 
           <button
             onClick={() => setActiveView('requests')}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
               activeView === 'requests'
-                ? 'bg-surface text-ink shadow-xs'
-                : 'text-ink-secondary hover:text-ink'
+                ? 'bg-[#1A1A1A] text-[#FFF8EF] dark:bg-[#FFF8EF] dark:text-[#1A1A1A]'
+                : 'text-ink hover:bg-canvas'
             }`}
           >
             <Target className="w-3.5 h-3.5" />
@@ -259,17 +260,18 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
       </div>
 
       {/* Category Filter Pills (Wrapped onto multiple lines, no horizontal overflow) */}
-      <div className="flex flex-wrap items-center gap-2 py-3">
+      <div className="flex flex-wrap items-center gap-2.5 py-5">
         {categories.map((cat) => {
           const isSelected = selectedCategory === cat || (cat === 'All' && selectedCategory === 'All');
           return (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat === 'All' ? 'All' : cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              aria-pressed={isSelected}
+              className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border-2 border-[#1A1A1A] shadow-sm press cursor-pointer ${
                 isSelected
-                  ? 'bg-ink text-canvas shadow-xs'
-                  : 'bg-surface border border-divider text-ink hover:border-zinc-400 dark:hover:border-zinc-600'
+                  ? 'bg-[#1A1A1A] text-[#FFF8EF]'
+                  : 'bg-surface text-ink'
               }`}
             >
               {cat === 'Electronics & Tech' ? 'Electronics' : cat === 'Camping & Outdoor' ? 'Camping' : cat === 'Home & Appliances' ? 'Home' : cat === 'Clothing & Fits' ? 'Clothing' : cat === 'Books & Media' ? 'Books' : cat === 'Sports & Fitness' ? 'Sports' : cat}
@@ -287,17 +289,17 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
         <div className="animate-in fade-in duration-200">
           
           {/* Top Control Bar: Filter Toggle + Active Tags + Sort */}
-          <div className="flex flex-col gap-3 pt-2 pb-4 border-b border-divider mb-6">
+          <div className="flex flex-col gap-3 pt-2 pb-4 border-b-2 border-divider mb-6">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-3">
                 {/* Toggle Filter Sidebar Button */}
                 <button
                   type="button"
                   onClick={() => setShowFilters(!showFilters)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold press cursor-pointer border-2 ${
                     activeFiltersCount > 0
-                      ? 'bg-brand-soft border-brand/30 text-brand shadow-xs'
-                      : 'bg-surface border-divider text-ink hover:border-zinc-400'
+                      ? 'tile-pink border-[#1A1A1A] shadow-sm'
+                      : 'tile-lilac border-[#1A1A1A] shadow-sm'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -329,7 +331,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <select
                     value={sortBy}
                     onChange={(e: any) => setSortBy(e.target.value)}
-                    className="bg-surface border border-divider hover:border-zinc-400 rounded-xl px-3 py-1.5 pr-7 text-xs font-bold text-ink outline-none cursor-pointer appearance-none transition-colors"
+                    className="bg-surface border-2 border-divider rounded-xl px-3 py-2 pr-8 text-sm font-bold text-ink outline-none cursor-pointer appearance-none focus:shadow-md transition-shadow"
                   >
                     <option value="relevance">Relevance</option>
                     <option value="distance">Nearest First</option>
@@ -350,7 +352,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedType('All')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-soft text-brand border border-brand/20 hover:bg-brand/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tile-pink border-2 border-[#1A1A1A] press cursor-pointer"
                   >
                     <span>{selectedType === 'Rent' ? 'Rent Only' : 'Free Borrow Only'}</span>
                     <X className="w-3 h-3" />
@@ -361,7 +363,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setMaxPrice(5000)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-soft text-brand border border-brand/20 hover:bg-brand/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tile-pink border-2 border-[#1A1A1A] press cursor-pointer"
                   >
                     <span>Up to ₹{maxPrice}</span>
                     <X className="w-3 h-3" />
@@ -372,7 +374,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRadiusKm(null)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-soft text-brand border border-brand/20 hover:bg-brand/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tile-pink border-2 border-[#1A1A1A] press cursor-pointer"
                   >
                     <span>Within {radiusKm} km</span>
                     <X className="w-3 h-3" />
@@ -386,7 +388,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                       key={perkId}
                       type="button"
                       onClick={() => setSelectedPerks((prev) => prev.filter((p) => p !== perkId))}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-soft text-brand border border-brand/20 hover:bg-brand/20 transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tile-pink border-2 border-[#1A1A1A] press cursor-pointer"
                     >
                       <span>{perkLabel}</span>
                       <X className="w-3 h-3" />
@@ -398,7 +400,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedCondition('Any')}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brand-soft text-brand border border-brand/20 hover:bg-brand/20 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold tile-pink border-2 border-[#1A1A1A] press cursor-pointer"
                   >
                     <span>{selectedCondition}</span>
                     <X className="w-3 h-3" />
@@ -437,13 +439,13 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 showFilters ? 'block lg:col-span-3' : 'hidden'
               }`}
             >
-              <div className="bg-surface border border-divider rounded-2xl p-4 sm:p-5 shadow-xs space-y-5">
+              <div className="bg-surface border-2 border-divider rounded-[1.75rem_1.75rem_1.75rem_4rem] p-5 sm:p-6 shadow-lg space-y-5">
                 
                 {/* Filter Sidebar Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-divider">
+                <div className="flex items-center justify-between pb-3 border-b-2 border-divider">
                   <div className="flex items-center gap-2">
                     <SlidersHorizontal className="w-4 h-4 text-brand" />
-                    <span className="font-extrabold text-xs uppercase tracking-wider text-ink font-display">Filters</span>
+                    <span className="font-extrabold text-xl text-ink font-display">Filters</span>
                     {activeFiltersCount > 0 && (
                       <span className="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-brand text-white">
                         {activeFiltersCount}
@@ -467,7 +469,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <label className="block text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                     Listing Type
                   </label>
-                  <div className="grid grid-cols-3 gap-1 p-1 bg-surface-muted dark:bg-zinc-900 rounded-xl border border-divider">
+                  <div className="grid grid-cols-3 gap-1 p-1 bg-canvas rounded-xl border-2 border-divider">
                     {[
                       { label: 'All', value: 'All' },
                       { label: 'Rent (₹)', value: 'Rent' },
@@ -481,7 +483,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                           onClick={() => setSelectedType(tab.value as any)}
                           className={`py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-center ${
                             isSel
-                              ? 'bg-surface text-brand shadow-xs border border-brand/20 font-black'
+                              ? 'tile-pink border-2 border-[#1A1A1A] font-black'
                               : 'text-ink-secondary hover:text-ink'
                           }`}
                         >
@@ -493,7 +495,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 </div>
 
                 {/* 2. Distance Radius (Quick presets + Scroller) */}
-                <div className="pt-4 border-t border-divider space-y-2.5">
+                <div className="pt-4 border-t-2 border-divider space-y-2.5">
                   <div className="flex items-center justify-between text-xs font-bold text-ink">
                     <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">Distance Radius</span>
                     <span className="text-brand font-black">
@@ -515,9 +517,9 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                           key={preset.label}
                           type="button"
                           onClick={() => setRadiusKm(preset.val)}
-                          className={`py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer text-center border ${
+                          className={`py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-center border-2 ${
                             isSel
-                              ? 'bg-brand text-white border-brand shadow-xs'
+                              ? 'tile-butter border-[#1A1A1A] shadow-sm'
                               : 'bg-surface border-divider text-ink hover:border-zinc-400'
                           }`}
                         >
@@ -538,7 +540,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                       const val = Number(e.target.value);
                       setRadiusKm(val >= 50 ? null : val);
                     }}
-                    className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#E11D74]"
+                    className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#1A1A1A]"
                   />
                   <div className="flex items-center justify-between text-[10px] text-ink-secondary font-semibold">
                     <span>1 km</span>
@@ -548,7 +550,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 </div>
 
                 {/* 3. Price per day (Quick presets + Slider) */}
-                <div className="pt-4 border-t border-divider space-y-2.5">
+                <div className="pt-4 border-t-2 border-divider space-y-2.5">
                   <div className="flex items-center justify-between text-xs font-bold text-ink">
                     <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">Price per day</span>
                     <span className="text-brand font-black">
@@ -570,9 +572,9 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                           key={preset.label}
                           type="button"
                           onClick={() => setMaxPrice(preset.val)}
-                          className={`py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer text-center border ${
+                          className={`py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-center border-2 ${
                             isSel
-                              ? 'bg-brand text-white border-brand shadow-xs'
+                              ? 'tile-butter border-[#1A1A1A] shadow-sm'
                               : 'bg-surface border-divider text-ink hover:border-zinc-400'
                           }`}
                         >
@@ -589,7 +591,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                     step="50"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#E11D74]"
+                    className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#1A1A1A]"
                   />
                   <div className="flex items-center justify-between text-[10px] text-ink-secondary font-semibold">
                     <span>₹0 (Free)</span>
@@ -599,7 +601,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 </div>
 
                 {/* 4. Availability & Delivery Perks (Multi-Select) */}
-                <div className="pt-4 border-t border-divider space-y-2">
+                <div className="pt-4 border-t-2 border-divider space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="block text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                       Availability & Perks
@@ -615,9 +617,9 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedPerks([])}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between border ${
+                      className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between border-2 ${
                         selectedPerks.length === 0
-                          ? 'bg-brand/10 border-brand text-brand shadow-xs'
+                          ? 'tile-mint border-[#1A1A1A] shadow-sm'
                           : 'bg-surface border-divider text-ink hover:border-zinc-400'
                       }`}
                     >
@@ -642,9 +644,9 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                                 : [...prev, perk.id]
                             );
                           }}
-                          className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between border ${
+                          className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between border-2 ${
                             isSel
-                              ? 'bg-brand/10 border-brand text-brand shadow-xs font-black'
+                              ? 'tile-mint border-[#1A1A1A] shadow-sm font-black'
                               : 'bg-surface border-divider text-ink hover:border-zinc-400'
                           }`}
                         >
@@ -657,7 +659,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 </div>
 
                 {/* 5. Item Condition */}
-                <div className="pt-4 border-t border-divider space-y-2">
+                <div className="pt-4 border-t-2 border-divider space-y-2">
                   <label className="block text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                     Condition
                   </label>
@@ -669,9 +671,9 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                           key={cond}
                           type="button"
                           onClick={() => setSelectedCondition(cond)}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center border ${
+                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center border-2 ${
                             isSel
-                              ? 'bg-brand text-white border-brand shadow-xs'
+                              ? 'tile-butter border-[#1A1A1A] shadow-sm'
                               : 'bg-surface border-divider text-ink hover:border-zinc-400 dark:hover:border-zinc-600'
                           }`}
                         >
@@ -684,7 +686,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
 
                 {/* Reset Filters CTA */}
                 {activeFiltersCount > 0 && (
-                  <div className="pt-3 border-t border-divider">
+                  <div className="pt-3 border-t-2 border-divider">
                     <button
                       type="button"
                       onClick={handleResetFilters}
@@ -706,11 +708,11 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
               {isLoading ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                   {[1, 2, 3, 4, 5, 6].map((i) => (
-                    <div key={i} className="bg-surface border border-divider rounded-3xl p-4 space-y-3 animate-pulse">
+                    <div key={i} className="bg-surface border-2 border-divider rounded-[1.6rem] p-4 space-y-3 animate-pulse shadow-md">
                       <div className="aspect-[4/3] w-full rounded-2xl bg-zinc-200 dark:bg-zinc-800" />
                       <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-md w-3/4" />
                       <div className="h-3 bg-zinc-200 dark:bg-zinc-800 rounded-md w-1/2" />
-                      <div className="pt-2 border-t border-divider flex items-center justify-between">
+                      <div className="pt-2 border-t-2 border-divider flex items-center justify-between">
                         <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-md w-1/4" />
                         <div className="h-6 bg-zinc-200 dark:bg-zinc-800 rounded-full w-16" />
                       </div>
@@ -718,8 +720,8 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   ))}
                 </div>
               ) : sortedItems.length === 0 ? (
-                <div className="py-20 text-center bg-surface border border-divider rounded-2xl p-8">
-                  <p className="text-base font-bold text-ink">No items match your filters.</p>
+                <div className="py-20 text-center bg-surface border-2 border-dashed border-divider rounded-[1.75rem] p-8">
+                  <p className="text-3xl font-extrabold text-ink font-display">No gear matches those filters.</p>
                   <p className="text-xs text-ink-secondary mt-1">Try widening your price range or resetting filters.</p>
                   <div className="flex items-center justify-center gap-3 mt-4">
                     <button
@@ -731,14 +733,14 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                     {isAuthenticated ? (
                       <button
                         onClick={onOpenDropGear}
-                        className="btn-primary text-xs cursor-pointer font-bold px-4 py-2 shadow-pink"
+                        className="btn-primary text-xs cursor-pointer font-bold px-4 py-2 shadow-md"
                       >
                         List an Item
                       </button>
                     ) : (
                       <button
                         onClick={onOpenAuth}
-                        className="btn-primary text-xs cursor-pointer font-bold px-4 py-2 shadow-pink"
+                        className="btn-primary text-xs cursor-pointer font-bold px-4 py-2 shadow-md"
                       >
                         Sign In to List
                       </button>
@@ -746,7 +748,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
                   {sortedItems.map((item) => (
                     <ItemCard
                       key={item.id}
@@ -802,7 +804,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
             {isAuthenticated ? (
               <button
                 onClick={onOpenDropWish}
-                className="btn-primary text-xs px-4 py-2 shadow-pink cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5 font-bold"
+                className="btn-primary text-xs px-4 py-2 shadow-md cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5 font-bold"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
                 <span>Post a Request</span>
@@ -810,7 +812,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
             ) : (
               <button
                 onClick={onOpenAuth}
-                className="btn-primary text-xs px-4 py-2 shadow-pink cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5 font-bold"
+                className="btn-primary text-xs px-4 py-2 shadow-md cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5 font-bold"
               >
                 <Plus className="w-4 h-4 stroke-[3]" />
                 <span>Sign In to Post</span>
@@ -829,20 +831,20 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   <p className="text-xs font-bold text-ink-secondary">Loading community requests...</p>
                 </div>
               ) : filteredRequests.length === 0 ? (
-                <div className="py-20 text-center bg-surface border border-divider rounded-2xl p-8">
+                <div className="py-20 text-center bg-surface border-2 border-dashed border-divider rounded-[1.75rem] p-8">
                   <p className="text-base font-bold text-ink">No requests in this category right now.</p>
                   <p className="text-xs text-ink-secondary mt-1">Be the first to ask the community for gear you need!</p>
                   {isAuthenticated ? (
                     <button
                       onClick={onOpenDropWish}
-                      className="mt-4 btn-primary text-xs cursor-pointer font-bold px-5 py-2 shadow-pink"
+                      className="mt-4 btn-primary text-xs cursor-pointer font-bold px-5 py-2 shadow-md"
                     >
                       Post a Request
                     </button>
                   ) : (
                     <button
                       onClick={onOpenAuth}
-                      className="mt-4 btn-primary text-xs cursor-pointer font-bold px-5 py-2 shadow-pink"
+                      className="mt-4 btn-primary text-xs cursor-pointer font-bold px-5 py-2 shadow-md"
                     >
                       Sign In to Post
                     </button>
@@ -883,14 +885,14 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 {isAuthenticated ? (
                   <button
                     onClick={onOpenDropWish}
-                    className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-pink font-bold"
+                    className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-md font-bold"
                   >
                     Post a Request
                   </button>
                 ) : (
                   <button
                     onClick={onOpenAuth}
-                    className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-pink font-bold"
+                    className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-md font-bold"
                   >
                     Sign In to Post
                   </button>
@@ -899,7 +901,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
 
               {/* Your Recent Requests (Real data for authenticated user, no hardcoded mock data) */}
               {isAuthenticated && myRequests.length > 0 && (
-                <div className="bg-surface border border-divider rounded-2xl p-5 shadow-xs space-y-3">
+                <div className="bg-surface border-2 border-divider rounded-2xl p-5 shadow-xs space-y-3">
                   <div className="flex items-center justify-between text-xs font-extrabold text-ink">
                     <span>Your active requests</span>
                     <button 
