@@ -78,7 +78,7 @@ export const RequestsBoard: React.FC<RequestsBoardProps> = ({
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-150">
       
       {/* Top Header matching Screen 6 */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-divider">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b-2 border-divider">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight font-display">
             Requests
@@ -92,7 +92,7 @@ export const RequestsBoard: React.FC<RequestsBoardProps> = ({
         {isAuthenticated && (
           <button
             onClick={onOpenDropWish}
-            className="btn-primary text-xs px-5 py-2.5 shadow-pink cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5"
+            className="btn-primary text-xs px-5 py-2.5 shadow-md cursor-pointer self-start sm:self-auto inline-flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
             <span>Post a Request</span>
@@ -152,7 +152,7 @@ export const RequestsBoard: React.FC<RequestsBoardProps> = ({
               <p className="text-xs font-bold text-ink-secondary">Loading community requests...</p>
             </div>
           ) : filteredRequests.length === 0 ? (
-            <div className="py-20 text-center bg-surface border border-divider rounded-2xl p-8">
+            <div className="py-20 text-center bg-surface border-2 border-divider rounded-2xl p-8">
               <p className="text-base font-bold text-ink">No requests right now.</p>
               <p className="text-xs text-ink-secondary mt-1">Be the first to ask the community for gear you need!</p>
               {isAuthenticated ? (
@@ -177,7 +177,7 @@ export const RequestsBoard: React.FC<RequestsBoardProps> = ({
               return (
                 <div
                   key={req.id}
-                  className="bg-surface border border-divider hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-4 sm:p-5 shadow-sm transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className="bg-surface border-2 border-divider hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-4 sm:p-5 shadow-sm transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                 >
                   {/* Left Icon + Text info */}
                   <div className="flex items-start gap-4 flex-1">
@@ -295,14 +295,14 @@ export const RequestsBoard: React.FC<RequestsBoardProps> = ({
             {isAuthenticated ? (
               <button
                 onClick={onOpenDropWish}
-                className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-pink"
+                className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-md"
               >
                 Post a Request
               </button>
             ) : (
               <button
                 onClick={onOpenAuth}
-                className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-pink"
+                className="btn-primary text-xs w-full py-2.5 cursor-pointer shadow-md"
               >
                 Sign In to Post
               </button>
@@ -311,7 +311,7 @@ export const RequestsBoard: React.FC<RequestsBoardProps> = ({
 
           {/* Your Recent Requests matching Screen 6 - ONLY VISIBLE AFTER LOGIN */}
           {isAuthenticated && (
-            <div className="bg-surface border border-divider rounded-2xl p-5 shadow-xs space-y-3">
+            <div className="bg-surface border-2 border-divider rounded-2xl p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between text-xs font-extrabold text-ink">
                 <span>Your recent requests</span>
                 <button 
