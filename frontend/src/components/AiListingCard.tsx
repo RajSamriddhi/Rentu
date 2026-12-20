@@ -24,7 +24,7 @@ export const AiListingCard: React.FC<AiListingCardProps> = ({ item, onSelectItem
   const estTotal = item.estimated_total ?? (item.duration_days ? dailyPrice * item.duration_days : null);
 
   return (
-    <div className="group relative clean-card p-3 bg-surface hover:border-brand/60 transition-all shadow-xs hover:shadow-card-hover rounded-2xl border border-divider flex flex-col gap-2">
+    <div className="group relative clean-card p-3 bg-surface hover:border-brand/60 transition-all shadow-xs hover:shadow-card-hover rounded-2xl border-2 border-divider flex flex-col gap-2">
       
       {/* Top Details row */}
       <div className="flex items-start gap-3">
@@ -92,7 +92,7 @@ export const AiListingCard: React.FC<AiListingCardProps> = ({ item, onSelectItem
       </div>
 
       {/* Action Footer */}
-      <div className="pt-2 border-t border-divider/60 flex items-center justify-between gap-2">
+      <div className="pt-2 border-t-2 border-divider/60 flex items-center justify-between gap-2">
         <div className="text-[10px] text-ink-secondary flex items-center gap-1">
           {item.availability_verified ? (
             item.is_available ? (
