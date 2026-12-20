@@ -485,10 +485,10 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 animate-in fade-in duration-200">
-      <div className="relative bg-surface border border-divider rounded-3xl w-full max-w-5xl shadow-2xl overflow-hidden my-4 text-ink">
+      <div className="relative bg-surface border-2 border-divider rounded-3xl w-full max-w-5xl shadow-2xl overflow-hidden my-4 text-ink">
         
         {/* Top Header / Breadcrumb bar matching Screen 3 */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-divider bg-surface">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b-2 border-divider bg-surface">
           <nav className="flex items-center gap-1.5 text-xs text-ink-secondary truncate">
             <span>Explore</span>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
@@ -618,7 +618,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                 {/* Large Main Photo: Shows FULL uncropped picture with elegant ambient backdrop */}
                 <div 
                   onClick={() => setIsLightboxOpen(true)}
-                  className="flex-1 min-h-[300px] sm:min-h-[420px] max-h-[500px] aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-950 dark:bg-black border border-divider relative flex items-center justify-center group cursor-zoom-in shadow-inner"
+                  className="flex-1 min-h-[300px] sm:min-h-[420px] max-h-[500px] aspect-[4/3] sm:aspect-[16/10] rounded-[2rem_2rem_2rem_5rem] overflow-hidden bg-zinc-950 dark:bg-black border-2 border-[#1A1A1A] relative flex items-center justify-center group cursor-zoom-in shadow-inner"
                   title="Click to view full picture"
                 >
                   {/* Ambient blurred backdrop so any aspect ratio fills elegantly without awkward bars */}
@@ -659,7 +659,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               {/* Title & Share / Heart row */}
               <div className="flex items-start justify-between gap-4 pt-1">
                 <div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight font-display">
+                  <h1 className="text-4xl sm:text-6xl font-extrabold text-ink tracking-tight leading-[0.95] font-display">
                     {formatCleanTitle(item.title)}
                   </h1>
 
@@ -675,8 +675,8 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                       </div>
                     ) : (
                       <>
-                        <span className="text-xl sm:text-2xl font-black text-ink font-display">
-                          ₹{Number(item.price_per_day)} <span className="text-xs font-normal text-ink-secondary">/ day</span>
+                        <span className="text-2xl sm:text-3xl font-extrabold text-ink font-display">
+                          ₹{Number(item.price_per_day)} <span className="text-sm font-normal text-ink-secondary">/ day</span>
                         </span>
                         {isAvailableForBorrowing && (
                           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
@@ -716,7 +716,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                   <div className="relative">
                     <button
                       onClick={handleShareItem}
-                      className={`w-9 h-9 rounded-full border transition-all flex items-center justify-center cursor-pointer ${
+                      className={`w-11 h-11 rounded-2xl border-2 shadow-sm press flex items-center justify-center cursor-pointer ${
                         isShareCopied
                           ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-400'
                           : 'border-divider hover:bg-canvas text-ink hover:text-brand hover:border-brand/40'
@@ -734,10 +734,10 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
                   <button
                     onClick={toggleFavorite}
-                    className="w-9 h-9 rounded-full border border-divider hover:bg-canvas flex items-center justify-center text-ink transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-2xl border-2 border-divider bg-surface shadow-sm press flex items-center justify-center text-ink cursor-pointer"
                     title="Save to favorites"
                   >
-                    <Heart className={`w-4 h-4 ${isLiked ? 'fill-brand text-brand' : 'text-zinc-500'}`} />
+                    <Heart className={`w-5 h-5 ${isLiked ? 'fill-[#FF5C9A] text-[#1A1A1A]' : 'text-ink'}`} />
                   </button>
                 </div>
               </div>
@@ -750,7 +750,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                     onOpenUserProfile(item.owner_username || item.owner_id);
                   }
                 }}
-                className="bg-canvas border border-divider hover:border-brand/40 rounded-2xl p-4 flex items-center justify-between gap-4 cursor-pointer transition-colors group"
+                className="bg-surface border-2 border-divider rounded-[1.5rem] p-4 flex items-center justify-between gap-4 cursor-pointer shadow-md press group"
                 title={`View ${item.owner_name || 'Owner'}'s community profile`}
               >
                 <div className="flex items-center gap-3 min-w-0">
@@ -792,8 +792,8 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               </div>
 
               {/* Pickup & Handover Guide Box */}
-              <div className="p-3.5 rounded-2xl bg-surface border border-divider flex items-center gap-3 text-xs">
-                <div className="w-8 h-8 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
+              <div className="p-4 rounded-[1.5rem] tile-sky border-2 border-[#1A1A1A] flex items-center gap-3 text-sm">
+                <div className="w-10 h-10 rounded-xl bg-pastel-cream border-2 border-[#1A1A1A] flex items-center justify-center shrink-0">
                   <Truck className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -810,8 +810,8 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
               {/* About this item description */}
               <div className="space-y-1.5">
-                <h3 className="text-xs font-extrabold text-ink uppercase tracking-wider">About this item</h3>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed font-medium">
+                <h3 className="eyebrow text-ink pt-4 border-t-2 border-divider">About this item</h3>
+                <p className="text-lg sm:text-xl text-ink leading-relaxed font-display font-medium">
                   {item.description || "No specific details provided by the owner. You can coordinate details via chat."}
                 </p>
               </div>
@@ -820,12 +820,12 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               {(item.category || item.condition) && (
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   {item.category && (
-                    <span className="px-3 py-1 bg-canvas text-ink-secondary text-xs font-semibold rounded-full border border-divider">
+                    <span className="px-3 py-1 tile-butter text-xs font-bold rounded-full border-2 border-[#1A1A1A]">
                       {item.category}
                     </span>
                   )}
                   {item.condition && (
-                    <span className="px-3 py-1 bg-canvas text-ink-secondary text-xs font-semibold rounded-full border border-divider">
+                    <span className="px-3 py-1 tile-butter text-xs font-bold rounded-full border-2 border-[#1A1A1A]">
                       {item.condition} condition
                     </span>
                   )}
@@ -833,10 +833,10 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               )}
 
               {/* Dedicated Visible Product Calendar Section */}
-              <div className="pt-5 border-t border-divider space-y-3">
+              <div className="mt-2 bg-surface border-2 border-divider rounded-[1.75rem] p-5 sm:p-6 shadow-lg space-y-3">
                 <div>
-                  <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-brand" />
+                  <h3 className="text-2xl font-extrabold text-ink flex items-center gap-2 font-display">
+                    <Calendar className="w-5 h-5" />
                     <span>Select Rental Dates</span>
                   </h3>
                   <p className="text-xs text-ink-secondary mt-0.5">
@@ -880,9 +880,9 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
             {/* Right 5 Columns: "Rent this item" Sidebar Card from Screen 3 */}
             <div className="lg:col-span-5 lg:sticky lg:top-4 self-start">
-              <div className="bg-canvas border border-divider rounded-3xl p-6 shadow-md max-h-[calc(85vh-3rem)] overflow-y-auto">
+              <div className="tile-pink border-2 border-[#1A1A1A] rounded-[2rem_2rem_2rem_5rem] p-6 sm:p-7 shadow-xl max-h-[calc(85vh-3rem)] overflow-y-auto">
                 
-                <h3 className="text-lg font-extrabold text-ink mb-4 font-display">
+                <h3 className="text-3xl font-extrabold text-[#1A1A1A] mb-5 font-display">
                   {isFreeListing || rentType === 'Borrow' ? 'Borrow this item' : 'Rent this item'}
                 </h3>
 
@@ -966,7 +966,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                     )}
                     
                     {/* Chosen Rental Schedule */}
-                    <div className="p-3.5 rounded-2xl bg-surface border border-divider flex items-center justify-between gap-3">
+                    <div className="p-3.5 rounded-2xl bg-surface border-2 border-divider flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-8 h-8 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
                           <Calendar className="w-4 h-4" />
@@ -986,14 +986,14 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
                     {/* Section: Handover & Delivery Options */}
                     {(item.offers_delivery || item.offers_pickup) ? (
-                      <div className="space-y-2 pt-2 border-t border-divider">
+                      <div className="space-y-2 pt-2 border-t-2 border-divider">
                         <label className="block text-[11px] font-extrabold text-ink-secondary uppercase tracking-wider">
                           Handover Preferences
                         </label>
 
                         {/* Drop-off / Delivery toggle */}
                         {item.offers_delivery && (
-                          <div className="p-3 rounded-2xl bg-surface border border-divider space-y-2.5">
+                          <div className="p-3 rounded-2xl bg-surface border-2 border-divider space-y-2.5">
                             <div className="flex items-center justify-between gap-3">
                               <div className="flex items-center gap-2.5">
                                 <Truck className="w-5 h-5 text-brand shrink-0" />
@@ -1028,7 +1028,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                             </div>
 
                             {optForDelivery && (
-                              <div className="pt-2 border-t border-divider/60 space-y-2 animate-in fade-in">
+                              <div className="pt-2 border-t-2 border-divider/60 space-y-2 animate-in fade-in">
                                 <div className="flex items-center justify-between">
                                   <label className="text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary flex items-center gap-1">
                                     <MapPin className="w-3 h-3 text-brand" />
@@ -1086,7 +1086,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
                         {/* Collection / Pickup toggle */}
                         {item.offers_pickup && (
-                          <div className="p-3 rounded-2xl bg-surface border border-divider space-y-2.5">
+                          <div className="p-3 rounded-2xl bg-surface border-2 border-divider space-y-2.5">
                             <div className="flex items-center justify-between gap-3">
                               <div className="flex items-center gap-2.5">
                                 <RotateCcw className="w-5 h-5 text-brand shrink-0" />
@@ -1121,7 +1121,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                             </div>
 
                             {optForPickup && (
-                              <div className="pt-2 border-t border-divider/60 space-y-2 animate-in fade-in">
+                              <div className="pt-2 border-t-2 border-divider/60 space-y-2 animate-in fade-in">
                                 <div className="flex items-center justify-between">
                                   <label className="text-[10px] font-extrabold uppercase tracking-wider text-ink-secondary flex items-center gap-1">
                                     <MapPin className="w-3 h-3 text-brand" />
@@ -1190,7 +1190,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                         )}
                       </div>
                     ) : (
-                      <div className="pt-2 border-t border-divider space-y-1">
+                      <div className="pt-2 border-t-2 border-divider space-y-1">
                         <div className="flex items-center gap-2 text-xs text-ink-secondary">
                           <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
                           <span>Self pickup & return{reachDistanceText ? <>: <strong className="text-brand font-bold">{reachDistanceText}</strong></> : ''}</span>
@@ -1216,8 +1216,8 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                     </div>
 
                     {/* Total cost & breakdown info box */}
-                    <div className="pt-2 border-t border-divider space-y-1">
-                      <div className="flex items-center justify-between text-xs text-ink-secondary font-medium">
+                    <div className="pt-3 border-t-2 border-dashed border-[#1A1A1A] space-y-1.5 text-[#1A1A1A]">
+                      <div className="flex items-center justify-between text-sm font-medium">
                         <span>{isFreeListing || rentType === 'Borrow' ? 'Free Borrowing' : 'Rental'} ({durationDays} {durationDays === 1 ? 'day' : 'days'})</span>
                         <span>{isFreeListing || rentType === 'Borrow' ? 'Free (Borrow)' : `₹${baseCost}`}</span>
                       </div>
@@ -1233,9 +1233,9 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                           <span>+₹{Number(item.pickup_fee)}</span>
                         </div>
                       )}
-                      <div className="flex items-center justify-between text-sm font-extrabold text-ink pt-1.5 border-t border-divider/60">
+                      <div className="flex items-center justify-between text-base font-bold pt-2">
                         <span>Total cost</span>
-                        <span className="text-xl font-black text-ink font-display">
+                        <span className="text-4xl font-extrabold font-display">
                           {totalCost === 0 ? 'Free' : `₹${totalCost}`}
                         </span>
                       </div>
@@ -1261,7 +1261,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
 
                     {/* Hot Pink CTA Button for Renters / Action Buttons for Owner */}
                     {isOwner ? (
-                      <div className="space-y-2 mt-3 pt-3 border-t border-divider">
+                      <div className="space-y-2 mt-3 pt-3 border-t-2 border-divider">
                         <div className="p-3 rounded-2xl bg-brand-soft/40 border border-brand/20 text-center">
                           <div className="text-xs font-bold text-ink flex items-center justify-center gap-1.5">
                             <Eye className="w-3.5 h-3.5 text-brand" /> Product Preview Mode
@@ -1294,7 +1294,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsAddLocationOpen(true)}
-                        className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold mt-2 cursor-pointer shadow-pink flex items-center justify-center gap-2"
+                        className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold mt-2 cursor-pointer shadow-md flex items-center justify-center gap-2"
                       >
                         <MapPin className="w-4 h-4" />
                         <span>Set Address to Order</span>
@@ -1359,20 +1359,20 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold mt-2 cursor-pointer shadow-pink"
+                        className="btn-ink w-full py-4 text-base font-bold mt-3 cursor-pointer"
                       >
                         <span>
                           {isSubmitting
                             ? 'Sending Request...'
                             : (isFreeListing || rentType === 'Borrow')
                             ? 'Request to Borrow (Free)'
-                            : `Request to Rent (₹${totalCost})`}
+                            : `Request to rent (₹${totalCost})`}
                         </span>
                       </button>
                     )}
 
                     {/* Trust Perk */}
-                    <div className="pt-3 border-t border-divider flex items-center justify-center gap-1.5 text-[11px] text-ink-secondary">
+                    <div className="pt-3 border-t-2 border-divider flex items-center justify-center gap-1.5 text-[11px] text-ink-secondary">
                       <ShieldCheck className="w-3.5 h-3.5 text-brand shrink-0" />
                       <span>Verified handover with secure 6-digit codes</span>
                     </div>
