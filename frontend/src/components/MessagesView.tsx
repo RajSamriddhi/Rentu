@@ -1239,7 +1239,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
   if (!isAuthenticated) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <div className="bg-surface border border-divider rounded-3xl p-8 sm:p-12 shadow-sm space-y-4 max-w-lg mx-auto">
+        <div className="bg-surface border-2 border-divider rounded-3xl p-8 sm:p-12 shadow-sm space-y-4 max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-3xl bg-brand-soft text-brand flex items-center justify-center mx-auto shadow-xs">
             <MessageSquare className="w-8 h-8" />
           </div>
@@ -1251,7 +1251,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
           </p>
           <button
             onClick={onOpenAuth}
-            className="btn-primary text-xs sm:text-sm px-6 py-3 font-extrabold shadow-pink cursor-pointer w-full"
+            className="btn-primary text-xs sm:text-sm px-6 py-3 font-extrabold shadow-md cursor-pointer w-full"
           >
             Sign In to Open Messages
           </button>
@@ -1274,10 +1274,10 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
     <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2 sm:py-6 h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-4.5rem)] flex flex-col min-h-0">
       
       {/* Page Shell: Clean 2-Pane Messenger */}
-      <div className="bg-surface border border-divider rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden flex flex-col flex-1 min-h-0">
+      <div className="bg-surface border-2 border-divider rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden flex flex-col flex-1 min-h-0">
         
         {/* Top Header Bar */}
-        <div className={`shrink-0 px-4 sm:px-6 py-2.5 sm:py-3.5 border-b border-divider flex items-center justify-between bg-surface/80 backdrop-blur-sm ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
+        <div className={`shrink-0 px-4 sm:px-6 py-2.5 sm:py-3.5 border-b-2 border-divider flex items-center justify-between bg-surface/80 backdrop-blur-sm ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
               <MessageSquare className="w-5 h-5" />
@@ -1307,7 +1307,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
           <div className={`md:col-span-4 border-r border-divider flex flex-col bg-canvas/30 h-full min-h-0 overflow-hidden ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
             
             {/* Search filter */}
-            <div className="shrink-0 p-3 sm:p-3.5 border-b border-divider bg-surface/50">
+            <div className="shrink-0 p-3 sm:p-3.5 border-b-2 border-divider bg-surface/50">
               <div className="flex items-center gap-2 bg-surface border border-divider rounded-full px-3 py-1.5 text-xs focus-within:border-brand">
                 <Search className="w-3.5 h-3.5 text-ink-muted shrink-0" />
                 <input
@@ -1430,7 +1430,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             {activeConversation ? (
               <>
                 {/* Active Chat Header (Instagram Style) */}
-                <div className="shrink-0 px-4 sm:px-6 py-3 border-b border-divider flex items-center justify-between gap-3 bg-surface z-10">
+                <div className="shrink-0 px-4 sm:px-6 py-3 border-b-2 border-divider flex items-center justify-between gap-3 bg-surface z-10">
                   <div className="flex items-center gap-3 min-w-0">
                     <button
                       onClick={handleCloseChat}
@@ -1499,7 +1499,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsCreateProposalOpen(true)}
-                      className="btn-primary text-[11px] px-3 py-1.5 font-bold shadow-pink rounded-full inline-flex items-center gap-1 cursor-pointer transition-transform hover:scale-105"
+                      className="btn-primary text-[11px] px-3 py-1.5 font-bold shadow-md rounded-full inline-flex items-center gap-1 cursor-pointer transition-transform hover:scale-105"
                       title="Create Custom Deal / Rental Offer"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[3]" />
@@ -1551,7 +1551,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-3.5 bg-canvas/20"
                 >
                   {/* Instagram Profile Hero Header at top of thread */}
-                  <div className="pt-4 pb-6 text-center flex flex-col items-center justify-center space-y-2 border-b border-divider/40 mb-4">
+                  <div className="pt-4 pb-6 text-center flex flex-col items-center justify-center space-y-2 border-b-2 border-divider/40 mb-4">
                     <img
                       src={
                         activeConversation.partner_avatar ||
@@ -1686,7 +1686,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                 : 'bg-surface border-divider text-ink'
                             }`}>
                               {/* Proposal Header */}
-                              <div className="flex items-center justify-between gap-2 pb-3 border-b border-divider/60">
+                              <div className="flex items-center justify-between gap-2 pb-3 border-b-2 border-divider/60">
                                 <div className="flex items-center gap-2.5 min-w-0">
                                   <div className="w-8 h-8 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
                                     <Package className="w-4 h-4" />
@@ -1719,7 +1719,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               {/* Title & Terms */}
                               <div className="py-3 space-y-2.5">
                                 {(pData.image_url || (Array.isArray(pData.item_images) && pData.item_images[0])) && (
-                                  <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black/10 border border-divider">
+                                  <div className="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black/10 border-2 border-divider">
                                     <img
                                       src={pData.image_url || (Array.isArray(pData.item_images) && pData.item_images[0])}
                                       alt={pData.title || pData.item_title}
@@ -1747,7 +1747,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                   );
                                   return (
                                     <div className="grid grid-cols-2 gap-2 text-xs">
-                                      <div className="p-2.5 rounded-2xl bg-canvas border border-divider/60">
+                                      <div className="p-2.5 rounded-2xl bg-canvas border-2 border-divider/60">
                                         <span className="text-[10px] text-ink-secondary block font-semibold">Agreed Price</span>
                                         <div className="flex items-baseline gap-1 mt-0.5">
                                           <span className="font-black text-ink text-sm sm:text-base font-display">
@@ -1766,7 +1766,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                         </span>
                                       </div>
 
-                                      <div className="p-2.5 rounded-2xl bg-canvas border border-divider/60">
+                                      <div className="p-2.5 rounded-2xl bg-canvas border-2 border-divider/60">
                                         <span className="text-[10px] text-ink-secondary block font-semibold">Rental Schedule</span>
                                         <span className="font-bold text-ink text-[11px] block truncate mt-0.5">
                                           {sched.dateText}
@@ -1809,7 +1809,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               </div>
 
                               {/* Card Action Footer */}
-                              <div className="pt-2 border-t border-divider/60">
+                              <div className="pt-2 border-t-2 border-divider/60">
                                 {isAccepted ? (
                                   <div className="flex items-center justify-between gap-2 py-1">
                                     <span className="text-[11px] text-emerald-500 font-bold flex items-center gap-1">
@@ -1839,7 +1839,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                           type="button"
                                           onClick={() => handleAcceptProposal(m.id)}
                                           disabled={isAcceptingProposal === m.id}
-                                          className="flex-1 btn-primary py-2 px-3 text-xs font-bold rounded-xl shadow-pink cursor-pointer flex items-center justify-center gap-1.5"
+                                          className="flex-1 btn-primary py-2 px-3 text-xs font-bold rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-1.5"
                                         >
                                           {isAcceptingProposal === m.id ? (
                                             <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -1912,7 +1912,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               </button>
                             )}
 
-                            <div className="rounded-2xl sm:rounded-3xl overflow-hidden max-w-[280px] sm:max-w-[340px] border border-divider/80 bg-surface shadow-xs">
+                            <div className="rounded-2xl sm:rounded-3xl overflow-hidden max-w-[280px] sm:max-w-[340px] border-2 border-divider/80 bg-surface shadow-xs">
                               <div
                                 onClick={() => setPreviewImageUrl(imgUrl)}
                                 className="relative group/img cursor-pointer overflow-hidden bg-black/10"
@@ -1977,7 +1977,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               </button>
                             )}
 
-                            <div className="rounded-2xl sm:rounded-3xl overflow-hidden max-w-[280px] sm:max-w-[340px] border border-divider/80 bg-surface shadow-xs">
+                            <div className="rounded-2xl sm:rounded-3xl overflow-hidden max-w-[280px] sm:max-w-[340px] border-2 border-divider/80 bg-surface shadow-xs">
                               <video
                                 src={videoUrl}
                                 controls
@@ -2039,7 +2039,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               </button>
                             )}
 
-                            <div className="w-full max-w-[280px] sm:max-w-xs rounded-2xl sm:rounded-3xl p-3 border border-divider/80 bg-surface shadow-xs space-y-2">
+                            <div className="w-full max-w-[280px] sm:max-w-xs rounded-2xl sm:rounded-3xl p-3 border-2 border-divider/80 bg-surface shadow-xs space-y-2">
                               <div className="flex items-center gap-2.5 bg-canvas/80 p-2.5 rounded-xl border border-divider">
                                 <div className="w-9 h-9 rounded-lg bg-blue-500/10 text-blue-500 flex items-center justify-center shrink-0">
                                   <FileText className="w-5 h-5" />
@@ -2119,9 +2119,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                               </button>
                             )}
 
-                            <div className="w-full max-w-[290px] sm:max-w-xs rounded-2xl sm:rounded-3xl border border-divider bg-surface shadow-xs overflow-hidden">
+                            <div className="w-full max-w-[290px] sm:max-w-xs rounded-2xl sm:rounded-3xl border-2 border-divider bg-surface shadow-xs overflow-hidden">
                               {/* Visual Map / Radar Header */}
-                              <div className="relative h-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 flex items-center justify-center overflow-hidden border-b border-divider">
+                              <div className="relative h-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 flex items-center justify-center overflow-hidden border-b-2 border-divider">
                                 <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#22c55e_1px,transparent_1px)] [background-size:14px_14px]" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-90" />
 
@@ -2229,7 +2229,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                 </div>
 
                                 {/* Timestamp & Status */}
-                                <div className="text-[9px] flex items-center justify-between text-ink-secondary pt-1 border-t border-divider">
+                                <div className="text-[9px] flex items-center justify-between text-ink-secondary pt-1 border-t-2 border-divider">
                                   <span className="text-[9px] text-ink-muted">
                                     {isLiveActive ? 'Live tracking' : isCurrentLocation ? 'Precise GPS' : 'Handover spot'}
                                   </span>
@@ -2425,7 +2425,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                             className={`relative max-w-[80%] sm:max-w-[70%] rounded-[20px] px-4 py-2.5 text-xs font-medium leading-relaxed shadow-xs break-words whitespace-pre-wrap ${
                               isMe
                                 ? 'bg-brand text-white rounded-br-[4px]'
-                                : 'bg-surface border border-divider text-ink rounded-bl-[4px]'
+                                : 'bg-surface border-2 border-divider text-ink rounded-bl-[4px]'
                             }`}
                           >
                             {!isMe && m.sender_name && (
@@ -2511,7 +2511,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 {/* Reply Input Bar (WhatsApp Style) */}
                 <form
                   onSubmit={handleSendMessage}
-                  className="shrink-0 p-2.5 sm:p-3 border-t border-divider bg-surface flex items-center gap-2 relative"
+                  className="shrink-0 p-2.5 sm:p-3 border-t-2 border-divider bg-surface flex items-center gap-2 relative"
                 >
                   {/* WhatsApp Attachment Plus (+) Button & Popup Menu */}
                   <div className="relative shrink-0" ref={attachmentMenuRef}>
@@ -2530,7 +2530,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
                     {/* WhatsApp Attachment Popup Menu */}
                     {isAttachmentMenuOpen && (
-                      <div className="absolute bottom-12 sm:bottom-14 left-0 z-50 bg-surface backdrop-blur-md border border-divider rounded-2xl p-2 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-150 w-56 space-y-1">
+                      <div className="absolute bottom-12 sm:bottom-14 left-0 z-50 bg-surface backdrop-blur-md border-2 border-divider rounded-2xl p-2 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-150 w-56 space-y-1">
                         {/* Photos & Videos */}
                         <button
                           type="button"
@@ -2619,7 +2619,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
                       {/* WhatsApp Quick Emoji Picker Popover */}
                       {isEmojiPickerOpen && (
-                        <div className="absolute bottom-12 left-0 z-50 bg-surface backdrop-blur-md border border-divider rounded-2xl p-2.5 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-150 flex items-center gap-1.5 flex-wrap w-60">
+                        <div className="absolute bottom-12 left-0 z-50 bg-surface backdrop-blur-md border-2 border-divider rounded-2xl p-2.5 shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-150 flex items-center gap-1.5 flex-wrap w-60">
                           {['😀', '😂', '👍', '🤝', '🙌', '🎉', '📍', '✨', '🙏', '🔥', '👏', '✅'].map((emoji) => (
                             <button
                               key={emoji}
@@ -2655,7 +2655,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     disabled={!inputText.trim() || isSending}
                     className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                       inputText.trim() && !isSending
-                        ? 'bg-brand text-white shadow-pink hover:opacity-90 hover:scale-105 active:scale-95'
+                        ? 'bg-brand text-white shadow-md hover:opacity-90 hover:scale-105 active:scale-95'
                         : 'bg-canvas border border-divider text-ink-muted/50 cursor-not-allowed opacity-60'
                     }`}
                     title="Send message"
@@ -2670,7 +2670,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
               </>
             ) : (
               <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4 text-ink-secondary bg-surface">
-                <div className="w-16 h-16 rounded-3xl bg-canvas border border-divider flex items-center justify-center text-ink-muted shadow-xs">
+                <div className="w-16 h-16 rounded-3xl bg-canvas border-2 border-divider flex items-center justify-center text-ink-muted shadow-xs">
                   <MessageSquareOff className="w-8 h-8 text-ink-muted/80" />
                 </div>
                 <div className="space-y-1.5 max-w-sm">
@@ -2704,8 +2704,8 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
       {/* Instagram Modal: Conversation Details (Where Delete Chat & Profile Live!) */}
       {isDetailsOpen && activeConversation && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-          <div className="bg-surface border border-divider rounded-3xl w-full max-w-sm sm:max-w-md shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-divider">
+          <div className="bg-surface border-2 border-divider rounded-3xl w-full max-w-sm sm:max-w-md shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between px-5 py-4 border-b-2 border-divider">
               <h3 className="text-sm font-extrabold text-ink font-display">Details</h3>
               <button
                 type="button"
@@ -2718,7 +2718,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
 
             <div className="p-5 space-y-5 max-h-[75vh] overflow-y-auto">
               {/* Member Profile Hero */}
-              <div className="flex flex-col items-center justify-center text-center space-y-2 p-4 bg-canvas rounded-2xl border border-divider">
+              <div className="flex flex-col items-center justify-center text-center space-y-2 p-4 bg-canvas rounded-2xl border-2 border-divider">
                 <img
                   src={
                     activeConversation.partner_avatar ||
@@ -2757,7 +2757,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 </div>
 
                 {/* Mute Messages */}
-                <div className="flex items-center justify-between p-3 rounded-2xl bg-canvas border border-divider">
+                <div className="flex items-center justify-between p-3 rounded-2xl bg-canvas border-2 border-divider">
                   <div className="flex items-center gap-2.5">
                     {isChatMuted ? (
                       <BellOff className="w-4 h-4 text-ink-secondary" />
@@ -2788,7 +2788,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     setIsDetailsOpen(false);
                     setIsCreateProposalOpen(true);
                   }}
-                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-canvas hover:bg-surface border border-divider text-left transition-colors cursor-pointer group"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-canvas hover:bg-surface border-2 border-divider text-left transition-colors cursor-pointer group"
                 >
                   <div className="flex items-center gap-2.5">
                     <Package className="w-4 h-4 text-brand" />
@@ -2801,7 +2801,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
               </div>
 
               {/* Privacy & Danger Zone (WHERE DELETE CHAT LIVES IN INSTAGRAM!) */}
-              <div className="pt-2 border-t border-divider space-y-2">
+              <div className="pt-2 border-t-2 border-divider space-y-2">
                 <div className="text-[10px] font-black uppercase tracking-wider text-red-500">
                   Danger Zone
                 </div>
@@ -2828,9 +2828,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
       {/* WhatsApp Modal 1: Location Share Modal */}
       {isLocationModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
-          <div className="bg-surface border border-divider rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
+          <div className="bg-surface border-2 border-divider rounded-3xl w-full max-w-md shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-divider">
+            <div className="flex items-center justify-between px-5 py-4 border-b-2 border-divider">
               <div className="flex items-center gap-2.5">
                 {locationModalTab === 'live_duration' ? (
                   <button
@@ -2872,7 +2872,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
             {locationModalTab === 'options' ? (
               <div className="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
                 {/* GPS Status Card with Real-time satellite fix */}
-                <div className="p-3 rounded-2xl bg-canvas border border-divider space-y-2">
+                <div className="p-3 rounded-2xl bg-canvas border-2 border-divider space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="relative flex h-2.5 w-2.5">
@@ -2937,7 +2937,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setLocationModalTab('live_duration')}
-                  className="w-full p-3.5 rounded-2xl bg-canvas hover:bg-surface border border-divider hover:border-emerald-500/40 text-left transition-all cursor-pointer group flex items-center justify-between"
+                  className="w-full p-3.5 rounded-2xl bg-canvas hover:bg-surface border-2 border-divider hover:border-emerald-500/40 text-left transition-all cursor-pointer group flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -2960,7 +2960,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   type="button"
                   onClick={() => handleShareCurrentLocation()}
                   disabled={isSendingLocation || isDetectingLocation}
-                  className="w-full p-3.5 rounded-2xl bg-canvas hover:bg-surface border border-divider hover:border-emerald-500/40 text-left transition-all cursor-pointer group flex items-center justify-between disabled:opacity-50"
+                  className="w-full p-3.5 rounded-2xl bg-canvas hover:bg-surface border-2 border-divider hover:border-emerald-500/40 text-left transition-all cursor-pointer group flex items-center justify-between disabled:opacity-50"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
@@ -2985,7 +2985,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 </button>
 
                 {/* Divider: NEARBY & SAVED PLACES */}
-                <div className="pt-2 border-t border-divider space-y-2.5">
+                <div className="pt-2 border-t-2 border-divider space-y-2.5">
                   <div className="text-[10px] font-black uppercase tracking-wider text-ink-secondary">
                     Nearby & Saved Places
                   </div>
@@ -2998,7 +2998,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         type="button"
                         onClick={() => handleShareSavedLocation(full, loc.latitude, loc.longitude)}
                         disabled={isSendingLocation}
-                        className="w-full text-left p-3 rounded-2xl bg-canvas hover:bg-surface border border-divider hover:border-emerald-500/40 transition-all cursor-pointer group space-y-0.5 disabled:opacity-50"
+                        className="w-full text-left p-3 rounded-2xl bg-canvas hover:bg-surface border-2 border-divider hover:border-emerald-500/40 transition-all cursor-pointer group space-y-0.5 disabled:opacity-50"
                       >
                         <div className="flex items-center justify-between text-xs font-bold text-ink">
                           <span className="flex items-center gap-1.5">
@@ -3020,7 +3020,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 </div>
 
                 {/* Custom Meetup Spot Input */}
-                <div className="space-y-2 pt-2 border-t border-divider">
+                <div className="space-y-2 pt-2 border-t-2 border-divider">
                   <label className="text-[10px] font-black uppercase tracking-wider text-ink-secondary block">
                     Or Enter Custom Meetup Spot
                   </label>
@@ -3160,7 +3160,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="bg-surface border border-divider rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 text-center relative"
+            className="bg-surface border-2 border-divider rounded-3xl p-6 sm:p-7 max-w-sm w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-200 text-center relative"
           >
             {/* Close Button */}
             <button
