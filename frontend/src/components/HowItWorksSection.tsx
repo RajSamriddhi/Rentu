@@ -1,5 +1,4 @@
-import React from 'react';
-import { Search, ShieldCheck, RotateCcw } from 'lucide-react';
+import React, { useState } from 'react';
 
 interface HowItWorksSectionProps {
   onExploreGear?: () => void;
@@ -10,54 +9,61 @@ interface HowItWorksSectionProps {
   showCommunityLink?: boolean;
 }
 
+const STEPS = [
+  {
+    n: '01',
+    title: 'Find gear',
+    body: 'Browse cameras, tools, camping equipment or tech from nearby neighbours and pick your dates.',
+    tint: 'tile-pink',
+    radius: 'rounded-[1.75rem_1.75rem_1.75rem_5rem]',
+  },
+  {
+    n: '02',
+    title: 'Meet & verify',
+    body: 'Coordinate pickup via chat and confirm the handoff with a secure 6-digit code on your phone.',
+    tint: 'tile-sky',
+    radius: 'rounded-[1.75rem_5rem_1.75rem_1.75rem]',
+  },
+  {
+    n: '03',
+    title: 'Return & review',
+    body: 'Return on time, verify the return handover, and build your trusted neighbour rating.',
+    tint: 'tile-mint',
+    radius: 'rounded-[5rem_1.75rem_1.75rem_1.75rem]',
+  },
+];
+
 export const HowItWorksSection: React.FC<HowItWorksSectionProps> = () => {
+  const [active, setActive] = useState(0);
+
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-      <div className="text-center max-w-md mx-auto mb-10 sm:mb-12">
-        <h2 className="text-xl sm:text-2xl font-black text-ink font-display">
-          How Rentu works
-        </h2>
-        <p className="text-xs sm:text-sm text-ink-secondary mt-1.5 font-normal">
-          Simple, secure peer rentals in three easy steps.
-        </p>
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="section-head mb-8">
+        <span className="num">04</span>
+        <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">How Rentu works</h2>
+        <span className="hidden sm:inline text-ink-secondary font-medium">Simple, secure peer rentals in three steps.</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        <div className="p-6 rounded-2xl bg-surface border border-divider text-center sm:text-left space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center mx-auto sm:mx-0">
-            <Search className="w-5 h-5" />
-          </div>
-          <h3 className="font-bold text-sm sm:text-base text-ink">
-            1. Find gear
-          </h3>
-          <p className="text-xs text-ink-secondary leading-relaxed">
-            Browse cameras, tools, camping equipment, or tech from nearby neighbors and pick your dates.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-surface border border-divider text-center sm:text-left space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto sm:mx-0">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <h3 className="font-bold text-sm sm:text-base text-ink">
-            2. Meet & verify
-          </h3>
-          <p className="text-xs text-ink-secondary leading-relaxed">
-            Coordinate pickup via chat and confirm handoff with a secure 6-digit code on your phone.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-surface border border-divider text-center sm:text-left space-y-3">
-          <div className="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto sm:mx-0">
-            <RotateCcw className="w-5 h-5" />
-          </div>
-          <h3 className="font-bold text-sm sm:text-base text-ink">
-            3. Return & review
-          </h3>
-          <p className="text-xs text-ink-secondary leading-relaxed">
-            Return on time, verify return handover, and build your trusted neighbor rating.
-          </p>
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        {STEPS.map((s, i) => {
+          const on = active === i;
+          return (
+            <button
+              key={s.n}
+              type="button"
+              aria-pressed={on}
+              onClick={() => setActive(i)}
+              onMouseEnter={() => setActive(i)}
+              className={`text-left border-2 border-[#1A1A1A] ${s.radius} p-7 min-h-[250px] flex flex-col gap-4 lift cursor-pointer transition-shadow ${
+                on ? `${s.tint} shadow-xl` : 'bg-surface text-ink shadow-none'
+              }`}
+            >
+              <span className="font-display font-extrabold text-7xl sm:text-8xl leading-[0.8] tracking-tighter">{s.n}</span>
+              <h3 className="font-display font-extrabold text-2xl">{s.title}</h3>
+              <p className="text-[15px] leading-relaxed">{s.body}</p>
+            </button>
+          );
+        })}
       </div>
     </section>
   );
