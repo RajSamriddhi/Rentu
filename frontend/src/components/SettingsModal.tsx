@@ -76,11 +76,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-lg bg-surface border border-divider rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-100"
+        className="relative w-full max-w-lg bg-surface border-2 border-divider rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-divider flex items-center justify-between bg-canvas/50">
+        <div className="px-6 py-5 border-b-2 border-divider flex items-center justify-between bg-canvas/50">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
               <SettingsIcon className="w-5 h-5" />
@@ -117,7 +117,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               )}
             </div>
 
-            <div className="p-4 rounded-2xl bg-canvas border border-divider flex items-center justify-between gap-4 transition-colors hover:border-brand/30">
+            <div className="p-4 rounded-2xl bg-canvas border-2 border-divider flex items-center justify-between gap-4 transition-colors hover:border-brand/30">
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <Bell className="w-4 h-4 text-brand shrink-0" />
@@ -159,13 +159,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* Section 2: Home Locality & Location Radius */}
-          <div className="space-y-3 pt-2 border-t border-divider">
+          <div className="space-y-3 pt-2 border-t-2 border-divider">
             <label className="text-xs font-black uppercase tracking-wider text-ink font-display flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-brand" />
               <span>Registered Neighborhood & Hub</span>
             </label>
 
-            <div className="p-4 rounded-2xl bg-canvas border border-divider flex items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-canvas border-2 border-divider flex items-center justify-between gap-3">
               <div className="space-y-0.5 min-w-0">
                 <div className="text-xs font-bold text-ink flex items-center gap-1.5 truncate">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
@@ -192,12 +192,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* Section 3: Appearance & Theme */}
-          <div className="space-y-3 pt-2 border-t border-divider">
+          <div className="space-y-3 pt-2 border-t-2 border-divider">
             <label className="text-xs font-black uppercase tracking-wider text-ink font-display">
               Display & Theme
             </label>
 
-            <div className="p-4 rounded-2xl bg-canvas border border-divider flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-canvas border-2 border-divider flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-surface border border-divider flex items-center justify-center text-ink shrink-0">
                   {theme === 'dark' ? <Moon className="w-4 h-4 text-purple-400" /> : <Sun className="w-4 h-4 text-amber-500" />}
@@ -219,13 +219,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
 
           {/* Section 4: Account Information */}
-          <div className="space-y-3 pt-2 border-t border-divider">
+          <div className="space-y-3 pt-2 border-t-2 border-divider">
             <label className="text-xs font-black uppercase tracking-wider text-ink font-display flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-brand" />
               <span>Account Credentials</span>
             </label>
 
-            <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-2.5 text-xs">
+            <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-ink-secondary flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-ink-secondary" /> Email:
@@ -233,7 +233,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 <span className="font-bold text-ink">{user?.email || 'N/A'}</span>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-divider/60">
+              <div className="flex items-center justify-between pt-2 border-t-2 border-divider/60">
                 <span className="text-ink-secondary flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-ink-secondary" /> Member Since:
                 </span>
@@ -247,11 +247,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-divider bg-canvas/40 flex items-center justify-end">
+        <div className="px-6 py-4 border-t-2 border-divider bg-canvas/40 flex items-center justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="btn-primary text-xs font-bold px-5 py-2 cursor-pointer shadow-pink"
+            className="btn-primary text-xs font-bold px-5 py-2 cursor-pointer shadow-md"
           >
             Done
           </button>
