@@ -48,7 +48,7 @@ export const BountyCard: React.FC<BountyCardProps> = ({ bounty, onClaim, isOwner
         </p>
 
         {/* Requirements Strip */}
-        <div className="grid grid-cols-2 gap-2 text-xs font-bold text-ink mb-4 p-3 rounded-2xl bg-canvas border border-divider">
+        <div className="grid grid-cols-2 gap-2 text-xs font-bold text-ink mb-4 p-3 rounded-2xl bg-canvas border-2 border-divider">
           <div className="flex items-center gap-1.5 text-ink-secondary">
             <Calendar className="w-3.5 h-3.5 text-brand" />
             <span className="text-ink">Needed: {new Date(bounty.start_date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}</span>
@@ -68,7 +68,7 @@ export const BountyCard: React.FC<BountyCardProps> = ({ bounty, onClaim, isOwner
             );
           })()}
           {(bounty.pickup_type || bounty.return_type || bounty.delivery_fee) && (
-            <div className="col-span-2 pt-2 border-t border-divider/60 text-[11px] font-semibold text-ink-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="col-span-2 pt-2 border-t-2 border-divider/60 text-[11px] font-semibold text-ink-secondary flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>Pickup: <strong className="text-ink">{bounty.will_pickup === false || bounty.pickup_type === 'MY_LOCATION' ? 'Deliver to Me' : 'Go to Lender'}</strong></span>
               <span>•</span>
               <span>Return: <strong className="text-ink">{bounty.will_drop_back === false || bounty.return_type === 'MY_LOCATION' ? 'Collect at Mine' : 'Drop to Lender'}</strong></span>
@@ -83,7 +83,7 @@ export const BountyCard: React.FC<BountyCardProps> = ({ bounty, onClaim, isOwner
       </div>
 
       {/* Footer Seeker Info & CTA */}
-      <div className="pt-3 border-t border-divider flex items-center justify-between gap-3">
+      <div className="pt-3 border-t-2 border-divider flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => {
