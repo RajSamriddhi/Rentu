@@ -126,19 +126,19 @@ export const PwaInstallBanner: React.FC = () => {
       {/* Topmost PWA Install Banner */}
       <aside
         aria-label="Install Rentu Application"
-        className="w-full bg-gradient-to-r from-brand/15 via-purple-600/10 to-brand/20 dark:from-brand/25 dark:via-purple-950/40 dark:to-brand/20 border-b border-brand/20 text-ink backdrop-blur-md relative z-40 transition-all duration-200"
+        className="w-full tile-butter border-b-2 border-[#1A1A1A] relative z-40"
         style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-4">
           {/* Left badge & text */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm shadow-brand/30 shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-white text-[#1A1A1A] border-2 border-[#1A1A1A] flex items-center justify-center shrink-0">
               <Smartphone className="w-4 h-4" />
             </div>
             <div className="min-w-0 truncate">
-              <p className="text-xs sm:text-sm font-semibold text-ink flex items-center gap-1.5 truncate">
-                <span className="font-bold text-brand">Install Rentu</span>
-                <span className="hidden xs:inline text-ink-muted">·</span>
+              <p className="text-xs sm:text-sm font-medium text-[#1A1A1A] flex items-center gap-1.5 truncate">
+                <span className="font-bold">Install Rentu</span>
+                <span className="hidden xs:inline">—</span>
                 <span className="truncate">Add to your phone for instant rentals & alerts</span>
               </p>
             </div>
@@ -148,7 +148,7 @@ export const PwaInstallBanner: React.FC = () => {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={handleInstallClick}
-              className="px-3 sm:px-4 py-1.5 rounded-full bg-brand hover:bg-brand/90 text-white font-bold text-xs sm:text-sm shadow-sm shadow-brand/25 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3 sm:px-4 py-1.5 rounded-full bg-[#1A1A1A] text-[#FFF8EF] border-2 border-[#1A1A1A] font-bold text-xs sm:text-sm shadow-[3px_3px_0_0_#FF8FB8] press flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               title="Install Rentu on phone"
             >
               <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -157,7 +157,7 @@ export const PwaInstallBanner: React.FC = () => {
 
             <button
               onClick={handleDismiss}
-              className="p-1 sm:p-1.5 rounded-full text-ink-muted hover:text-ink hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-full text-[#1A1A1A] hover:bg-black/10 transition-colors cursor-pointer"
               aria-label="Remove install banner"
               title="Remove"
             >
@@ -170,7 +170,7 @@ export const PwaInstallBanner: React.FC = () => {
       {/* Native-Style App Installation Modal (Modeled exactly after Chrome Native Install Dialog) */}
       {showGuideModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[#1C1D24] border border-zinc-700/80 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl relative space-y-5 text-white">
+          <div className="bg-[#1C1D24] border-2 border-[#1A1A1A] rounded-[2rem] p-6 sm:p-7 max-w-md w-full shadow-[8px_8px_0_0_#FF8FB8] relative space-y-5 text-white">
             <button
               onClick={() => setShowGuideModal(false)}
               className="absolute top-4 right-4 p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
