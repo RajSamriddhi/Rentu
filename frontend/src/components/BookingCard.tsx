@@ -156,11 +156,11 @@ export const BookingCard: React.FC<BookingCardProps> = ({
     <div
       id={`booking-${booking.id}`}
       onClick={onClick}
-      className="group relative bg-surface border border-divider hover:border-brand/40 rounded-3xl p-4 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3"
+      className="group relative bg-surface border-2 border-divider hover:border-brand/40 rounded-3xl p-4 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3"
     >
       <div className="space-y-3">
         {/* Photo Container with readable Role & Stage Badges */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800 border border-divider/50">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-800 border-2 border-divider/50">
           {hasImage ? (
             <img
               src={primaryImage}
@@ -228,7 +228,7 @@ export const BookingCard: React.FC<BookingCardProps> = ({
         </div>
 
         {/* Dedicated Readable Schedule Box with Color Indicators */}
-        <div className="p-3 bg-canvas/80 rounded-2xl border border-divider text-xs space-y-2">
+        <div className="p-3 bg-canvas/80 rounded-2xl border-2 border-divider text-xs space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold text-ink-secondary flex items-center gap-1.5 shrink-0">
               <span className={`w-2 h-2 rounded-full ${logistics.pickupDotClass}`} />
@@ -240,7 +240,7 @@ export const BookingCard: React.FC<BookingCardProps> = ({
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-divider/60">
+          <div className="flex items-center justify-between gap-2 pt-1.5 border-t-2 border-divider/60">
             <span className="text-[11px] font-semibold text-ink-secondary flex items-center gap-1.5 shrink-0">
               <span className={`w-2 h-2 rounded-full ${logistics.returnDotClass}`} />
               <Clock className="w-3.5 h-3.5 text-rose-500" />
@@ -254,7 +254,7 @@ export const BookingCard: React.FC<BookingCardProps> = ({
       </div>
 
       {/* Footer: Partner Info & Quick Action */}
-      <div className="pt-2.5 border-t border-divider flex items-center justify-between gap-2 text-xs">
+      <div className="pt-2.5 border-t-2 border-divider flex items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
           <img
             src={otherPartyAvatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(otherPartyName)}&background=0F172A&color=fff&bold=true`}
@@ -295,7 +295,7 @@ export const BookingCard: React.FC<BookingCardProps> = ({
               e.stopPropagation();
               onClick();
             }}
-            className="btn-primary text-xs px-3.5 py-1.5 font-bold shadow-pink rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
+            className="btn-primary text-xs px-3.5 py-1.5 font-bold shadow-md rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
           >
             <span>Timeline</span>
             <ArrowRight className="w-3.5 h-3.5" />
