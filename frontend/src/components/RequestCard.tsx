@@ -63,7 +63,7 @@ export const RequestCard: React.FC<RequestCardProps> = ({
   return (
     <div
       onClick={onClick}
-      className="group relative bg-surface border border-divider hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-2.5 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between"
+      className="group relative bg-surface border-2 border-divider hover:border-zinc-300 dark:hover:border-zinc-700 rounded-2xl p-2.5 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between"
     >
       <div>
         {/* Photo Container: exactly like Product Listing. If no picture provided, leave space blank */}
@@ -162,7 +162,7 @@ export const RequestCard: React.FC<RequestCardProps> = ({
           )}
 
           {/* Seeker info row with clickable avatar */}
-          <div className="mt-2.5 pt-2 border-t border-divider flex items-center justify-between text-xs">
+          <div className="mt-2.5 pt-2 border-t-2 border-divider flex items-center justify-between text-xs">
             <button
               type="button"
               onClick={(e) => {
