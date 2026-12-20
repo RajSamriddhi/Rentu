@@ -128,7 +128,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div 
-        className="relative bg-surface w-full max-w-xl rounded-3xl border border-divider shadow-2xl overflow-hidden my-auto text-ink flex flex-col max-h-[90vh]"
+        className="relative bg-surface w-full max-w-xl rounded-3xl border-2 border-divider shadow-2xl overflow-hidden my-auto text-ink flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Photo or Clean Placeholder */}
@@ -164,7 +164,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
                 ? 'bg-zinc-700 text-white shadow-md'
                 : isFulfilled
                 ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-brand text-white shadow-pink'
+                : 'bg-brand text-white shadow-md'
             }`}>
               {isExpiredOrCancelled 
                 ? 'Request Auto-Cancelled (Time Passed)' 
@@ -213,7 +213,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
 
           {/* Full Description from Seeker */}
           {request.description && (
-            <div className="p-4 bg-canvas rounded-2xl border border-divider space-y-1">
+            <div className="p-4 bg-canvas rounded-2xl border-2 border-divider space-y-1">
               <span className="font-extrabold block text-ink-secondary text-[10px] uppercase tracking-wider">
                 Details from Seeker
               </span>
@@ -224,7 +224,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
           )}
 
           {/* 1. Needed Schedule & Timeline */}
-          <div className="p-4 bg-canvas rounded-2xl border border-divider space-y-3">
+          <div className="p-4 bg-canvas rounded-2xl border-2 border-divider space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-brand" />
@@ -269,7 +269,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
           </div>
 
           {/* 2. Pickup & Return Logistics (Toggles & Extra Fees) */}
-          <div className="p-4 bg-canvas rounded-2xl border border-divider space-y-3">
+          <div className="p-4 bg-canvas rounded-2xl border-2 border-divider space-y-3">
             <span className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
               <Truck className="w-4 h-4 text-brand" />
               <span>Pickup & Return Preferences</span>
@@ -311,7 +311,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
           </div>
 
           {/* 3. Destination Location (Where seeker wants the item to be at) */}
-          <div className="p-4 bg-canvas rounded-2xl border border-divider space-y-2">
+          <div className="p-4 bg-canvas rounded-2xl border-2 border-divider space-y-2">
             <span className="text-xs font-extrabold uppercase tracking-wider text-ink flex items-center gap-1.5">
               <MapPin className="w-4 h-4 text-brand" />
               <span>Destination Location</span>
@@ -333,7 +333,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
           </div>
 
           {/* 4. Seeker Profile Card */}
-          <div className="p-4 bg-canvas rounded-2xl border border-divider flex items-center justify-between gap-3">
+          <div className="p-4 bg-canvas rounded-2xl border-2 border-divider flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <img
                 src={request.seeker_avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${encodeURIComponent(request.seeker_name || request.seeker_id || 'user')}`}
@@ -373,7 +373,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
         </div>
 
         {/* BOTTOM ACTION BAR */}
-        <div className="p-4 border-t border-divider bg-surface shrink-0 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
+        <div className="p-4 border-t-2 border-divider bg-surface shrink-0 flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
           <button
             type="button"
             onClick={onClose}
@@ -402,7 +402,7 @@ export const RequestDetailModal: React.FC<RequestDetailModalProps> = ({
                 type="button"
                 disabled={isLending}
                 onClick={handleClaim}
-                className="btn-primary text-xs px-5 py-2.5 rounded-xl shadow-pink cursor-pointer font-extrabold inline-flex items-center gap-1.5 disabled:opacity-50"
+                className="btn-primary text-xs px-5 py-2.5 rounded-xl shadow-md cursor-pointer font-extrabold inline-flex items-center gap-1.5 disabled:opacity-50"
               >
                 {isLending ? (
                   <>
