@@ -48,34 +48,34 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <>
-      <footer className="mt-12 border-t border-divider bg-surface text-ink transition-colors py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <footer className="mt-20 border-t-2 border-[#1A1A1A] bg-[#1A1A1A] text-[#FFF8EF] py-9">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm">
           {/* Brand & Copyright */}
           <div className="flex items-center gap-3">
             <button 
               type="button"
               onClick={() => handleNavClick('home')}
-              className="font-extrabold text-base tracking-tight text-ink font-display cursor-pointer"
+              className="font-extrabold text-2xl tracking-tight text-[#FFF8EF] font-display cursor-pointer"
             >
-              Rentu<sup className="text-brand font-black text-xs">⁺</sup>
+              Rentu<sup className="text-pastel-rose font-black text-sm">*</sup>
             </button>
-            <span className="text-divider">•</span>
-            <span className="text-ink-secondary">© {new Date().getFullYear()} Rentu</span>
+            <span className="text-[#6B655D]">•</span>
+            <span className="text-[#D9D2C8]">© {new Date().getFullYear()} Rentu</span>
           </div>
 
           {/* Clean Navigation Links */}
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-ink-secondary font-medium">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-[#FFF8EF] font-medium">
             <button
               type="button"
               onClick={() => handleNavClick('explore')}
-              className="hover:text-brand transition-colors cursor-pointer"
+              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
             >
               Marketplace
             </button>
             <button
               type="button"
               onClick={() => handleNavClick('community')}
-              className="hover:text-brand transition-colors cursor-pointer"
+              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
             >
               Community
             </button>
@@ -84,21 +84,21 @@ export const Footer: React.FC<FooterProps> = ({
               onClick={() => {
                 if (onOpenHelp) onOpenHelp('NEW');
               }}
-              className="hover:text-brand transition-colors cursor-pointer"
+              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
             >
               Help & Support
             </button>
             <button
               type="button"
               onClick={() => setActiveModal('TERMS')}
-              className="hover:text-brand transition-colors cursor-pointer"
+              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
             >
               Terms
             </button>
             <button
               type="button"
               onClick={() => setActiveModal('PRIVACY')}
-              className="hover:text-brand transition-colors cursor-pointer"
+              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
             >
               Privacy
             </button>
@@ -112,11 +112,11 @@ export const Footer: React.FC<FooterProps> = ({
       {activeModal && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
           <div
-            className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl border border-divider text-ink flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150 overflow-hidden"
+            className="relative bg-surface rounded-[2rem] w-full max-w-2xl shadow-2xl border-2 border-divider text-ink flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-divider bg-canvas/50">
+            <div className="flex items-center justify-between px-6 py-4 border-b-2 border-divider bg-canvas/50">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
                   {activeModal === 'LICENSING' && <Scale className="w-4 h-4" />}
@@ -155,7 +155,7 @@ export const Footer: React.FC<FooterProps> = ({
               {/* MIT LICENSE VIEW */}
               {activeModal === 'LICENSING' && (
                 <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-canvas border border-divider font-mono text-[11px] space-y-3 leading-relaxed text-ink">
+                  <div className="p-4 rounded-2xl bg-canvas border-2 border-divider font-mono text-[11px] space-y-3 leading-relaxed text-ink">
                     <p className="font-bold text-brand">MIT License</p>
                     <p>Copyright (c) {new Date().getFullYear()} Rentu Technologies & Contributors</p>
                     <p>
@@ -282,12 +282,12 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-3.5 border-t border-divider bg-canvas/50 flex items-center justify-between text-xs">
+            <div className="px-6 py-3.5 border-t-2 border-divider bg-canvas/50 flex items-center justify-between text-xs">
               <span className="text-ink-secondary text-[11px]">Rentu Community Trust Framework</span>
               <button
                 type="button"
                 onClick={() => setActiveModal(null)}
-                className="btn-primary text-xs px-4 py-1.5 font-bold cursor-pointer shadow-pink"
+                className="btn-primary text-xs px-4 py-1.5 font-bold cursor-pointer shadow-md"
               >
                 Close
               </button>
