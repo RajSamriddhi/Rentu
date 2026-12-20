@@ -80,7 +80,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
   const renderCardStats = (member: CommunityLeaderboardMember, isGold = false) => {
     if (activeCategory === 'top_rated') {
       return (
-        <div className="pt-2 border-t border-divider grid grid-cols-2 gap-2 text-xs">
+        <div className="pt-2 border-t-2 border-divider grid grid-cols-2 gap-2 text-xs">
           <div className={`p-2.5 rounded-xl bg-canvas ${isGold ? 'border border-amber-300 dark:border-amber-800/40' : ''}`}>
             <div className="text-[10px] text-ink-muted font-bold uppercase">Trust Rating (Avg)</div>
             <div className="font-black text-ink flex items-center gap-1 mt-0.5">
@@ -100,7 +100,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
     }
     if (activeCategory === 'top_lenders') {
       return (
-        <div className="pt-2 border-t border-divider grid grid-cols-2 gap-2 text-xs">
+        <div className="pt-2 border-t-2 border-divider grid grid-cols-2 gap-2 text-xs">
           <div className={`p-2.5 rounded-xl bg-canvas ${isGold ? 'border border-amber-300 dark:border-amber-800/40' : ''}`}>
             <div className="text-[10px] text-ink-muted font-bold uppercase">Gear Owner Rating</div>
             <div className="font-black text-ink flex items-center gap-1 mt-0.5">
@@ -119,7 +119,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
     }
     if (activeCategory === 'top_borrowers') {
       return (
-        <div className="pt-2 border-t border-divider grid grid-cols-2 gap-2 text-xs">
+        <div className="pt-2 border-t-2 border-divider grid grid-cols-2 gap-2 text-xs">
           <div className={`p-2.5 rounded-xl bg-canvas ${isGold ? 'border border-amber-300 dark:border-amber-800/40' : ''}`}>
             <div className="text-[10px] text-ink-muted font-bold uppercase">Renter Rating</div>
             <div className="font-black text-ink flex items-center gap-1 mt-0.5">
@@ -137,7 +137,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
       );
     }
     return (
-      <div className="pt-2 border-t border-divider grid grid-cols-2 gap-2 text-xs">
+      <div className="pt-2 border-t-2 border-divider grid grid-cols-2 gap-2 text-xs">
         <div className={`p-2.5 rounded-xl bg-canvas ${isGold ? 'border border-amber-300 dark:border-amber-800/40' : ''}`}>
           <div className="text-[10px] text-ink-muted font-bold uppercase">Free Lender Rating</div>
           <div className="font-black text-ink flex items-center gap-1 mt-0.5">
@@ -162,35 +162,36 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-6 sm:pb-10">
         
         {/* Leaderboard Header */}
-        <div className="text-center space-y-3 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40 text-xs font-black uppercase tracking-wider">
-            <Crown className="w-4 h-4 text-amber-500" />
-            <span>Community Hall of Fame</span>
-          </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-ink font-display">
+        <div className="relative overflow-hidden tile-lilac border-2 border-[#1A1A1A] rounded-[2.25rem_2.25rem_2.25rem_7rem] px-7 py-12 sm:px-12 sm:py-14 mb-8 space-y-5">
+          <svg viewBox="0 0 500 400" aria-hidden="true" className="absolute -right-16 -top-20 w-[460px] pointer-events-none"><path d="M421 61c56 41 73 128 44 196s-108 118-184 116-151-55-170-128S45 72 113 37s252-17 308 24z" fill="#DCCBFF" /></svg>
+          <Crown className="absolute right-10 sm:right-24 top-12 w-20 h-20 sm:w-28 sm:h-28 fill-pastel-butter text-[#1A1A1A] stroke-[1.2]" aria-hidden="true" />
+          <span className="relative inline-flex eyebrow bg-pastel-cream border-2 border-[#1A1A1A] rounded-full px-3 py-1.5">
+            03 / Community hall of fame
+          </span>
+          <h1 className="relative text-5xl sm:text-6xl lg:text-7xl font-extrabold font-display leading-[0.95] tracking-tight max-w-3xl">
             The Top 10 Community Champions
-          </h2>
-          <p className="text-xs sm:text-sm text-ink-secondary max-w-2xl mx-auto">
-            Honoring our most trusted gear sharers, active borrowers, generous neighbors, and 5-star reviewed creators.
+          </h1>
+          <p className="relative text-base sm:text-lg leading-relaxed max-w-xl">
+            Honouring our most trusted gear sharers, active borrowers, generous neighbours and 5-star reviewed creators.
           </p>
         </div>
 
         {/* 4 Interactive Category Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+        <div role="tablist" className="flex flex-wrap items-center gap-3 mb-6">
           
           {/* Tab 1: Overall Trust Rating (Combined Average of all 3 reviews) */}
           <button
             id="tab-top-rated"
             onClick={() => setActiveCategory('top_rated')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-4 py-3 rounded-2xl text-sm font-bold border-2 border-[#1A1A1A] press cursor-pointer flex items-center gap-2 ${
               activeCategory === 'top_rated'
-                ? 'bg-amber-500 text-white shadow-md scale-105'
-                : 'bg-surface border border-divider text-ink-secondary hover:text-ink hover:bg-canvas'
+                ? 'tile-butter shadow-md'
+                : 'bg-surface text-ink'
             }`}
           >
             <Star className="w-4 h-4 fill-current" />
             <span>Overall Trust Rating</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-black">
+            <span className="px-2 py-0.5 rounded-full text-[11px] bg-[#1A1A1A] text-[#FFF8EF] font-bold">
               Top 10
             </span>
           </button>
@@ -199,15 +200,15 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
           <button
             id="tab-top-lenders"
             onClick={() => setActiveCategory('top_lenders')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-4 py-3 rounded-2xl text-sm font-bold border-2 border-[#1A1A1A] press cursor-pointer flex items-center gap-2 ${
               activeCategory === 'top_lenders'
-                ? 'bg-blue-600 text-white shadow-md scale-105'
-                : 'bg-surface border border-divider text-ink-secondary hover:text-ink hover:bg-canvas'
+                ? 'tile-pink shadow-md'
+                : 'bg-surface text-ink'
             }`}
           >
             <Package className="w-4 h-4" />
             <span>Top Gear Owners (5-Star Owner)</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-black">
+            <span className="px-2 py-0.5 rounded-full text-[11px] bg-[#1A1A1A] text-[#FFF8EF] font-bold">
               Top 10
             </span>
           </button>
@@ -216,15 +217,15 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
           <button
             id="tab-top-borrowers"
             onClick={() => setActiveCategory('top_borrowers')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-4 py-3 rounded-2xl text-sm font-bold border-2 border-[#1A1A1A] press cursor-pointer flex items-center gap-2 ${
               activeCategory === 'top_borrowers'
-                ? 'bg-purple-600 text-white shadow-md scale-105'
-                : 'bg-surface border border-divider text-ink-secondary hover:text-ink hover:bg-canvas'
+                ? 'tile-sky shadow-md'
+                : 'bg-surface text-ink'
             }`}
           >
             <Users className="w-4 h-4" />
             <span>Top Renters (5-Star Renter)</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-black">
+            <span className="px-2 py-0.5 rounded-full text-[11px] bg-[#1A1A1A] text-[#FFF8EF] font-bold">
               Top 10
             </span>
           </button>
@@ -233,15 +234,15 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
           <button
             id="tab-top-sharers"
             onClick={() => setActiveCategory('top_sharers')}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-4 py-3 rounded-2xl text-sm font-bold border-2 border-[#1A1A1A] press cursor-pointer flex items-center gap-2 ${
               activeCategory === 'top_sharers'
-                ? 'bg-emerald-600 text-white shadow-md scale-105'
-                : 'bg-surface border border-divider text-ink-secondary hover:text-ink hover:bg-canvas'
+                ? 'tile-mint shadow-md'
+                : 'bg-surface text-ink'
             }`}
           >
             <Gift className="w-4 h-4" />
             <span>Free Community Lenders (5-Star Free)</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-white/20 font-black">
+            <span className="px-2 py-0.5 rounded-full text-[11px] bg-[#1A1A1A] text-[#FFF8EF] font-bold">
               Top 10
             </span>
           </button>
@@ -249,28 +250,28 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
         </div>
 
         {/* Category Description Banner */}
-        <div className="p-4 rounded-2xl bg-surface border border-divider shadow-xs text-center mb-8 max-w-3xl mx-auto animate-in fade-in duration-200">
+        <div className="p-5 rounded-2xl bg-surface border-2 border-divider text-left mb-8 animate-in fade-in duration-200">
           {activeCategory === 'top_rated' && (
-            <p className="text-xs text-ink-secondary leading-relaxed">
+            <p className="text-sm leading-relaxed text-ink">
               <strong className="text-ink">Trust Rating Leaderboard:</strong> Ranked by combined 
               average rating across all 3 community roles (Gear Owner, Renter, and Free Community Lender). 
               Denotes overall peer reliability, participation, and stellar reputation in the community!
             </p>
           )}
           {activeCategory === 'top_lenders' && (
-            <p className="text-xs text-ink-secondary leading-relaxed">
+            <p className="text-sm leading-relaxed text-ink">
               <strong className="text-ink">Top Gear Owners Leaderboard:</strong> Ranked by Gear Owner Rating, 
               awarded by renters for equipment quality, immaculate hygiene, prompt communication, and smooth rental handover.
             </p>
           )}
           {activeCategory === 'top_borrowers' && (
-            <p className="text-xs text-ink-secondary leading-relaxed">
+            <p className="text-sm leading-relaxed text-ink">
               <strong className="text-ink">Top Renters Leaderboard:</strong> Ranked by Renter Rating, 
               awarded by gear owners for treating equipment with the utmost care, respect, and returning 100% on schedule.
             </p>
           )}
           {activeCategory === 'top_sharers' && (
-            <p className="text-xs text-ink-secondary leading-relaxed">
+            <p className="text-sm leading-relaxed text-ink">
               <strong className="text-ink">Top Free Community Lenders Leaderboard:</strong> Ranked by Free Lender Rating, 
               awarded by neighbors for generous spirit and community support by lending gear completely free of charge (₹0).
             </p>
@@ -363,7 +364,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                     )}
                   </div>
 
-                  <div className="pt-2 flex items-center justify-between gap-2 border-t border-divider/60">
+                  <div className="pt-2 flex items-center justify-between gap-2 border-t-2 border-divider/60">
                     <div className="flex flex-wrap gap-1.5">
                       {topThree[1].badges.map((b, i) => (
                         <span key={i} className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
@@ -524,7 +525,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                     )}
                   </div>
 
-                  <div className="pt-2 flex items-center justify-between gap-2 border-t border-divider/60">
+                  <div className="pt-2 flex items-center justify-between gap-2 border-t-2 border-divider/60">
                     <div className="flex flex-wrap gap-1.5">
                       {topThree[2].badges.map((b, i) => (
                         <span key={i} className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300">
@@ -549,9 +550,9 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 
             {/* 3.2 RANKS #4 THROUGH #10 LIST */}
             {remainingMembers.length > 0 && (
-              <div className="bg-surface rounded-3xl border border-divider overflow-hidden shadow-md">
+              <div className="bg-surface rounded-3xl border-2 border-divider overflow-hidden shadow-md">
                 
-                <div className="px-6 py-4 border-b border-divider bg-canvas/60 flex items-center justify-between">
+                <div className="px-6 py-4 border-b-2 border-divider bg-canvas/60 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Award className="w-4 h-4 text-brand" />
                     <span className="text-xs font-black uppercase text-ink tracking-wider font-display">
@@ -669,13 +670,13 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 
         {/* Empty State when ranking list has no members yet */}
         {!isLoading && !error && currentList.length === 0 && (
-          <div className="p-10 sm:p-14 rounded-3xl bg-surface border border-divider text-center space-y-4 max-w-xl mx-auto shadow-sm my-6">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
-              <Star className="w-6 h-6 fill-amber-400 text-amber-400" />
+          <div className="p-10 sm:p-14 rounded-[1.9rem] bg-surface border-2 border-dashed border-divider text-center space-y-4 my-6">
+            <div className="w-24 h-24 rounded-[44%_56%_50%_50%] tile-butter border-2 border-[#1A1A1A] flex items-center justify-center mx-auto">
+              <Star className="w-11 h-11 text-[#1A1A1A] stroke-[1.6]" />
             </div>
             <div className="space-y-1.5">
-              <h3 className="text-base sm:text-lg font-black text-ink font-display">
-                No Ranked Champions Yet
+              <h3 className="text-3xl font-extrabold text-ink font-display">
+                No ranked champions yet
               </h3>
               <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
                 The community ranking list is reserved exclusively for members with actual, verified post-rental reviews. As neighbors complete rentals and review each other, our top champions will appear here!
@@ -688,64 +689,66 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 
       {/* 4. ANTI-OWNERSHIP PLEDGE & GUIDELINES */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <div className="bg-gradient-to-r from-brand/10 via-purple-500/10 to-brand/5 rounded-3xl border border-divider p-6 sm:p-10 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-divider text-xs font-black uppercase text-ink tracking-wider">
-            <HeartHandshake className="w-4 h-4 text-brand" />
-            <span>Community Guidelines & Anti-Ownership Manifesto</span>
+        <div className="space-y-8">
+          <div className="section-head flex-wrap">
+            <span className="num">04</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-ink font-display">How to stay in the Top 10</h2>
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-ink-secondary font-medium"><HeartHandshake className="w-4 h-4" aria-hidden="true" />Community guidelines &amp; anti-ownership manifesto</span>
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-black text-ink font-display">
-            How To Stay In The Top 10
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-left pt-2">
-            <div className="p-4 rounded-2xl bg-surface/90 border border-divider space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
-                <Clock className="w-4 h-4" />
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 text-left">
+            <div className="md:col-span-7 tile-pink border-2 border-[#1A1A1A] rounded-[1.75rem_1.75rem_1.75rem_5rem] p-7 min-h-[220px] flex flex-col justify-between gap-5 shadow-lg lift">
+              <div className="flex items-start justify-between"><div className="w-14 h-14 rounded-2xl bg-pastel-cream border-2 border-[#1A1A1A] flex items-center justify-center">
+                <Clock className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h4 className="font-extrabold text-xs text-ink uppercase">Be Punctual</h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">
+              <span className="font-display font-extrabold text-5xl leading-[0.8]">01</span></div>
+              <div><h3 className="font-display font-extrabold text-2xl sm:text-3xl">Be punctual</h3>
+              <p className="text-[15px] leading-relaxed mt-2 max-w-lg">
                 Always stick to your agreed calendar handover time. 100% on-time returns elevate your Trust Score.
-              </p>
+              </p></div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-surface/90 border border-divider space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
+            <div className="md:col-span-5 tile-butter border-2 border-[#1A1A1A] rounded-[1.75rem_5rem_1.75rem_1.75rem] p-7 min-h-[220px] flex flex-col justify-between gap-5 shadow-lg lift">
+              <div className="flex items-start justify-between"><div className="w-14 h-14 rounded-2xl bg-pastel-cream border-2 border-[#1A1A1A] flex items-center justify-center">
+                <Sparkles className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h4 className="font-extrabold text-xs text-ink uppercase">Treat Gear Like Gold</h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">
+              <span className="font-display font-extrabold text-5xl leading-[0.8]">02</span></div>
+              <div><h3 className="font-display font-extrabold text-2xl sm:text-3xl">Treat gear like gold</h3>
+              <p className="text-[15px] leading-relaxed mt-2 max-w-lg">
                 Return items in clean, pristine condition. Great gear hygiene earns you 5-star reviews from owners.
-              </p>
+              </p></div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-surface/90 border border-divider space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center">
-                <MessageSquare className="w-4 h-4" />
+            <div className="md:col-span-5 tile-sky border-2 border-[#1A1A1A] rounded-[5rem_1.75rem_1.75rem_1.75rem] p-7 min-h-[220px] flex flex-col justify-between gap-5 shadow-lg lift">
+              <div className="flex items-start justify-between"><div className="w-14 h-14 rounded-2xl bg-pastel-cream border-2 border-[#1A1A1A] flex items-center justify-center">
+                <MessageSquare className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h4 className="font-extrabold text-xs text-ink uppercase">Communicate Early</h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">
+              <span className="font-display font-extrabold text-5xl leading-[0.8]">03</span></div>
+              <div><h3 className="font-display font-extrabold text-2xl sm:text-3xl">Communicate early</h3>
+              <p className="text-[15px] leading-relaxed mt-2 max-w-lg">
                 Coordinate pickup logistics via Rentu chat. Prompt responders earn top community reputation and verified peer standing.
-              </p>
+              </p></div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-surface/90 border border-divider space-y-2">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                <Gift className="w-4 h-4" />
+            <div className="md:col-span-7 tile-mint border-2 border-[#1A1A1A] rounded-[1.75rem_1.75rem_5rem_1.75rem] p-7 min-h-[220px] flex flex-col justify-between gap-5 shadow-lg lift">
+              <div className="flex items-start justify-between"><div className="w-14 h-14 rounded-2xl bg-pastel-cream border-2 border-[#1A1A1A] flex items-center justify-center">
+                <Gift className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h4 className="font-extrabold text-xs text-ink uppercase">Give Back & Share</h4>
-              <p className="text-xs text-ink-secondary leading-relaxed">
+              <span className="font-display font-extrabold text-5xl leading-[0.8]">04</span></div>
+              <div><h3 className="font-display font-extrabold text-2xl sm:text-3xl">Give back & share</h3>
+              <p className="text-[15px] leading-relaxed mt-2 max-w-lg">
                 List idle items or offer free sharing. Helping students and neighbors unlocks our Free Sharer Badge!
-              </p>
+              </p></div>
             </div>
           </div>
 
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
+          <div className="md:col-span-12 bg-[#1A1A1A] text-[#FFF8EF] rounded-[2rem] p-8 sm:p-10 flex flex-wrap items-center gap-4 mt-2">
+            <span className="flex-1 min-w-[260px] font-display font-extrabold text-3xl sm:text-4xl leading-tight">Ready to climb the board?</span>
             <button
               onClick={onExploreGear}
-              className="btn-primary text-xs shadow-pink cursor-pointer"
+              className="btn-primary text-sm cursor-pointer !border-[#FFF8EF]"
             >
-              Explore Gear Rentals
+              Explore gear rentals
             </button>
             <button
               onClick={() => {
@@ -755,9 +758,9 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                   onOpenDropGear();
                 }
               }}
-              className="btn-secondary text-xs cursor-pointer font-bold"
+              className="inline-flex items-center px-5 py-2.5 rounded-2xl tile-mint border-2 border-[#FFF8EF] font-bold text-sm press cursor-pointer"
             >
-              List Your Gear
+              List your gear
             </button>
             <button
               onClick={() => {
@@ -767,9 +770,9 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                   onOpenDropWish();
                 }
               }}
-              className="btn-secondary text-xs cursor-pointer font-bold text-brand hover:border-brand/40"
+              className="inline-flex items-center px-5 py-2.5 rounded-2xl tile-butter border-2 border-[#FFF8EF] font-bold text-sm press cursor-pointer"
             >
-              Post a Wish / Request
+              Post a wish / request
             </button>
           </div>
         </div>
