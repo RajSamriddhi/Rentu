@@ -540,11 +540,11 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
       <div 
-        className="bg-surface border border-divider rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
+        className="bg-surface border-2 border-divider rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-divider flex items-center justify-between shrink-0 bg-surface">
+        <div className="px-6 py-4 border-b-2 border-divider flex items-center justify-between shrink-0 bg-surface">
           <div className="flex items-center gap-3">
             <img
               src={booking.item_images?.[0] || 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80'}
@@ -593,7 +593,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
         </div>
 
         {/* 5-Stage Visual Stepper (Mobile Optimized: no horizontal overflow) */}
-        <div className="px-3 sm:px-6 py-2.5 sm:py-3 border-b border-divider bg-canvas/40 overflow-x-auto no-scrollbar shrink-0">
+        <div className="px-3 sm:px-6 py-2.5 sm:py-3 border-b-2 border-divider bg-canvas/40 overflow-x-auto no-scrollbar shrink-0">
           <div className="flex items-center justify-between w-full min-w-0 gap-0.5 sm:gap-1">
             {stagesList.map((st, i) => {
               const isPast = currentStage > st.number;
@@ -608,7 +608,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                       isPast
                         ? 'bg-emerald-600 text-white shadow-xs'
                         : isCurrent
-                        ? 'bg-brand text-white ring-2 sm:ring-4 ring-brand/20 shadow-pink'
+                        ? 'bg-brand text-white ring-2 sm:ring-4 ring-brand/20 shadow-md'
                         : 'bg-canvas border border-divider text-ink-secondary/70'
                     }`}>
                       {isPast ? <Check className="w-3 h-3 stroke-[3]" /> : st.number}
@@ -649,8 +649,8 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
           )}
 
           {/* Rental Period & Product Overview (Prominently visible across all stages) */}
-          <div className="p-4 rounded-2xl bg-canvas border border-divider space-y-2.5 text-xs">
-            <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-divider/60">
+          <div className="p-4 rounded-2xl bg-canvas border-2 border-divider space-y-2.5 text-xs">
+            <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b-2 border-divider/60">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-brand shrink-0" />
                 <span className="font-extrabold text-ink">Rental Duration:</span>
@@ -686,7 +686,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
             </div>
 
             {(booking.pickup_locality || booking.item_locality) && (
-              <div className="pt-2 border-t border-divider/60 flex items-center gap-1.5 text-ink-secondary text-[11px]">
+              <div className="pt-2 border-t-2 border-divider/60 flex items-center gap-1.5 text-ink-secondary text-[11px]">
                 <MapPin className="w-3.5 h-3.5 text-brand shrink-0" />
                 <span className="truncate">
                   Location: <span className="font-bold text-ink">{booking.pickup_locality || booking.item_locality}</span>
@@ -711,7 +711,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
               </div>
 
               {/* Cancellation Option for Stage 1 */}
-              <div className="pt-3 border-t border-divider flex items-center justify-between bg-canvas/40 p-3 rounded-2xl">
+              <div className="pt-3 border-t-2 border-divider flex items-center justify-between bg-canvas/40 p-3 rounded-2xl">
                 <span className="text-[11px] text-ink-secondary">Need to cancel before pickup?</span>
                 <button
                   type="button"
@@ -748,7 +748,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                 </div>
               ) : pickupTiming.isBefore ? (
                 /* LOCKED (Meetup time not arrived yet) */
-                <div className="p-6 rounded-3xl bg-canvas border border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
+                <div className="p-6 rounded-3xl bg-canvas border-2 border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center border border-amber-500/20 shadow-xs">
                     <Lock className="w-7 h-7 stroke-[2]" />
                   </div>
@@ -770,7 +770,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-3.5 bg-surface rounded-2xl border border-divider text-xs space-y-1.5 text-left">
+                  <div className="p-3.5 bg-surface rounded-2xl border-2 border-divider text-xs space-y-1.5 text-left">
                     <div className="flex items-center justify-between font-medium text-ink-secondary">
                       <span>1-Hour Verification Window:</span>
                       <span className="font-bold text-ink">{pickupTiming.scheduledFormatted} – {pickupTiming.windowEndFormatted}</span>
@@ -787,7 +787,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                 </div>
               ) : isBorrower ? (
                 /* ACTIVE - RENTER VIEW: SHOWS CODE TO OWNER */
-                <div className="p-6 rounded-3xl bg-canvas border border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
+                <div className="p-6 rounded-3xl bg-canvas border-2 border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
                   {/* Live Countdown Timer */}
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 text-xs font-black shadow-xs">
                     <span className="relative flex h-2 w-2">
@@ -809,14 +809,14 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
 
                   {/* 6-Digit Code */}
                   <div className="flex items-center justify-center gap-2">
-                    <span className="font-mono text-3xl font-black tracking-widest text-brand bg-surface px-6 py-3 rounded-2xl border border-brand/30 shadow-pink">
+                    <span className="font-mono text-3xl font-black tracking-widest text-brand bg-surface px-6 py-3 rounded-2xl border border-brand/30 shadow-md">
                       {booking.pickup_code || '------'}
                     </span>
                     {booking.pickup_code && (
                       <button
                         type="button"
                         onClick={() => handleCopy(booking.pickup_code!)}
-                        className="p-3.5 rounded-2xl bg-surface border border-divider text-ink-secondary hover:text-brand transition-colors cursor-pointer"
+                        className="p-3.5 rounded-2xl bg-surface border-2 border-divider text-ink-secondary hover:text-brand transition-colors cursor-pointer"
                         title="Copy pickup code"
                       >
                         <Copy className="w-4 h-4" />
@@ -845,7 +845,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                 </div>
               ) : (
                 /* ACTIVE - OWNER VIEW: INPUT CODE FROM RENTER */
-                <div className="p-6 rounded-3xl bg-canvas border border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
+                <div className="p-6 rounded-3xl bg-canvas border-2 border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
                   {/* Live Countdown Timer */}
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 text-xs font-black shadow-xs">
                     <span className="relative flex h-2 w-2">
@@ -872,13 +872,13 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                       value={pickupCodeInput}
                       onChange={(e) => setPickupCodeInput(e.target.value.replace(/\D/g, ''))}
                       placeholder="6-digit code"
-                      className="bg-surface border border-divider rounded-2xl px-4 py-3 text-center font-mono text-xl font-black tracking-widest text-ink outline-none focus:border-brand flex-1"
+                      className="bg-surface border-2 border-divider rounded-2xl px-4 py-3 text-center font-mono text-xl font-black tracking-widest text-ink outline-none focus:border-brand flex-1"
                     />
                     <button
                       type="button"
                       onClick={() => handleVerifyPickup()}
                       disabled={isVerifying || pickupCodeInput.length !== 6}
-                      className="btn-primary text-xs px-5 py-3.5 font-bold shadow-pink cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                      className="btn-primary text-xs px-5 py-3.5 font-bold shadow-md cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                     >
                       {isVerifying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4 stroke-[3]" />}
                       <span>Confirm</span>
@@ -954,7 +954,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
               </div>
 
               {/* Active countdown card */}
-              <div className="p-5 rounded-2xl bg-canvas border border-divider space-y-3">
+              <div className="p-5 rounded-2xl bg-canvas border-2 border-divider space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-brand" />
@@ -965,7 +965,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-divider">
+                <div className="flex items-center justify-between text-xs pt-2 border-t-2 border-divider">
                   <span className="font-bold text-ink flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-brand" />
                     <span>Return Location:</span>
@@ -997,7 +997,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
             <div className="space-y-4 animate-in fade-in">
               {!returnWindow.isAvailable ? (
                 /* LOCKED (Return time has not arrived yet) */
-                <div className="p-6 rounded-3xl bg-canvas border border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
+                <div className="p-6 rounded-3xl bg-canvas border-2 border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
                   <div className="w-14 h-14 mx-auto rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-500/20 shadow-xs">
                     <Lock className="w-7 h-7 stroke-[2]" />
                   </div>
@@ -1019,7 +1019,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                     </p>
                   </div>
 
-                  <div className="p-3.5 bg-surface rounded-2xl border border-divider text-xs space-y-1.5 text-left">
+                  <div className="p-3.5 bg-surface rounded-2xl border-2 border-divider text-xs space-y-1.5 text-left">
                     <div className="flex items-center justify-between font-medium text-ink-secondary">
                       <span>Scheduled Return Time:</span>
                       <span className="font-bold text-ink">Starts at {returnWindow.scheduledTimeFormatted} (No time limit)</span>
@@ -1036,7 +1036,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                 </div>
               ) : isLender ? (
                 /* ACTIVE - OWNER (LENDER) VIEW: PROVIDES CODE OR QR TO RENTER */
-                <div className="p-6 rounded-3xl bg-canvas border border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
+                <div className="p-6 rounded-3xl bg-canvas border-2 border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/25 text-xs font-black shadow-xs">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
@@ -1063,7 +1063,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCopy(booking.return_code || '')}
-                        className="p-3.5 rounded-2xl bg-surface border border-divider text-ink-secondary hover:text-brand transition-colors cursor-pointer"
+                        className="p-3.5 rounded-2xl bg-surface border-2 border-divider text-ink-secondary hover:text-brand transition-colors cursor-pointer"
                         title="Copy return code"
                       >
                         <Copy className="w-4 h-4" />
@@ -1083,7 +1083,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                 </div>
               ) : (
                 /* ACTIVE - RENTER VIEW: INPUTS CODE RECEIVED FROM LENDER / SCANS QR */
-                <div className="p-6 rounded-3xl bg-canvas border border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
+                <div className="p-6 rounded-3xl bg-canvas border-2 border-divider text-center space-y-4 max-w-md mx-auto shadow-xs">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/25 text-xs font-black shadow-xs">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
@@ -1108,13 +1108,13 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                       value={returnCodeInput}
                       onChange={(e) => setReturnCodeInput(e.target.value.replace(/\D/g, ''))}
                       placeholder="6-digit return code"
-                      className="bg-surface border border-divider rounded-2xl px-4 py-3 text-center font-mono text-xl font-black tracking-widest text-ink outline-none focus:border-brand flex-1"
+                      className="bg-surface border-2 border-divider rounded-2xl px-4 py-3 text-center font-mono text-xl font-black tracking-widest text-ink outline-none focus:border-brand flex-1"
                     />
                     <button
                       type="button"
                       onClick={() => handleVerifyReturn()}
                       disabled={isVerifying || returnCodeInput.length !== 6}
-                      className="btn-primary text-xs px-5 py-3.5 font-bold shadow-pink cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 shrink-0"
+                      className="btn-primary text-xs px-5 py-3.5 font-bold shadow-md cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50 shrink-0"
                     >
                       {isVerifying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4 stroke-[3]" />}
                       <span>Confirm Return</span>
@@ -1181,7 +1181,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
               </div>
 
               {/* Total Rental Amount Card */}
-              <div className="p-5 rounded-2xl bg-canvas border border-divider text-center space-y-1.5 max-w-sm mx-auto shadow-xs">
+              <div className="p-5 rounded-2xl bg-canvas border-2 border-divider text-center space-y-1.5 max-w-sm mx-auto shadow-xs">
                 <span className="text-[11px] font-bold text-ink-secondary uppercase tracking-wider block">
                   {Number(booking.total_price) === 0
                     ? 'Exchange Type'
@@ -1230,7 +1230,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                           onClose();
                           onLeaveReview(booking);
                         }}
-                        className="btn-primary w-full py-3 text-xs sm:text-sm font-bold shadow-pink inline-flex items-center justify-center gap-2 cursor-pointer"
+                        className="btn-primary w-full py-3 text-xs sm:text-sm font-bold shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Star className="w-4 h-4 fill-white" />
                         <span>Leave Verified Review</span>
@@ -1243,7 +1243,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                       type="button"
                       onClick={handleConfirmPayment}
                       disabled={isVerifying}
-                      className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold shadow-pink flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                      className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                     >
                       {isVerifying ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
@@ -1265,7 +1265,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                           type="button"
                           onClick={handleConfirmPayment}
                           disabled={isVerifying}
-                          className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold shadow-pink flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           {isVerifying ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1276,7 +1276,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                         </button>
                       </>
                     ) : (
-                      <div className="p-4 rounded-2xl bg-surface border border-divider text-center space-y-1.5">
+                      <div className="p-4 rounded-2xl bg-surface border-2 border-divider text-center space-y-1.5">
                         <div className="text-xs font-bold text-ink flex items-center justify-center gap-1.5">
                           <Clock className="w-4 h-4 text-brand" />
                           <span>Waiting for {otherPartyName} to send payment</span>
@@ -1329,7 +1329,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
                           type="button"
                           onClick={() => handleSubmitPayment(paymentMethod)}
                           disabled={isSubmittingPayment}
-                          className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold shadow-pink flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           {isSubmittingPayment ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -1348,7 +1348,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 border-t border-divider bg-surface shrink-0 flex items-center justify-between text-xs text-ink-secondary">
+        <div className="px-6 py-3.5 border-t-2 border-divider bg-surface shrink-0 flex items-center justify-between text-xs text-ink-secondary">
           <div className="flex items-center gap-2">
             <span className="font-bold text-ink">Booking ID:</span>
             <span className="font-mono text-[11px]">{booking.id.slice(0, 8)}</span>
@@ -1370,7 +1370,7 @@ export const BookingStageModal: React.FC<BookingStageModalProps> = ({
       {/* Confirmation Dialog for Cancellation */}
       {showCancelConfirm && (
         <div className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-surface border border-divider rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-ink">
+          <div className="bg-surface border-2 border-divider rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-ink">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-2xl bg-red-500/10 text-red-500 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5 stroke-[2.5]" />
