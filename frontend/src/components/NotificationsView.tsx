@@ -391,7 +391,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
         {onOpenAuth && (
           <button
             onClick={onOpenAuth}
-            className="btn-primary text-xs px-6 py-2.5 shadow-pink font-bold cursor-pointer"
+            className="btn-primary text-xs px-6 py-2.5 shadow-md font-bold cursor-pointer"
           >
             Sign In to Continue
           </button>
@@ -403,7 +403,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 animate-in fade-in duration-200">
       {/* Top Header Card */}
-      <div className="bg-surface border border-divider rounded-3xl p-5 sm:p-6 mb-6 shadow-xs">
+      <div className="bg-surface border-2 border-divider rounded-3xl p-5 sm:p-6 mb-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
@@ -443,7 +443,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 mt-5 pt-4 border-t border-divider">
+        <div className="flex items-center gap-2 mt-5 pt-4 border-t-2 border-divider">
           <button
             onClick={() => setActiveFilter('all')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
@@ -476,12 +476,12 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
 
       {/* Notifications List Body */}
       {isLoading ? (
-        <div className="bg-surface border border-divider rounded-3xl p-12 text-center text-ink-secondary space-y-3 shadow-xs">
+        <div className="bg-surface border-2 border-divider rounded-3xl p-12 text-center text-ink-secondary space-y-3 shadow-xs">
           <div className="w-10 h-10 rounded-full border-2 border-brand border-t-transparent animate-spin mx-auto" />
           <p className="text-xs font-medium">Loading your activity...</p>
         </div>
       ) : filteredNotifications.length === 0 ? (
-        <div className="bg-surface border border-divider rounded-3xl p-10 sm:p-14 text-center space-y-4 shadow-xs">
+        <div className="bg-surface border-2 border-divider rounded-3xl p-10 sm:p-14 text-center space-y-4 shadow-xs">
           <div className="w-14 h-14 rounded-full bg-brand-soft/60 text-brand flex items-center justify-center mx-auto shadow-inner">
             <Bell className="w-7 h-7" />
           </div>
@@ -498,7 +498,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           <div className="pt-2 flex items-center justify-center gap-3">
             <button
               onClick={() => onNavigateTab('explore')}
-              className="btn-primary text-xs px-4 py-2 font-bold flex items-center gap-1.5 cursor-pointer shadow-pink"
+              className="btn-primary text-xs px-4 py-2 font-bold flex items-center gap-1.5 cursor-pointer shadow-md"
             >
               <Compass className="w-3.5 h-3.5" />
               <span>Explore Gear</span>
@@ -527,7 +527,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
               </div>
 
               {/* Day Items Container */}
-              <div className="bg-surface border border-divider rounded-3xl overflow-hidden shadow-xs divide-y divide-divider/50">
+              <div className="bg-surface border-2 border-divider rounded-3xl overflow-hidden shadow-xs divide-y divide-divider/50">
                 {group.items.map((n) => {
                   const isUnread = !n.is_read && !n.read_at;
                   const micro = getMicroBadge(n.type);
