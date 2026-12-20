@@ -50,8 +50,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             className="fixed inset-0" 
             onClick={() => setShowPostSheet(false)} 
           />
-          <div className="relative bg-surface border-t border-divider rounded-t-3xl p-5 shadow-2xl space-y-3 z-10 animate-in slide-in-from-bottom duration-200">
-            <div className="flex items-center justify-between pb-2 border-b border-divider">
+          <div className="relative bg-surface border-t-2 border-x-2 border-[#1A1A1A] rounded-t-[2rem] p-5 shadow-2xl space-y-3 z-10 animate-in slide-in-from-bottom duration-200">
+            <div className="flex items-center justify-between pb-2 border-b-2 border-divider">
               <span className="text-xs font-black uppercase text-ink tracking-wider font-display">
                 Create on Rentu⁺
               </span>
@@ -69,14 +69,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   setShowPostSheet(false);
                   onOpenDropGear();
                 }}
-                className="w-full text-left p-3.5 rounded-2xl bg-canvas hover:bg-pink-50 dark:hover:bg-pink-950/30 border border-divider flex items-center gap-3 transition-colors cursor-pointer"
+                className="w-full text-left p-3.5 rounded-2xl tile-pink border-2 border-[#1A1A1A] shadow-md flex items-center gap-3 press cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-full bg-brand-soft text-brand flex items-center justify-center shrink-0">
-                  <Plus className="w-5 h-5 text-brand" />
+                <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#1A1A1A] flex items-center justify-center shrink-0">
+                  <Plus className="w-5 h-5 text-[#1A1A1A]" />
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-ink">List Gear for Rent</div>
-                  <div className="text-[11px] text-ink-secondary">Monetize cameras, tools, camping equipment</div>
+                  <div className="font-bold text-sm text-[#1A1A1A]">List Gear for Rent</div>
+                  <div className="text-[11px] text-[#1A1A1A]">Monetize cameras, tools, camping equipment</div>
                 </div>
               </button>
 
@@ -85,14 +85,14 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                   setShowPostSheet(false);
                   onOpenDropWish();
                 }}
-                className="w-full text-left p-3.5 rounded-2xl bg-canvas hover:bg-purple-50 dark:hover:bg-purple-950/30 border border-divider flex items-center gap-3 transition-colors cursor-pointer"
+                className="w-full text-left p-3.5 rounded-2xl tile-lilac border-2 border-[#1A1A1A] shadow-md flex items-center gap-3 press cursor-pointer"
               >
-                <div className="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-600 flex items-center justify-center shrink-0">
-                  <Target className="w-5 h-5 text-purple-600" />
+                <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#1A1A1A] flex items-center justify-center shrink-0">
+                  <Target className="w-5 h-5 text-[#1A1A1A]" />
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-ink">Post a Request</div>
-                  <div className="text-[11px] text-ink-secondary">Ask neighbors for gear you need to borrow</div>
+                  <div className="font-bold text-sm text-[#1A1A1A]">Post a Request</div>
+                  <div className="text-[11px] text-[#1A1A1A]">Ask neighbors for gear you need to borrow</div>
                 </div>
               </button>
             </div>
@@ -103,13 +103,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       {/* Modern Fixed Bottom Navigation Bar */}
       <nav 
         aria-label="Mobile navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 dark:bg-[#111218]/95 backdrop-blur-md border-t border-divider px-3 py-1.5 flex items-center justify-around shadow-lg pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="lg:hidden fixed left-3 right-3 z-40 bg-[#1A1A1A] border-2 border-[#1A1A1A] rounded-[1.6rem] px-2 py-2 flex items-center justify-around shadow-[4px_4px_0_0_#FF8FB8]" style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       >
         {/* Tab 1: Home */}
         <button
           onClick={() => setActiveTab('home')}
-          className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold transition-all cursor-pointer ${
-            activeTab === 'home' ? 'text-brand scale-105' : 'text-ink-secondary hover:text-ink'
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold rounded-2xl transition-all cursor-pointer ${
+            activeTab === 'home' ? 'tile-pink rounded-2xl' : 'text-[#FFF8EF] hover:text-pastel-butter'
           }`}
         >
           <HomeIcon className="w-5 h-5" />
@@ -119,8 +119,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         {/* Tab 2: Marketplace (Items & Requests) */}
         <button
           onClick={() => setActiveTab('explore')}
-          className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold transition-all cursor-pointer ${
-            activeTab === 'explore' || activeTab === 'requests' ? 'text-brand scale-105' : 'text-ink-secondary hover:text-ink'
+          className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold rounded-2xl transition-all cursor-pointer ${
+            activeTab === 'explore' || activeTab === 'requests' ? 'tile-pink rounded-2xl' : 'text-[#FFF8EF] hover:text-pastel-butter'
           }`}
         >
           <Compass className="w-5 h-5" />
@@ -133,7 +133,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             {/* Center Action: Floating + Post button (ONLY VISIBLE AFTER LOGIN) */}
             <button
               onClick={() => setShowPostSheet(!showPostSheet)}
-              className="w-12 h-12 -mt-5 rounded-full bg-brand text-white flex items-center justify-center shadow-pink cursor-pointer transition-transform active:scale-90 hover:scale-105 border-4 border-surface"
+              className="w-12 h-12 rounded-2xl tile-butter border-2 border-[#FFF8EF] flex items-center justify-center cursor-pointer press"
               title="Post gear or request"
               aria-label="Create listing or request"
             >
@@ -144,13 +144,13 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             <button
               onClick={() => setActiveTab('messages')}
               className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold transition-all cursor-pointer relative ${
-                activeTab === 'messages' ? 'text-brand scale-105' : 'text-ink-secondary hover:text-ink'
+                activeTab === 'messages' ? 'tile-pink rounded-2xl' : 'text-[#FFF8EF] hover:text-pastel-butter'
               }`}
             >
               <div className="relative">
                 <MessageSquare className="w-5 h-5" />
                 {Boolean(unreadMessagesCount && unreadMessagesCount > 0) && (
-                  <span className="absolute -top-1 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-brand text-[9px] font-black text-white flex items-center justify-center leading-none shadow-sm animate-in zoom-in-75 duration-200">
+                  <span className="absolute -top-1 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-pastel-rose border border-[#1A1A1A] text-[9px] font-black text-[#1A1A1A] flex items-center justify-center leading-none shadow-sm animate-in zoom-in-75 duration-200">
                     {(unreadMessagesCount ?? 0) > 9 ? '9+' : unreadMessagesCount}
                   </span>
                 )}
@@ -161,15 +161,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             {/* Tab 5: Notifications */}
             <button
               onClick={() => setActiveTab('notifications')}
-              className={`flex flex-col items-center gap-1 py-1 px-1.5 text-[9.5px] font-bold transition-all cursor-pointer relative ${
-                activeTab === 'notifications' ? 'text-brand scale-105' : 'text-ink-secondary hover:text-ink'
+              className={`flex flex-col items-center gap-1 py-1 px-1.5 text-[9.5px] font-bold rounded-2xl transition-all cursor-pointer relative ${
+                activeTab === 'notifications' ? 'tile-pink rounded-2xl' : 'text-[#FFF8EF] hover:text-pastel-butter'
               }`}
               title="Notifications"
             >
               <div className="relative">
                 <Bell className="w-5 h-5" />
                 {Boolean(unreadNotificationsCount && unreadNotificationsCount > 0) && (
-                  <span className="absolute -top-1 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-brand text-[9px] font-black text-white flex items-center justify-center leading-none shadow-sm animate-in zoom-in-75 duration-200">
+                  <span className="absolute -top-1 -right-2 min-w-[15px] h-3.5 px-1 rounded-full bg-pastel-rose border border-[#1A1A1A] text-[9px] font-black text-[#1A1A1A] flex items-center justify-center leading-none shadow-sm animate-in zoom-in-75 duration-200">
                     {(unreadNotificationsCount ?? 0) > 9 ? '9+' : unreadNotificationsCount}
                   </span>
                 )}
@@ -183,8 +183,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             {/* Tab 3: Community */}
             <button
               onClick={() => setActiveTab('community')}
-              className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold transition-all cursor-pointer ${
-                activeTab === 'community' ? 'text-brand scale-105' : 'text-ink-secondary hover:text-ink'
+              className={`flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold rounded-2xl transition-all cursor-pointer ${
+                activeTab === 'community' ? 'tile-pink rounded-2xl' : 'text-[#FFF8EF] hover:text-pastel-butter'
               }`}
             >
               <Users className="w-5 h-5" />
@@ -194,7 +194,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             {/* Tab 4: Sign In */}
             <button
               onClick={onOpenAuth}
-              className="flex flex-col items-center gap-1 py-1 px-2 text-[10px] font-bold text-brand transition-all cursor-pointer"
+              className="flex flex-col items-center gap-1 py-1.5 px-3 rounded-2xl text-[10px] font-bold tile-pink transition-all cursor-pointer"
             >
               <LogIn className="w-5 h-5" />
               <span>Sign In</span>
