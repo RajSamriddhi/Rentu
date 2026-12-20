@@ -251,9 +251,9 @@ export const RentalCalendar: React.FC<RentalCalendarProps> = ({
   const isEndTimePassedToday = isEndToday && endTime <= currentTimeStr;
 
   return (
-    <div className="bg-surface rounded-2xl border border-divider p-4 shadow-xs">
+    <div className="bg-surface rounded-2xl border-2 border-divider p-4 shadow-xs">
       {/* Header */}
-      <div className="flex items-center justify-between mb-3 pb-2 border-b border-divider">
+      <div className="flex items-center justify-between mb-3 pb-2 border-b-2 border-divider">
         <h4 className="text-xs sm:text-sm font-bold text-ink">
           {monthNames[currentMonth.getMonth()]} {currentMonth.getFullYear()}
         </h4>
@@ -336,7 +336,7 @@ export const RentalCalendar: React.FC<RentalCalendarProps> = ({
       )}
 
       {/* Subtle Legend */}
-      <div className="mt-3 pt-2.5 border-t border-divider flex items-center justify-between text-[11px] text-ink-secondary">
+      <div className="mt-3 pt-2.5 border-t-2 border-divider flex items-center justify-between text-[11px] text-ink-secondary">
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-brand" />
@@ -357,7 +357,7 @@ export const RentalCalendar: React.FC<RentalCalendarProps> = ({
 
       {/* Clean, Native-Styled Pickup & Return Time Selectors */}
       {(onSelectStartTime || onSelectEndTime) && (
-        <div className="mt-3 pt-3 border-t border-divider grid grid-cols-2 gap-3">
+        <div className="mt-3 pt-3 border-t-2 border-divider grid grid-cols-2 gap-3">
           <div>
             <label className="block text-[11px] font-semibold text-ink-secondary mb-1">
               Pickup time
