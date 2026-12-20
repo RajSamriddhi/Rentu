@@ -376,11 +376,11 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div 
-        className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border border-divider text-ink flex flex-col max-h-[88vh]"
+        className="relative bg-surface rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden border-2 border-divider text-ink flex flex-col max-h-[88vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-divider bg-surface shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-divider bg-surface shrink-0">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold text-ink font-display tracking-tight">
               List an Item
@@ -489,7 +489,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
           </div>
 
           {/* SECTION 2: Photos */}
-          <div className="space-y-3 pt-3 border-t border-divider">
+          <div className="space-y-3 pt-3 border-t-2 border-divider">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-ink">Photos *</span>
@@ -521,7 +521,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
 
             {/* Live Camera Viewfinder */}
             {isCameraActive && (
-              <div className="p-3 bg-canvas rounded-2xl border border-divider space-y-3">
+              <div className="p-3 bg-canvas rounded-2xl border-2 border-divider space-y-3">
                 <div className="relative aspect-video w-full max-w-sm mx-auto bg-black rounded-xl overflow-hidden">
                   <video 
                     ref={videoRef} 
@@ -535,7 +535,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
                   <button
                     type="button"
                     onClick={capturePhotoFromCamera}
-                    className="btn-primary text-xs px-4 py-1.5 shadow-pink font-bold cursor-pointer inline-flex items-center gap-1.5"
+                    className="btn-primary text-xs px-4 py-1.5 shadow-md font-bold cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <Camera className="w-3.5 h-3.5" />
                     <span>Snap Photo</span>
@@ -667,7 +667,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
           </div>
 
           {/* SECTION 3: Pricing & Delivery */}
-          <div className="space-y-4 pt-3 border-t border-divider">
+          <div className="space-y-4 pt-3 border-t-2 border-divider">
             <span className="text-xs font-bold text-ink block">Pricing & Delivery</span>
 
             {/* Type Toggle */}
@@ -740,7 +740,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
                   </button>
                 </div>
                 {offersDelivery && (
-                  <div className="flex items-center justify-between pt-1 border-t border-divider/60">
+                  <div className="flex items-center justify-between pt-1 border-t-2 border-divider/60">
                     <span className="text-[11px] text-ink-secondary">Fee</span>
                     <div className="relative w-24">
                       <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-secondary">₹</span>
@@ -776,7 +776,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
                   </button>
                 </div>
                 {offersPickup && (
-                  <div className="flex items-center justify-between pt-1 border-t border-divider/60">
+                  <div className="flex items-center justify-between pt-1 border-t-2 border-divider/60">
                     <span className="text-[11px] text-ink-secondary">Fee</span>
                     <div className="relative w-24">
                       <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-ink-secondary">₹</span>
@@ -796,7 +796,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
           </div>
 
           {/* SECTION 4: Handoff Location */}
-          <div className="space-y-3 pt-3 border-t border-divider">
+          <div className="space-y-3 pt-3 border-t-2 border-divider">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-ink flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-brand" />
@@ -818,7 +818,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsAddLocationOpen(true)}
-                  className="btn-primary text-xs px-3 py-1 font-bold shadow-pink cursor-pointer"
+                  className="btn-primary text-xs px-3 py-1 font-bold shadow-md cursor-pointer"
                 >
                   Set Location
                 </button>
@@ -858,7 +858,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
         </form>
 
         {/* Clean, Non-overlapping Fixed Footer outside scrollable form */}
-        <div className="px-6 py-4 border-t border-divider bg-surface shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="px-6 py-4 border-t-2 border-divider bg-surface shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-[11px] text-ink-muted flex items-center gap-1.5 self-start sm:self-auto">
             <ShieldCheck className="w-3.5 h-3.5 text-brand shrink-0" />
             <span>Items are reviewed by admin before appearing in public search.</span>
@@ -878,7 +878,7 @@ export const DropGearModal: React.FC<DropGearModalProps> = ({
               type="submit"
               form="drop-gear-form"
               disabled={isSubmitting || isUploading}
-              className="btn-primary text-xs px-6 py-2.5 shadow-pink cursor-pointer inline-flex items-center gap-2 font-bold disabled:opacity-50"
+              className="btn-primary text-xs px-6 py-2.5 shadow-md cursor-pointer inline-flex items-center gap-2 font-bold disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
