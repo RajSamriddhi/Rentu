@@ -196,11 +196,11 @@ export const SetLocationModal: React.FC<SetLocationModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
       <div 
-        className="relative bg-surface w-full max-w-lg rounded-3xl border border-divider shadow-2xl overflow-hidden my-auto"
+        className="relative bg-surface w-full max-w-lg rounded-3xl border-2 border-divider shadow-2xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-divider bg-surface">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-divider bg-surface">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-brand-soft text-brand flex items-center justify-center">
               <MapPin className="w-4 h-4" />
@@ -385,7 +385,7 @@ export const SetLocationModal: React.FC<SetLocationModalProps> = ({
             </div>
 
             {/* Footer Buttons */}
-            <div className="pt-3 border-t border-divider flex items-center justify-between gap-3">
+            <div className="pt-3 border-t-2 border-divider flex items-center justify-between gap-3">
               {canSkip ? (
                 <button
                   type="button"
