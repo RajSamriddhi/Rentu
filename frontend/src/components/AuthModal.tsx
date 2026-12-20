@@ -187,18 +187,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-150">
       <div 
-        className="relative bg-surface w-full max-w-sm rounded-3xl border border-divider shadow-2xl overflow-hidden my-auto"
+        className="relative bg-surface w-full max-w-md rounded-[2rem] border-2 border-[#1A1A1A] shadow-[8px_8px_0_0_#FF8FB8] overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Segmented Tab Switch */}
-        <div className="px-5 sm:px-6 pt-4 pb-3 border-b border-divider bg-surface">
+        <div className="px-6 sm:px-7 pt-5 pb-4 border-b-2 border-divider tile-pink">
           <div className="flex items-center justify-between mb-3">
-            <span className="font-extrabold text-xl text-ink tracking-tight font-display">
-              Rentu<sup className="text-brand font-black text-sm">⁺</sup>
+            <span className="font-extrabold text-2xl text-[#1A1A1A] tracking-tight font-display flex items-start gap-0.5">
+              Rentu<svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3 mt-1"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#1A1A1A" /></svg>
             </span>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full hover:bg-canvas text-ink-secondary hover:text-ink transition-colors cursor-pointer"
+              className="w-10 h-10 grid place-items-center rounded-full bg-white border-2 border-[#1A1A1A] text-[#1A1A1A] shadow-sm press cursor-pointer"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
@@ -206,14 +206,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
 
           {/* Log In / Sign Up Segmented Control */}
-          <div className="grid grid-cols-2 p-1 bg-canvas rounded-2xl border border-divider">
+          <div role="tablist" className="grid grid-cols-2 gap-1 p-1 bg-pastel-cream rounded-2xl border-2 border-[#1A1A1A]">
             <button
               type="button"
               onClick={() => { setMode('login'); setErrorMsg(''); }}
-              className={`py-1.5 text-xs font-black rounded-xl transition-all cursor-pointer ${
+              className={`py-2.5 text-sm font-bold rounded-xl transition-all cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-surface text-ink shadow-xs border border-divider'
-                  : 'text-ink-secondary hover:text-ink'
+                  ? 'bg-[#1A1A1A] text-[#FFF8EF]'
+                  : 'text-[#1A1A1A] hover:bg-white/70'
               }`}
             >
               Log In
@@ -221,10 +221,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="button"
               onClick={() => { setMode('signup'); setErrorMsg(''); }}
-              className={`py-1.5 text-xs font-black rounded-xl transition-all cursor-pointer ${
+              className={`py-2.5 text-sm font-bold rounded-xl transition-all cursor-pointer ${
                 mode === 'signup'
-                  ? 'bg-surface text-ink shadow-xs border border-divider'
-                  : 'text-ink-secondary hover:text-ink'
+                  ? 'bg-[#1A1A1A] text-[#FFF8EF]'
+                  : 'text-[#1A1A1A] hover:bg-white/70'
               }`}
             >
               Sign Up
@@ -233,12 +233,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
-          <div className="text-center space-y-1">
-            <h3 className="text-lg font-black text-ink font-display">
-              {mode === 'signup' ? 'Create Your Account' : 'Welcome Back'}
+        <div className="p-6 sm:p-7 space-y-5 max-h-[80vh] overflow-y-auto">
+          <div className="space-y-1.5">
+            <h3 className="text-3xl sm:text-4xl font-extrabold text-ink font-display tracking-tight">
+              {mode === 'signup' ? 'Join your neighbours' : 'Welcome back'}
             </h3>
-            <p className="text-xs text-ink-secondary">
+            <p className="text-sm text-ink-secondary">
               {mode === 'signup'
                 ? 'Create your account and start sharing gear locally.'
                 : 'Log in to rent, borrow, or list equipment in your community.'}
@@ -257,7 +257,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             id="google-signin-btn"
             onClick={handleGoogleSignIn}
             disabled={isGoogleLoading || isSubmitting}
-            className="w-full flex items-center justify-center gap-3 py-2.5 px-4 rounded-2xl bg-white hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800 border-2 border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-extrabold text-xs tracking-wide transition-all shadow-xs hover:shadow-sm cursor-pointer disabled:opacity-60 active:scale-[0.99]"
+            className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-2xl bg-white text-[#1A1A1A] border-2 border-[#1A1A1A] font-bold text-sm shadow-sm press cursor-pointer disabled:opacity-60"
           >
             {isGoogleLoading ? (
               <>
@@ -290,11 +290,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
 
           <div className="relative flex items-center justify-center my-1">
-            <div className="border-t border-divider w-full" />
-            <span className="bg-surface px-2 text-[10px] uppercase font-bold text-ink-secondary shrink-0">
+            <div className="border-t-2 border-divider w-full" />
+            <span className="bg-surface px-3 eyebrow text-ink shrink-0">
               or with email & password
             </span>
-            <div className="border-t border-divider w-full" />
+            <div className="border-t-2 border-divider w-full" />
           </div>
 
           {/* Form */}
@@ -303,15 +303,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <>
                 {/* Full Name Input */}
                 <div>
-                  <label className="block text-[11px] font-bold text-ink mb-1">Full Name</label>
-                  <div className="relative flex items-center bg-canvas border border-divider rounded-xl px-3 py-2 focus-within:border-brand">
+                  <label className="block text-sm font-bold text-ink mb-1.5">Full Name</label>
+                  <div className="relative flex items-center bg-canvas border-2 border-divider rounded-2xl px-3.5 py-3 focus-within:shadow-md transition-shadow">
                     <UserIcon className="w-3.5 h-3.5 text-ink-muted mr-2 shrink-0" />
                     <input
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Sadiqua Parween"
-                      className="bg-transparent border-none outline-none text-xs font-semibold text-ink w-full"
+                      className="bg-transparent border-none outline-none text-[15px] font-medium text-ink w-full placeholder:text-ink-muted"
                       required
                     />
                   </div>
@@ -319,10 +319,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
                 {/* Unique Username Input */}
                 <div>
-                  <label className="block text-[11px] font-bold text-ink mb-1">
+                  <label className="block text-sm font-bold text-ink mb-1.5">
                     Username <span className="text-brand font-black">*</span>
                   </label>
-                  <div className="relative flex items-center bg-canvas border border-divider rounded-xl px-3 py-2 focus-within:border-brand">
+                  <div className="relative flex items-center bg-canvas border-2 border-divider rounded-2xl px-3.5 py-3 focus-within:shadow-md transition-shadow">
                     <AtSign className="w-3.5 h-3.5 text-ink-muted mr-1.5 shrink-0" />
                     <input
                       type="text"
@@ -360,15 +360,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Email Address */}
             <div>
-              <label className="block text-[11px] font-bold text-ink mb-1">Email Address</label>
-              <div className="relative flex items-center bg-canvas border border-divider rounded-xl px-3 py-2 focus-within:border-brand">
+              <label className="block text-sm font-bold text-ink mb-1.5">Email Address</label>
+              <div className="relative flex items-center bg-canvas border-2 border-divider rounded-2xl px-3.5 py-3 focus-within:shadow-md transition-shadow">
                 <Mail className="w-3.5 h-3.5 text-ink-muted mr-2 shrink-0" />
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="bg-transparent border-none outline-none text-xs font-semibold text-ink w-full"
+                  className="bg-transparent border-none outline-none text-[15px] font-medium text-ink w-full placeholder:text-ink-muted"
                   required
                 />
               </div>
@@ -376,15 +376,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
             {/* Password */}
             <div>
-              <label className="block text-[11px] font-bold text-ink mb-1">Password</label>
-              <div className="relative flex items-center bg-canvas border border-divider rounded-xl px-3 py-2 focus-within:border-brand">
+              <label className="block text-sm font-bold text-ink mb-1.5">Password</label>
+              <div className="relative flex items-center bg-canvas border-2 border-divider rounded-2xl px-3.5 py-3 focus-within:shadow-md transition-shadow">
                 <Lock className="w-3.5 h-3.5 text-ink-muted mr-2 shrink-0" />
                 <input
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="bg-transparent border-none outline-none text-xs font-semibold text-ink w-full"
+                  className="bg-transparent border-none outline-none text-[15px] font-medium text-ink w-full placeholder:text-ink-muted"
                   required
                 />
               </div>
@@ -393,7 +393,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <button
               type="submit"
               disabled={isSubmitting || isGoogleLoading || (mode === 'signup' && Boolean(usernameAvailability && !usernameAvailability.available))}
-              className="w-full btn-primary text-xs py-2.5 shadow-pink cursor-pointer mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60 font-bold"
+              className="w-full btn-primary text-base py-3.5 cursor-pointer mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60 font-bold"
             >
               {isSubmitting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -414,7 +414,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={() => { setMode('login'); setErrorMsg(''); }}
-                  className="text-brand font-bold hover:underline cursor-pointer"
+                  className="text-ink font-bold underline underline-offset-4 decoration-2 hover:text-brand cursor-pointer"
                 >
                   Log In
                 </button>
@@ -425,7 +425,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={() => { setMode('signup'); setErrorMsg(''); }}
-                  className="text-brand font-bold hover:underline cursor-pointer"
+                  className="text-ink font-bold underline underline-offset-4 decoration-2 hover:text-brand cursor-pointer"
                 >
                   Sign Up
                 </button>
@@ -433,7 +433,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 text-[10px] text-ink-secondary justify-center pt-1 border-t border-divider">
+          <div className="flex items-center gap-1.5 text-[10px] text-ink-secondary justify-center pt-1 border-t-2 border-divider">
             <ShieldCheck className="w-3 h-3 text-emerald-500" />
             <span>Secure Authentication & Identity Protection</span>
           </div>
