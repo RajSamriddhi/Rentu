@@ -180,11 +180,11 @@ export const AddLocationModal: React.FC<AddLocationModalProps> = ({
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
       <div 
-        className="bg-surface border border-divider rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="bg-surface border-2 border-divider rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-divider flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 border-b-2 border-divider flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
               {locationToEdit ? <Pencil className="w-4 h-4" /> : <MapPin className="w-4 h-4" />}
@@ -253,7 +253,7 @@ export const AddLocationModal: React.FC<AddLocationModalProps> = ({
           </div>
 
           {/* GPS Auto-detect button */}
-          <div className="p-3.5 rounded-2xl bg-canvas border border-divider space-y-2">
+          <div className="p-3.5 rounded-2xl bg-canvas border-2 border-divider space-y-2">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-ink block">Use Current GPS Location</span>
@@ -264,7 +264,7 @@ export const AddLocationModal: React.FC<AddLocationModalProps> = ({
                 type="button"
                 onClick={handleDetectLocation}
                 disabled={isDetecting}
-                className="btn-primary text-xs font-bold px-3 py-1.5 shadow-pink cursor-pointer inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50"
+                className="btn-primary text-xs font-bold px-3 py-1.5 shadow-md cursor-pointer inline-flex items-center gap-1.5 shrink-0 disabled:opacity-50"
               >
                 {isDetecting ? (
                   <>
@@ -342,7 +342,7 @@ export const AddLocationModal: React.FC<AddLocationModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-2 flex items-center justify-end gap-3 border-t border-divider">
+          <div className="pt-2 flex items-center justify-end gap-3 border-t-2 border-divider">
             <button
               type="button"
               onClick={onClose}
@@ -354,7 +354,7 @@ export const AddLocationModal: React.FC<AddLocationModalProps> = ({
             <button
               type="submit"
               disabled={isSaving}
-              className="btn-primary text-xs px-5 py-2 font-bold shadow-pink cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
+              className="btn-primary text-xs px-5 py-2 font-bold shadow-md cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               {isSaving ? (
                 <>
