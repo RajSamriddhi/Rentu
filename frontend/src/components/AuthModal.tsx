@@ -194,7 +194,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <div className="px-6 sm:px-7 pt-5 pb-4 border-b-2 border-divider tile-pink">
           <div className="flex items-center justify-between mb-3">
             <span className="font-extrabold text-2xl text-[#1A1A1A] tracking-tight font-display flex items-start gap-0.5">
-              Rentu
+              Rentu<svg viewBox="0 0 24 24" aria-hidden="true" className="w-3 h-3 mt-1"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#1A1A1A" /></svg>
             </span>
             <button
               onClick={onClose}
