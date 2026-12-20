@@ -3,7 +3,6 @@ import { X, ShieldCheck, Sparkles, Mail, Lock, Loader2, ArrowRight, User as User
 import confetti from 'canvas-confetti';
 import { useAuth } from '../lib/authContext';
 import { api } from '../lib/api';
-import { RentuWordmark } from './RentuWordmark';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -194,7 +193,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Header with Segmented Tab Switch */}
         <div className="px-6 sm:px-7 pt-5 pb-4 border-b-2 border-divider tile-pink">
           <div className="flex items-center justify-between mb-3">
-            <RentuWordmark className="h-9 w-auto" />
+            <span className="font-extrabold text-2xl text-[#1A1A1A] tracking-tight font-display flex items-start gap-0.5">
+              Rentu
+            </span>
             <button
               onClick={onClose}
               className="w-10 h-10 grid place-items-center rounded-full bg-white border-2 border-[#1A1A1A] text-[#1A1A1A] shadow-sm press cursor-pointer"
