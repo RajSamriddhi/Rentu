@@ -9,6 +9,7 @@ import {
   CheckCircle2
 } from 'lucide-react';
 import { TabType } from '../App';
+import { RentuWordmark } from './RentuWordmark';
 
 interface FooterProps {
   onNavigate: (tab: TabType) => void;
@@ -55,9 +56,10 @@ export const Footer: React.FC<FooterProps> = ({
             <button 
               type="button"
               onClick={() => handleNavClick('home')}
-              className="font-extrabold text-2xl tracking-tight text-[#FFF8EF] font-display cursor-pointer"
+              className="cursor-pointer"
+              aria-label="Rentu home"
             >
-              Rentu<sup className="text-pastel-rose font-black text-sm">*</sup>
+              <RentuWordmark variant="dark" className="h-9 w-auto" />
             </button>
             <span className="text-[#6B655D]">•</span>
             <span className="text-[#D9D2C8]">© {new Date().getFullYear()} Rentu</span>
