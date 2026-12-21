@@ -792,7 +792,7 @@ export const App: React.FC = () => {
 
                   <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
                     {isLoading ? (
-                      [1, 2, 3, 4].map((i) => (
+                      [1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
                         <div key={i} className="bg-surface border-2 border-divider rounded-[1.6rem] p-3 sm:p-4 space-y-2.5 animate-pulse shadow-md">
                           <div className="aspect-[4/3] w-full rounded-xl bg-zinc-200 dark:bg-zinc-800" />
                           <div className="h-4 bg-zinc-200 dark:bg-zinc-800 rounded-md w-3/4" />
@@ -804,7 +804,7 @@ export const App: React.FC = () => {
                         </div>
                       ))
                     ) : (
-                      (items || []).slice(0, 4).map((item) => (
+                      (items || []).slice(0, 8).map((item) => (
                         <ItemCard
                           key={item.id}
                           item={item}
