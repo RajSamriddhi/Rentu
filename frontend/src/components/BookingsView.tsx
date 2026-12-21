@@ -557,127 +557,131 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
 
   const currentMonthLabel = currentMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
+  // Size calendar cells so the whole month fits in the first screen (rows = weeks shown)
+  const calendarRows = Math.max(1, Math.ceil(calendarDays.length / 7));
+  // Each month gets its own pastel accent (Jan → Dec)
+  const MONTH_TINTS = ['tile-sky', 'tile-lilac', 'tile-mint', 'tile-butter', 'tile-peach', 'tile-pink', 'tile-sky', 'tile-mint', 'tile-butter', 'tile-peach', 'tile-lilac', 'tile-pink'];
+  const monthTint = MONTH_TINTS[currentMonth.getMonth()];
+  const calendarCellMinH = `clamp(44px, calc((100svh - 33.5rem) / ${calendarRows}), 108px)`;
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-150 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-7 pb-8 animate-in fade-in duration-150 space-y-6">
       
+      {/* First view: header + calendar fill the screen height, so the status tiles only appear on scroll */}
+      <div className={`flex flex-col gap-7 ${isCalendarExpanded ? 'min-h-[calc(100svh-7.5rem)]' : ''}`}>
       {/* ======================================================== */}
       {/* 1. HEADER (Title & Subtitle)                             */}
       {/* ======================================================== */}
-      <div className="pb-6 border-b-2 border-divider">
+      <div>
         <span className="eyebrow text-ink">02 / Bookings</span>
-        <h1 className="mt-1.5 text-5xl sm:text-6xl lg:text-7xl font-extrabold text-ink tracking-tight leading-[0.95] font-display">
+        <h1 className="mt-1 text-3xl sm:text-4xl font-extrabold text-ink tracking-tight leading-[0.95] font-display">
           My bookings &amp; handoffs
         </h1>
-        <p className="text-base text-ink-secondary font-medium mt-3 max-w-2xl">
-          Complete clarity over your active rentals, incoming requests, finished handoffs and cancelled orders.
-        </p>
       </div>
 
       {/* ======================================================== */}
-      {/* 2. INTERACTIVE ACTIVE RENTAL CALENDAR                     */}
+      {/* 2. CALENDAR first (fills the first screen), status tiles below */}
       {/* ======================================================== */}
-      <div className="bg-surface border-2 border-divider rounded-[1.9rem] p-5 sm:p-7 shadow-lg overflow-hidden">
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b-2 border-divider">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
-              <CalendarCheck2 className="w-5 h-5 stroke-[2.2]" />
-            </div>
-            <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-ink font-display flex items-center gap-2">
-                <span>Active Rental Schedule & Calendar</span>
-                {ongoingList.length > 0 && (
-                  <span className="text-[10px] font-black uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                    {ongoingList.length} Active {ongoingList.length === 1 ? 'Order' : 'Orders'}
-                  </span>
-                )}
-              </h2>
-              <p className="text-[11px] text-ink-secondary">
-                Click any highlighted date to jump directly to the active order details
-              </p>
-            </div>
+      <div className="bg-surface border-2 border-divider rounded-[2rem] shadow-lg overflow-hidden">
+        {/* Month bar */}
+        <div className={`${monthTint} border-b-2 border-[#1A1A1A] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 transition-colors duration-300`}>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={prevMonth}
+              aria-label="Previous month"
+              className="w-10 h-10 rounded-full bg-white border-2 border-[#1A1A1A] shadow-sm press grid place-items-center text-[#1A1A1A] cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <h2
+              key={currentMonthLabel}
+              className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#1A1A1A] min-w-[10ch] text-center animate-in fade-in slide-in-from-bottom-1 duration-200"
+            >
+              {currentMonthLabel}
+            </h2>
+            <button
+              type="button"
+              onClick={nextMonth}
+              aria-label="Next month"
+              className="w-10 h-10 rounded-full bg-white border-2 border-[#1A1A1A] shadow-sm press grid place-items-center text-[#1A1A1A] cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
 
           <div className="flex items-center gap-2">
+            {ongoingList.length > 0 && (
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold bg-pastel-mint text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-full px-3 py-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#1A1A1A] animate-pulse" />
+                {ongoingList.length} active
+              </span>
+            )}
             <button
               type="button"
               onClick={goToToday}
-              className="px-2.5 py-1 rounded-xl text-xs font-bold border border-divider hover:bg-canvas text-ink transition-colors cursor-pointer"
+              className="text-sm font-bold bg-[#1A1A1A] text-[#FFF8EF] rounded-full px-4 py-2 press cursor-pointer"
             >
               Today
             </button>
-            <div className="flex items-center gap-1 bg-canvas p-1 rounded-xl border border-divider">
-              <button
-                type="button"
-                onClick={prevMonth}
-                className="w-7 h-7 rounded-lg hover:bg-surface flex items-center justify-center text-ink cursor-pointer transition-colors"
-                title="Previous Month"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <span className="text-xs font-bold text-ink px-2 min-w-[120px] text-center">
-                {currentMonthLabel}
-              </span>
-              <button
-                type="button"
-                onClick={nextMonth}
-                className="w-7 h-7 rounded-lg hover:bg-surface flex items-center justify-center text-ink cursor-pointer transition-colors"
-                title="Next Month"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
             <button
               type="button"
               onClick={() => setIsCalendarExpanded(!isCalendarExpanded)}
-              className="text-xs font-bold text-ink-secondary hover:text-ink px-2 py-1 rounded-lg hover:bg-canvas transition-colors ml-1"
+              aria-expanded={isCalendarExpanded}
+              className="text-sm font-bold text-[#1A1A1A] underline underline-offset-4 decoration-2 px-2 py-2 cursor-pointer"
             >
-              {isCalendarExpanded ? 'Collapse' : 'Expand'}
+              {isCalendarExpanded ? 'Hide' : 'Show'}
             </button>
           </div>
         </div>
 
         {isCalendarExpanded && (
-          <div className="pt-4">
-            {/* Days of Week Header */}
-            <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[11px] font-bold text-ink-secondary mb-2">
-              {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-                <div key={d} className="py-1">{d}</div>
-              ))}
-            </div>
-
-            {/* Calendar Grid */}
-            <div className="grid grid-cols-7 gap-1 sm:gap-2">
-              {calendarDays.map((day, idx) => {
-                const hasActive = day.activeBookings.length > 0;
-                const isSelected = selectedDateFilter === day.dateStr;
-
-                const primaryBooking = hasActive ? day.activeBookings[0] : null;
-                const isPrimaryLender = primaryBooking ? checkIsLender(primaryBooking, user) : false;
-                const dayStatus = primaryBooking
-                  ? getDayLogisticsStatus(day.dateStr, primaryBooking, isPrimaryLender)
-                  : null;
-
-                return (
-                  <button
-                    key={`${day.dateStr}-${idx}`}
-                    type="button"
-                    onClick={() => handleSelectCalendarDate(day.dateStr, day.activeBookings)}
-                    className={`relative min-h-[46px] sm:min-h-[70px] p-1 sm:p-2 rounded-xl sm:rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
-                      isSelected
-                        ? 'border-brand ring-2 ring-brand/40 bg-brand/10 shadow-sm'
-                        : hasActive && dayStatus
-                        ? dayStatus.cellClass
-                        : day.isCurrentMonth
-                        ? 'border-divider bg-canvas/40 hover:bg-canvas'
-                        : 'border-transparent bg-transparent opacity-40 hover:opacity-75'
-                    }`}
-                    title={
-                      hasActive && dayStatus
-                        ? `${dayStatus.title} (${day.activeBookings.length} total)`
-                        : undefined
-                    }
+          <>
+            <div className="px-3 sm:px-6 pt-4 pb-3">
+              {/* Weekday header */}
+              <div className="grid grid-cols-7 gap-1.5 sm:gap-2 text-center mb-2">
+                {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d, i) => (
+                  <div
+                    key={d}
+                    className={`eyebrow !text-[11px] ${i === 0 || i === 6 ? 'text-brand' : 'text-ink-secondary'}`}
                   >
+                    {d}
+                  </div>
+                ))}
+              </div>
+
+              {/* Days */}
+              <div key={currentMonthLabel} className="grid grid-cols-7 gap-1.5 sm:gap-2 animate-in fade-in duration-200">
+                {calendarDays.map((day, idx) => {
+                  const hasActive = day.activeBookings.length > 0;
+                  const isSelected = selectedDateFilter === day.dateStr;
+                  const primaryBooking = hasActive ? day.activeBookings[0] : null;
+                  const isPrimaryLender = primaryBooking ? checkIsLender(primaryBooking, user) : false;
+                  const dayStatus = primaryBooking
+                    ? getDayLogisticsStatus(day.dateStr, primaryBooking, isPrimaryLender)
+                    : null;
+
+                  const stateClass = isSelected
+                    ? 'bg-pastel-butter text-[#1A1A1A] border-[#1A1A1A] shadow-md -translate-y-0.5'
+                    : hasActive && dayStatus
+                    ? `${dayStatus.cellClass} hover:-translate-y-0.5 hover:shadow-sm`
+                    : day.isToday
+                    ? `${monthTint} border-[#1A1A1A] shadow-sm hover:-translate-y-0.5`
+                    : day.isCurrentMonth
+                    ? 'bg-canvas border-transparent hover:border-divider hover:-translate-y-0.5 hover:shadow-sm'
+                    : 'bg-transparent border-transparent opacity-35 hover:opacity-70';
+
+                  return (
+                    <button
+                      key={`${day.dateStr}-${idx}`}
+                      type="button"
+                      onClick={() => handleSelectCalendarDate(day.dateStr, day.activeBookings)}
+                      aria-pressed={isSelected}
+                      aria-label={`${day.dateStr}${hasActive ? `, ${day.activeBookings.length} handoff${day.activeBookings.length > 1 ? 's' : ''}` : ''}`}
+                      style={{ minHeight: calendarCellMinH }}
+                      className={`group relative p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border-2 text-left flex flex-col justify-between transition-all duration-150 cursor-pointer ${stateClass}`}
+                      title={hasActive && dayStatus ? `${dayStatus.title} (${day.activeBookings.length} total)` : undefined}
+                    >
                     {/* Top Row: Date Number + Logistics indicator dot */}
                     <div className="flex items-center justify-between w-full">
                       <span
@@ -685,8 +689,8 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                           day.isToday
                             ? 'w-5 h-5 rounded-full bg-ink text-canvas flex items-center justify-center font-black'
                             : hasActive
-                            ? 'font-black text-ink'
-                            : 'text-ink'
+                            ? 'font-black'
+                            : ''
                         }`}
                       >
                         {day.dayNumber}
@@ -714,59 +718,62 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
                         )}
                       </div>
                     ) : (
-                      <div className="h-4" />
+                      <div className="h-2" />
                     )}
-                  </button>
-                );
-              })}
+                      {day.isToday && !isSelected && (
+                        <span className="absolute bottom-1.5 right-2 text-[9px] font-extrabold uppercase tracking-wider text-[#1A1A1A] hidden sm:block">
+                          Today
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Calendar Legend with Multi-Color Logistics & Filter indicator */}
-            <div className="flex items-center justify-between flex-wrap gap-3 pt-4 mt-3 border-t-2 border-divider text-xs text-ink-secondary">
-              <div className="flex items-center flex-wrap gap-x-4 gap-y-2">
-                <span className="flex items-center gap-1.5 font-semibold text-sky-600 dark:text-sky-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
-                  <span>🚚 Deliver</span>
-                </span>
-                <span className="flex items-center gap-1.5 font-semibold text-amber-600 dark:text-amber-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                  <span>🚶 Pick Up</span>
-                </span>
-                <span className="flex items-center gap-1.5 font-semibold text-purple-600 dark:text-purple-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-purple-500" />
-                  <span>📍 Hub / Owner Loc</span>
-                </span>
-                <span className="flex items-center gap-1.5 font-semibold text-blue-600 dark:text-blue-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-500" />
-                  <span>🎒 In-Use</span>
-                </span>
-                <span className="flex items-center gap-1.5 font-semibold text-rose-600 dark:text-rose-300">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                  <span>🔄 Return</span>
-                </span>
-                <span className="flex items-center gap-1.5 font-semibold text-ink">
-                  <span className="w-2.5 h-2.5 rounded-full bg-ink" />
-                  <span>Today</span>
-                </span>
-              </div>
-
-              {selectedDateFilter && (
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-ink">
-                    Filtered by date: {formatFriendlyDate(selectedDateFilter)}
+            {/* Footer: selected day summary + legend */}
+            <div className="border-t-2 border-divider px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+              {selectedDateFilter ? (
+                <div className="flex items-center gap-3 animate-in fade-in duration-150">
+                  <span className="text-sm font-bold text-ink">
+                    {formatFriendlyDate(selectedDateFilter)}
+                    <span className="font-medium text-ink-secondary">
+                      {' · '}
+                      {(activeBookingsByDate.get(selectedDateFilter) || []).length === 0
+                        ? 'No handoffs'
+                        : `${(activeBookingsByDate.get(selectedDateFilter) || []).length} handoff${(activeBookingsByDate.get(selectedDateFilter) || []).length > 1 ? 's' : ''}`}
+                    </span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedDateFilter(null)}
-                    className="text-xs font-bold text-brand hover:underline cursor-pointer"
+                    className="text-xs font-bold px-2.5 py-1 rounded-full border-2 border-divider bg-surface press cursor-pointer"
                   >
-                    Clear filter
+                    Clear
                   </button>
                 </div>
+              ) : (
+                <span className="text-sm text-ink-secondary">Tap a day to see its handoffs</span>
               )}
+
+              <div className="flex items-center flex-wrap gap-1.5">
+                {[
+                  ['Deliver', 'bg-sky-500'],
+                  ['Pick up', 'bg-amber-500'],
+                  ['Hub', 'bg-purple-500'],
+                  ['In use', 'bg-blue-500'],
+                  ['Return', 'bg-rose-500'],
+                ].map(([label, dot]) => (
+                  <span key={label} className="inline-flex items-center gap-1.5 text-[11px] font-bold text-ink border-2 border-divider rounded-full px-2 py-0.5 bg-surface">
+                    <span className={`w-2 h-2 rounded-full ${dot}`} />
+                    {label}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </>
         )}
+      </div>
       </div>
 
       {/* ======================================================== */}
@@ -778,7 +785,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         <button
           onClick={() => { setActiveTab('ongoing'); }}
           aria-pressed={activeTab === 'ongoing'}
-          className={`p-4 sm:p-5 min-h-[110px] rounded-[1.5rem_1.5rem_1.5rem_3.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          className={`p-4 min-h-[96px] rounded-[1.5rem_1.5rem_1.5rem_3.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'ongoing'
               ? 'tile-mint shadow-lg'
               : 'bg-surface text-ink shadow-sm'
@@ -787,7 +794,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           <div>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-ink font-display line-clamp-1">
+              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider font-display line-clamp-1">
                 Ongoing
               </span>
             </div>
@@ -806,7 +813,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         <button
           onClick={() => { setActiveTab('requests'); setSelectedDateFilter(null); }}
           aria-pressed={activeTab === 'requests'}
-          className={`p-4 sm:p-5 min-h-[110px] rounded-[1.5rem_3.5rem_1.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          className={`p-4 min-h-[96px] rounded-[1.5rem_3.5rem_1.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'requests'
               ? 'tile-butter shadow-lg'
               : 'bg-surface text-ink shadow-sm'
@@ -815,7 +822,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           <div>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-ink font-display line-clamp-1">
+              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider font-display line-clamp-1">
                 Requests
               </span>
             </div>
@@ -834,7 +841,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         <button
           onClick={() => { setActiveTab('finished'); setSelectedDateFilter(null); }}
           aria-pressed={activeTab === 'finished'}
-          className={`p-4 sm:p-5 min-h-[110px] rounded-[3.5rem_1.5rem_1.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          className={`p-4 min-h-[96px] rounded-[3.5rem_1.5rem_1.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'finished'
               ? 'tile-sky shadow-lg'
               : 'bg-surface text-ink shadow-sm'
@@ -843,7 +850,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           <div>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-ink font-display line-clamp-1">
+              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider font-display line-clamp-1">
                 Finished
               </span>
             </div>
@@ -862,7 +869,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
         <button
           onClick={() => { setActiveTab('cancelled'); setSelectedDateFilter(null); }}
           aria-pressed={activeTab === 'cancelled'}
-          className={`p-4 sm:p-5 min-h-[110px] rounded-[1.5rem_1.5rem_3.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
+          className={`p-4 min-h-[96px] rounded-[1.5rem_1.5rem_3.5rem_1.5rem] text-left border-2 border-[#1A1A1A] press cursor-pointer relative overflow-hidden flex items-center justify-between ${
             activeTab === 'cancelled'
               ? 'tile-pink shadow-lg'
               : 'bg-surface text-ink shadow-sm'
@@ -871,7 +878,7 @@ export const BookingsView: React.FC<BookingsViewProps> = ({
           <div>
             <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider text-ink font-display line-clamp-1">
+              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider font-display line-clamp-1">
                 Cancelled
               </span>
             </div>
