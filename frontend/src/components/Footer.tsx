@@ -48,59 +48,70 @@ export const Footer: React.FC<FooterProps> = ({
 
   return (
     <>
-      <footer className="mt-20 border-t-2 border-[#1A1A1A] bg-[#1A1A1A] text-[#FFF8EF] py-9">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-sm">
-          {/* Brand & Copyright */}
-          <div className="flex items-center gap-3">
-            <button 
-              type="button"
-              onClick={() => handleNavClick('home')}
-              className="font-extrabold text-2xl tracking-tight text-[#FFF8EF] font-display cursor-pointer"
-            >
-              Rentu<sup className="text-pastel-rose font-black text-sm">*</sup>
-            </button>
-            <span className="text-[#6B655D]">•</span>
-            <span className="text-[#D9D2C8]">© {new Date().getFullYear()} Rentu</span>
+      <footer className="mt-24 bg-canvas text-ink pb-28 lg:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* 1 · Link columns */}
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 border-t-2 border-divider pt-10">
+            <div className="col-span-2 lg:col-span-4 space-y-4">
+              <button
+                type="button"
+                onClick={() => handleNavClick('home')}
+                className="font-extrabold text-3xl tracking-tight font-display cursor-pointer flex items-start gap-0.5"
+                aria-label="Rentu home"
+              >
+                Rentu<svg viewBox="0 0 24 24" aria-hidden="true" className="w-3.5 h-3.5 mt-1"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#E11D74" /></svg>
+              </button>
+              <p className="text-ink-secondary max-w-xs leading-relaxed">
+                Peer-to-peer rentals for your neighbourhood. Rent, lend and borrow anything &amp; everything.
+              </p>
+            </div>
+
+            <div className="lg:col-span-2 space-y-4">
+              <span className="eyebrow text-ink-secondary">Explore</span>
+              <ul className="space-y-2.5 font-medium">
+                <li><button type="button" onClick={() => handleNavClick('explore')} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Marketplace</button></li>
+                <li><button type="button" onClick={() => (isAuthenticated ? handleNavClick('bookings') : onOpenAuth?.('login'))} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Bookings</button></li>
+                <li><button type="button" onClick={() => handleNavClick('community')} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Community</button></li>
+              </ul>
+            </div>
+
+            <div className="lg:col-span-3 space-y-4">
+              <span className="eyebrow text-ink-secondary">Categories</span>
+              <ul className="space-y-2.5 font-medium">
+                {[
+                  ['Tools & DIY', 'Tools & DIY'],
+                  ['Electronics & Tech', 'Electronics & Tech'],
+                  ['Camping & Outdoor', 'Camping & Outdoor'],
+                  ['Clothing & Fits', 'Clothing & Fits'],
+                ].map(([label, cat]) => (
+                  <li key={cat}>
+                    <button type="button" onClick={() => handleCategoryClick(cat)} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">{label}</button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="col-span-2 lg:col-span-3 space-y-4">
+              <span className="eyebrow text-ink-secondary">Help &amp; legal</span>
+              <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2.5 font-medium">
+                <li><button type="button" onClick={() => onOpenHelp?.('NEW')} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Help &amp; Support</button></li>
+                <li><button type="button" onClick={() => setActiveModal('TERMS')} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Terms</button></li>
+                <li><button type="button" onClick={() => setActiveModal('PRIVACY')} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Privacy</button></li>
+                <li><button type="button" onClick={() => setActiveModal('SECURITY')} className="hover:underline underline-offset-4 decoration-2 cursor-pointer">Security</button></li>
+              </ul>
+            </div>
           </div>
 
-          {/* Clean Navigation Links */}
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-[#FFF8EF] font-medium">
+          {/* 2 · Bottom row */}
+          <div className="mt-12 border-t-2 border-divider pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+            <span className="text-ink-secondary">© {new Date().getFullYear()} Rentu · Share more, own less.</span>
             <button
               type="button"
-              onClick={() => handleNavClick('explore')}
-              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="font-bold underline underline-offset-4 decoration-2 cursor-pointer hover:text-brand"
             >
-              Marketplace
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavClick('community')}
-              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
-            >
-              Community
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                if (onOpenHelp) onOpenHelp('NEW');
-              }}
-              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
-            >
-              Help & Support
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal('TERMS')}
-              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
-            >
-              Terms
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal('PRIVACY')}
-              className="underline underline-offset-4 decoration-2 hover:text-pastel-rose transition-colors cursor-pointer"
-            >
-              Privacy
+              Back to top ↑
             </button>
           </div>
         </div>
