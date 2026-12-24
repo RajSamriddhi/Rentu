@@ -706,7 +706,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
               
               {/* Items Grid */}
               {isLoading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                <div className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 ${showFilters ? '' : 'lg:grid-cols-4'}`}>
                   {[1, 2, 3, 4, 5, 6].map((i) => (
                     <div key={i} className="bg-surface border-2 border-divider rounded-[1.6rem] p-4 space-y-3 animate-pulse shadow-md">
                       <div className="aspect-[4/3] w-full rounded-2xl bg-zinc-200 dark:bg-zinc-800" />
@@ -748,7 +748,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+                <div className={`grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 ${showFilters ? '' : 'lg:grid-cols-4'}`}>
                   {sortedItems.map((item) => (
                     <ItemCard
                       key={item.id}
