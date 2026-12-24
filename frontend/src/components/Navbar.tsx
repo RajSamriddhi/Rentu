@@ -687,7 +687,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header 
-      className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-md border-b-2 border-divider transition-colors header-safe"
+      className="sticky top-0 z-50 bg-canvas border-b-2 border-divider transition-colors header-safe"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { 
   SlidersHorizontal, 
   ChevronDown, 
@@ -75,12 +75,35 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
   const [selectedCondition, setSelectedCondition] = useState<string>('Any');
   const [selectedPerks, setSelectedPerks] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState<'relevance' | 'distance' | 'price_low' | 'price_high'>('relevance');
+  // Sticky filter panel: stays fixed below the navbar. If the screen is shorter than
+  // the panel, it scrolls with the page until its bottom is visible, then stays fixed
+  // (never scrolls inside itself).
+  const filterPanelRef = useRef<HTMLElement>(null);
+  const [filterStickyTop, setFilterStickyTop] = useState(96);
   const [showFilters, setShowFilters] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       return window.innerWidth >= 1024;
     }
     return false;
   });
+
+  useEffect(() => {
+    const el = filterPanelRef.current;
+    if (!el || !showFilters) return;
+    const NAV_OFFSET = 96; // navbar height + gap
+    const update = () => {
+      const h = el.offsetHeight;
+      setFilterStickyTop(Math.min(NAV_OFFSET, window.innerHeight - h - 16));
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener('resize', update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [showFilters]);
 
   // Active filter count
   const activeFiltersCount = 
@@ -435,16 +458,18 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
             
             {/* Left Filter Sidebar */}
             <aside
-              className={`space-y-5 transition-all ${
+              ref={filterPanelRef}
+              style={{ ['--filter-top' as string]: `${filterStickyTop}px` }}
+              className={`space-y-5 ${
                 showFilters
-                  ? 'block lg:col-span-3 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar lg:pr-2 lg:pb-3'
+                  ? 'block lg:col-span-3 lg:sticky lg:top-[var(--filter-top)] lg:self-start'
                   : 'hidden'
               }`}
             >
-              <div className="bg-surface border-2 border-divider rounded-[1.75rem_1.75rem_1.75rem_4rem] p-5 sm:p-6 shadow-lg space-y-5">
+              <div className="bg-surface border-2 border-divider rounded-[1.75rem_1.75rem_1.75rem_3rem] p-5 shadow-lg space-y-3.5">
                 
                 {/* Filter Sidebar Header */}
-                <div className="flex items-center justify-between pb-3 border-b-2 border-divider">
+                <div className="flex items-center justify-between pb-2.5 border-b-2 border-divider">
                   <div className="flex items-center gap-2">
                     <SlidersHorizontal className="w-4 h-4 text-brand" />
                     <span className="font-extrabold text-xl text-ink font-display">Filters</span>
@@ -497,7 +522,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 </div>
 
                 {/* 2. Distance Radius (Quick presets + Scroller) */}
-                <div className="pt-4 border-t-2 border-divider space-y-2.5">
+                <div className="pt-3 border-t-2 border-divider space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-ink">
                     <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">Distance Radius</span>
                     <span className="text-brand font-black">
@@ -544,15 +569,10 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                     }}
                     className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#1A1A1A]"
                   />
-                  <div className="flex items-center justify-between text-[10px] text-ink-secondary font-semibold">
-                    <span>1 km</span>
-                    <span>25 km</span>
-                    <span>50+ km (Any)</span>
-                  </div>
                 </div>
 
                 {/* 3. Price per day (Quick presets + Slider) */}
-                <div className="pt-4 border-t-2 border-divider space-y-2.5">
+                <div className="pt-3 border-t-2 border-divider space-y-2">
                   <div className="flex items-center justify-between text-xs font-bold text-ink">
                     <span className="text-[11px] font-bold text-ink-muted uppercase tracking-wider">Price per day</span>
                     <span className="text-brand font-black">
@@ -595,15 +615,10 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
                     className="w-full h-1.5 bg-zinc-200 dark:bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#1A1A1A]"
                   />
-                  <div className="flex items-center justify-between text-[10px] text-ink-secondary font-semibold">
-                    <span>₹0 (Free)</span>
-                    <span>₹2,500</span>
-                    <span>₹5,000+</span>
-                  </div>
                 </div>
 
                 {/* 4. Availability & Delivery Perks (Multi-Select) */}
-                <div className="pt-4 border-t-2 border-divider space-y-2">
+                <div className="pt-3 border-t-2 border-divider space-y-2">
                   <div className="flex items-center justify-between">
                     <label className="block text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                       Availability & Perks
@@ -614,12 +629,12 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="grid grid-cols-1 gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
                     {/* All Items Option */}
                     <button
                       type="button"
                       onClick={() => setSelectedPerks([])}
-                      className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between border-2 ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer text-left flex items-center gap-1.5 border-2 ${
                         selectedPerks.length === 0
                           ? 'tile-mint border-[#1A1A1A] shadow-sm'
                           : 'bg-surface border-divider text-ink hover:border-zinc-400'
@@ -646,7 +661,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                                 : [...prev, perk.id]
                             );
                           }}
-                          className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer text-left flex items-center justify-between border-2 ${
+                          className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer text-left flex items-center gap-1.5 border-2 ${
                             isSel
                               ? 'tile-mint border-[#1A1A1A] shadow-sm font-black'
                               : 'bg-surface border-divider text-ink hover:border-zinc-400'
@@ -661,11 +676,11 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                 </div>
 
                 {/* 5. Item Condition */}
-                <div className="pt-4 border-t-2 border-divider space-y-2">
+                <div className="pt-3 border-t-2 border-divider space-y-2">
                   <label className="block text-[11px] font-bold text-ink-muted uppercase tracking-wider">
                     Condition
                   </label>
-                  <div className="grid grid-cols-2 gap-1.5">
+                  <div className="grid grid-cols-4 gap-1">
                     {['Any', 'Like new', 'Good', 'Fair'].map((cond) => {
                       const isSel = selectedCondition === cond;
                       return (
@@ -673,7 +688,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
                           key={cond}
                           type="button"
                           onClick={() => setSelectedCondition(cond)}
-                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-center border-2 ${
+                          className={`px-1 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer text-center border-2 whitespace-nowrap ${
                             isSel
                               ? 'tile-butter border-[#1A1A1A] shadow-sm'
                               : 'bg-surface border-divider text-ink hover:border-zinc-400 dark:hover:border-zinc-600'
@@ -688,7 +703,7 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
 
                 {/* Reset Filters CTA */}
                 {activeFiltersCount > 0 && (
-                  <div className="pt-3 border-t-2 border-divider">
+                  <div className="pt-2.5 border-t-2 border-divider">
                     <button
                       type="button"
                       onClick={handleResetFilters}
