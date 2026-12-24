@@ -730,7 +730,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main View Router */}
-      <main className="flex-1 pb-20 lg:pb-0 overflow-x-hidden min-w-0 w-full">
+      <main className="flex-1 pb-20 lg:pb-0 overflow-x-clip min-w-0 w-full">
         {viewingUserId && activeTab !== 'hustle' ? (
           <PublicProfileView
             userId={viewingUserId}

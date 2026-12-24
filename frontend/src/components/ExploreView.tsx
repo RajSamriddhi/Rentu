@@ -436,7 +436,9 @@ export const ExploreView: React.FC<ExploreViewProps> = ({
             {/* Left Filter Sidebar */}
             <aside
               className={`space-y-5 transition-all ${
-                showFilters ? 'block lg:col-span-3' : 'hidden'
+                showFilters
+                  ? 'block lg:col-span-3 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar lg:pr-2 lg:pb-3'
+                  : 'hidden'
               }`}
             >
               <div className="bg-surface border-2 border-divider rounded-[1.75rem_1.75rem_1.75rem_4rem] p-5 sm:p-6 shadow-lg space-y-5">
