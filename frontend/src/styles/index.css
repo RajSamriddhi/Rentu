@@ -334,6 +334,20 @@ body.dark,
 .dark .btn-primary { box-shadow: 4px 4px 0 0 #F4EFE8; }
 .dark .btn-primary:hover { box-shadow: 6px 6px 0 0 #F4EFE8; }
 
+/* Messages empty state: messages pop in one after another */
+.msg-pop { animation: rentu-msg-pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }
+@keyframes rentu-msg-pop {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Messages empty state: chat bubbles gently bob */
+.msg-float { animation: rentu-msg-float 4s ease-in-out infinite; }
+@keyframes rentu-msg-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
 /* Theme switch: circular reveal from the toggle button */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -354,7 +368,7 @@ body.dark,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-icon-in { animation: none; }
+  .theme-icon-in, .msg-float, .msg-pop { animation: none; }
   ::view-transition-new(root) { animation: none; }
   .press, .lift, .clean-card, .btn-primary, .btn-ink, .btn-secondary { transition: none; }
   .press:hover, .lift:hover, .clean-card:hover, .btn-primary:hover, .btn-ink:hover, .btn-secondary:hover { transform: none; }

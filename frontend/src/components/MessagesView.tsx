@@ -98,6 +98,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
   const [activePartnerData, setActivePartnerData] = useState<any>(initialPartner || null);
   const [inputText, setInputText] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [chatFilter, setChatFilter] = useState<'all' | 'rentals' | 'direct'>('all');
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -1260,7 +1261,19 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
     );
   }
 
+  const isDirectChat = (c: Conversation) => c.booking_status === 'DIRECT_DM' || !c.booking_id;
+  const unreadTotal = conversations.reduce((n, c) => n + (c.unread_count || 0), 0);
+  const filterCounts = {
+    all: conversations.length,
+    rentals: conversations.filter((c) => !isDirectChat(c)).length,
+    direct: conversations.filter((c) => isDirectChat(c)).length,
+  };
+  const AVATAR_RINGS = ['ring-pastel-pink', 'ring-pastel-mint', 'ring-pastel-sky', 'ring-pastel-butter', 'ring-pastel-lilac', 'ring-pastel-peach'];
+  const ringFor = (name?: string) => AVATAR_RINGS[((name || 'x').charCodeAt(0) + (name || '').length) % AVATAR_RINGS.length];
+
   const filteredConversations = conversations.filter((c) => {
+    if (chatFilter === 'rentals' && isDirectChat(c)) return false;
+    if (chatFilter === 'direct' && !isDirectChat(c)) return false;
     if (!searchQuery) return true;
     const q = searchQuery.toLowerCase();
     return (
@@ -1273,29 +1286,35 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-2 sm:py-6 h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-4.5rem)] flex flex-col min-h-0">
       
-      {/* Page Shell: Clean 2-Pane Messenger */}
-      <div className="bg-surface border-2 border-divider rounded-2xl sm:rounded-3xl shadow-sm overflow-hidden flex flex-col flex-1 min-h-0">
-        
+      {/* Page Shell: bento messenger card */}
+      <div className="bg-surface border-2 border-[#1A1A1A] rounded-[1.75rem] sm:rounded-[2rem] shadow-[5px_5px_0_0_var(--shadow-ink)] overflow-hidden flex flex-col flex-1 min-h-0">
+
         {/* Top Header Bar */}
-        <div className={`shrink-0 px-4 sm:px-6 py-2.5 sm:py-3.5 border-b-2 border-divider flex items-center justify-between bg-surface/80 backdrop-blur-sm ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
-              <MessageSquare className="w-5 h-5" />
+        <div className={`shrink-0 tile-lilac border-b-2 border-[#1A1A1A] px-4 sm:px-6 py-3 sm:py-4 items-center justify-between gap-3 ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 shrink-0 bg-white border-2 border-[#1A1A1A] rounded-[45%_55%_50%_50%] grid place-items-center -rotate-6">
+              <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-[#1A1A1A]" />
+              {unreadTotal > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-brand text-white text-[10px] font-black grid place-items-center border-2 border-[#1A1A1A] rotate-6">
+                  {unreadTotal > 9 ? '9+' : unreadTotal}
+                </span>
+              )}
             </div>
-            <div>
-              <h1 className="text-base sm:text-lg font-black text-ink font-display leading-tight">
-                Messages & Handoff Coordination
+            <div className="min-w-0">
+              <p className="eyebrow text-[10px] sm:text-[11px] opacity-70">04 / Messages</p>
+              <h1 className="font-display font-extrabold text-xl sm:text-2xl leading-tight tracking-tight text-[#1A1A1A] truncate">
+                Chats &amp; handoffs
               </h1>
-              <p className="text-[11px] text-ink-secondary hidden sm:block">
-                Direct chat with lenders & borrowers in your community
-              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-ink-secondary bg-canvas px-3 py-1 rounded-full border border-divider">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Verified Direct Chat</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold bg-white text-[#1A1A1A] px-3 py-1.5 rounded-full border-2 border-[#1A1A1A]">
+              {conversations.length} {conversations.length === 1 ? 'chat' : 'chats'}
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold bg-pastel-mint !text-[#1A1A1A] px-3 py-1.5 rounded-full border-2 border-[#1A1A1A] dark:border-pastel-mint">
+              <ShieldCheck className="w-3.5 h-3.5 !text-[#1A1A1A]" />
+              Verified chat
             </span>
           </div>
         </div>
@@ -1304,38 +1323,91 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
         <div className="flex-1 min-h-0 overflow-hidden grid grid-cols-1 md:grid-cols-12">
           
           {/* Left Column: Conversations List */}
-          <div className={`md:col-span-4 border-r border-divider flex flex-col bg-canvas/30 h-full min-h-0 overflow-hidden ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
-            
-            {/* Search filter */}
-            <div className="shrink-0 p-3 sm:p-3.5 border-b-2 border-divider bg-surface/50">
-              <div className="flex items-center gap-2 bg-surface border border-divider rounded-full px-3 py-1.5 text-xs focus-within:border-brand">
-                <Search className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+          <div className={`md:col-span-4 border-r-2 border-divider flex flex-col bg-canvas h-full min-h-0 overflow-hidden ${showMobileThread ? 'hidden md:flex' : 'flex'}`}>
+
+            {/* Search + filters */}
+            <div className="shrink-0 p-3 sm:p-4 space-y-3 border-b-2 border-divider">
+              <div className="flex items-center gap-2 bg-surface border-2 border-divider rounded-2xl px-3.5 py-2.5 text-sm transition-shadow focus-within:border-[#1A1A1A] dark:focus-within:border-pastel-rose focus-within:shadow-[3px_3px_0_0_var(--shadow-ink)]">
+                <Search className="w-4 h-4 text-ink-muted shrink-0" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search chats by name or item..."
-                  className="bg-transparent border-none outline-none text-xs font-semibold text-ink w-full"
+                  placeholder="Search people or items…"
+                  className="bg-transparent border-none outline-none text-sm font-medium text-ink w-full placeholder:text-ink-muted"
                 />
+                {searchQuery && (
+                  <button type="button" onClick={() => setSearchQuery('')} className="p-0.5 rounded-full text-ink-muted hover:text-ink cursor-pointer" aria-label="Clear search">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter chats">
+                {([
+                  ['all', 'All'],
+                  ['rentals', 'Rentals'],
+                  ['direct', 'Direct'],
+                ] as const).map(([key, label]) => {
+                  const active = chatFilter === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setChatFilter(key)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border-2 transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#1A1A1A] text-white border-[#1A1A1A] dark:bg-pastel-rose dark:text-[#1A1A1A] dark:border-pastel-rose'
+                          : 'bg-surface text-ink-secondary border-divider hover:text-ink hover:-translate-y-0.5'
+                      }`}
+                    >
+                      {label}
+                      <span className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10px] grid place-items-center ${active ? 'bg-white/20 dark:bg-black/15' : 'bg-canvas'}`}>
+                        {filterCounts[key]}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Scrollable list */}
-            <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-divider/50">
+            <div className="flex-1 min-h-0 overflow-y-auto p-2 sm:p-2.5 space-y-1.5">
               {isLoadingConversations ? (
                 <div className="py-16 text-center text-xs text-ink-secondary flex flex-col items-center justify-center gap-2">
                   <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
                   <span>Loading conversations...</span>
                 </div>
               ) : filteredConversations.length === 0 ? (
-                <div className="p-8 text-center space-y-2 text-ink-secondary">
-                  <div className="w-10 h-10 rounded-full bg-brand-soft text-brand flex items-center justify-center mx-auto mb-2">
-                    <MessageSquare className="w-5 h-5" />
+                <div className="px-5 py-10 text-center text-ink-secondary">
+                  <div className="relative w-28 h-20 mx-auto mb-5" aria-hidden="true">
+                    <span className="absolute left-0 top-2 w-16 h-11 rounded-2xl rounded-bl-sm bg-pastel-sky border-2 border-[#1A1A1A] -rotate-6" />
+                    <span className="absolute right-0 top-0 w-16 h-11 rounded-2xl rounded-br-sm bg-pastel-pink border-2 border-[#1A1A1A] rotate-6 grid place-items-center">
+                      <span className="flex gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A] animate-bounce [animation-delay:-0.3s]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A] animate-bounce [animation-delay:-0.15s]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#1A1A1A] animate-bounce" />
+                      </span>
+                    </span>
                   </div>
-                  <p className="text-xs font-bold text-ink">No Conversations Found</p>
-                  <p className="text-[11px] leading-relaxed max-w-xs mx-auto">
-                    When you request an item or accept a rental booking, your coordination chat will appear here.
+                  <p className="font-display font-extrabold text-lg text-ink">
+                    {searchQuery || chatFilter !== 'all' ? 'Nothing matches' : 'No chats yet'}
                   </p>
+                  <p className="text-sm leading-relaxed max-w-[16rem] mx-auto mt-1">
+                    {searchQuery || chatFilter !== 'all'
+                      ? 'Try another name or switch the filter.'
+                      : 'Request an item or accept a booking and the chat shows up here.'}
+                  </p>
+                  {(searchQuery || chatFilter !== 'all') && (
+                    <button
+                      type="button"
+                      onClick={() => { setSearchQuery(''); setChatFilter('all'); }}
+                      className="mt-4 text-sm font-bold underline underline-offset-4 decoration-2 text-ink cursor-pointer"
+                    >
+                      Clear filters
+                    </button>
+                  )}
                 </div>
               ) : (
                 filteredConversations.map((chat) => {
@@ -1361,17 +1433,17 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           setShowMobileThread(true);
                         }
                       }}
-                      className={`p-3.5 sm:p-4 flex items-start gap-3 cursor-pointer transition-all group relative ${
-                        isSelected 
-                          ? 'bg-surface font-bold border-l-4 border-brand shadow-xs' 
-                          : 'hover:bg-surface/70'
+                      className={`p-3 sm:p-3.5 flex items-start gap-3 cursor-pointer transition-all group relative rounded-2xl border-2 ${
+                        isSelected
+                          ? 'bg-pastel-butter text-[#1A1A1A] border-[#1A1A1A] shadow-[3px_3px_0_0_var(--shadow-ink)] -translate-y-0.5 dark:shadow-none'
+                          : 'border-transparent hover:bg-surface hover:border-divider hover:-translate-y-0.5'
                       }`}
                     >
                       <div className="relative shrink-0">
                         <img
                           src={partnerAvatar}
                           alt={chat.partner_name || 'Member'}
-                          className="w-12 h-12 rounded-full object-cover shrink-0 border border-divider"
+                          className={`w-12 h-12 rounded-full object-cover shrink-0 ring-[3px] ring-offset-2 ring-offset-canvas ${ringFor(chat.partner_name)}`}
                         />
                         {chat.is_online && (
                           <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-surface shrink-0" title="Active now" />
@@ -1380,7 +1452,10 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between text-xs mb-0.5">
                           <div className="flex items-center gap-1.5 min-w-0 truncate">
-                            <span className="font-bold text-ink truncate text-sm">{chat.partner_name || 'Neighbor'}</span>
+                            <span className={`font-bold truncate text-sm ${isSelected ? 'text-[#1A1A1A]' : 'text-ink'}`}>{chat.partner_name || 'Neighbor'}</span>
+                            <span className={`shrink-0 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full border ${isDirect ? 'bg-pastel-sky/60 border-pastel-sky text-[#1A1A1A]' : 'bg-pastel-mint/60 border-pastel-mint text-[#1A1A1A]'}`}>
+                              {isDirect ? 'Direct' : 'Rental'}
+                            </span>
                             {chat.is_muted && (
                               <span title="Muted">
                                 <BellOff className="w-3 h-3 text-ink-muted shrink-0" />
@@ -1389,7 +1464,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           </div>
                           <div className="flex items-center gap-1.5 shrink-0 pl-1">
                             {chat.last_message_at && (
-                              <span className="text-[10px] text-ink-muted">
+                              <span className={`text-[10px] ${isSelected ? 'text-[#1A1A1A]/60' : 'text-ink-muted'}`}>
                                 {new Date(chat.last_message_at).toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })}
                               </span>
                             )}
@@ -1407,7 +1482,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           </div>
                         </div>
                         <div className="flex items-center justify-between gap-1.5">
-                          <p className={`text-xs truncate ${chat.unread_count && chat.unread_count > 0 ? 'font-bold text-ink' : 'text-ink-secondary font-medium'}`}>
+                          <p className={`text-xs truncate ${isSelected ? 'text-[#1A1A1A]/75 font-semibold' : chat.unread_count && chat.unread_count > 0 ? 'font-bold text-ink' : 'text-ink-secondary font-medium'}`}>
                             {chat.last_message || 'Sent a message'}
                           </p>
                           {Boolean(chat.unread_count && chat.unread_count > 0) && (
@@ -1548,10 +1623,14 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 {/* Messages Thread Container (Internal Scroll Only!) */}
                 <div
                   ref={messagesContainerRef}
-                  className="flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-3.5 bg-canvas/20"
+                  className={`relative flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-3.5 ${
+                    !isLoadingMessages && messages.length === 0
+                      ? 'bg-surface [background-image:radial-gradient(rgba(140,140,140,0.22)_1px,transparent_1px)] [background-size:18px_18px]'
+                      : 'bg-canvas/20'
+                  }`}
                 >
                   {/* Instagram Profile Hero Header at top of thread */}
-                  <div className="pt-4 pb-6 text-center flex flex-col items-center justify-center space-y-2 border-b-2 border-divider/40 mb-4">
+                  <div className={`pt-4 pb-6 text-center flex flex-col items-center justify-center space-y-2 mb-4 ${messages.length === 0 && !isLoadingMessages ? '' : 'border-b-2 border-divider/40'}`}>
                     <img
                       src={
                         activeConversation.partner_avatar ||
@@ -1564,7 +1643,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         const target = activeConversation.partner_username || activeConversation.partner_id;
                         if (target) onOpenUserProfile?.(target);
                       }}
-                      className="w-20 h-20 rounded-full object-cover border-2 border-divider cursor-pointer hover:scale-105 hover:ring-2 hover:ring-brand transition-all shadow-md"
+                      className={`w-20 h-20 rounded-full object-cover cursor-pointer ring-4 ring-offset-4 ring-offset-surface ${ringFor(activeConversation.partner_name)} hover:scale-105 hover:-rotate-3 transition-all`}
                     />
                     <div>
                       <h3 
@@ -1572,7 +1651,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           const target = activeConversation.partner_username || activeConversation.partner_id;
                           if (target) onOpenUserProfile?.(target);
                         }}
-                        className="text-base font-black text-ink font-display cursor-pointer hover:underline"
+                        className="text-xl font-extrabold text-ink font-display tracking-tight cursor-pointer hover:underline decoration-2 underline-offset-4 mt-2"
                       >
                         {activeConversation.partner_name || 'Neighbor'}
                       </h3>
@@ -1586,9 +1665,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         const target = activeConversation.partner_username || activeConversation.partner_id;
                         if (target) onOpenUserProfile?.(target);
                       }}
-                      className="px-4 py-1.5 rounded-full bg-surface hover:bg-canvas border border-divider text-xs font-bold text-ink transition-colors cursor-pointer shadow-xs"
+                      className="btn-secondary !py-1.5 !px-4 !rounded-full text-xs cursor-pointer"
                     >
-                      View Profile
+                      View profile <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
@@ -1598,14 +1677,67 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       <span>Loading messages...</span>
                     </div>
                   ) : messages.length === 0 ? (
-                    <div className="py-8 text-center space-y-2 text-ink-secondary">
-                      <div className="w-12 h-12 rounded-full bg-brand-soft text-brand flex items-center justify-center mx-auto mb-2">
-                        <MessageSquare className="w-6 h-6 text-brand" />
-                      </div>
-                      <p className="text-sm font-bold text-ink">Say Hello</p>
-                      <p className="text-xs max-w-sm mx-auto text-ink-secondary">
-                        Send a message to start chatting with {activeConversation.partner_name || 'your neighbor'}.
+                    <div className="pb-6 flex flex-col items-center text-center">
+                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                        Say hi to {(activeConversation.partner_name || 'your neighbour').split(' ')[0]} 👋
+                      </h3>
+                      <p className="text-sm text-ink-secondary max-w-md mt-2">
+                        Tap a message to start, or type your own below.
                       </p>
+
+                      {/* Quick-start messages: tap to fill the input */}
+                      <div className="w-full max-w-md space-y-3 mt-6">
+                        {[
+                          {
+                            text: activeConversation.item_title
+                              ? `Hi! Is the ${activeConversation.item_title} still available?`
+                              : 'Hi! Is your item still available?',
+                            cls: 'bg-pastel-sky rounded-bl-md',
+                            align: 'justify-start',
+                            delay: '',
+                          },
+                          {
+                            text: 'When would be a good time to pick it up?',
+                            cls: 'bg-pastel-pink rounded-br-md',
+                            align: 'justify-end',
+                            delay: '[animation-delay:.6s]',
+                          },
+                          {
+                            text: 'Can we meet at a spot near both of us?',
+                            cls: 'bg-pastel-butter rounded-bl-md',
+                            align: 'justify-start',
+                            delay: '[animation-delay:1.2s]',
+                          },
+                        ].map((q) => (
+                          <div key={q.text} className={`flex ${q.align} msg-float ${q.delay}`}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setInputText(q.text);
+                                inputRef.current?.focus();
+                              }}
+                              className={`group max-w-[85%] ${q.cls} text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl px-4 py-2.5 text-sm font-semibold text-left shadow-[3px_3px_0_0_#1A1A1A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#1A1A1A] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer`}
+                              title="Use this message"
+                            >
+                              {q.text}
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-md mt-8">
+                        {[
+                          { icon: MessageSquare, label: 'Chat & agree', cls: 'bg-pastel-lilac' },
+                          { icon: MapPin, label: 'Pick a spot', cls: 'bg-pastel-mint' },
+                          { icon: ShieldCheck, label: 'Share code', cls: 'bg-pastel-peach' },
+                        ].map(({ icon: Icon, label, cls }, i) => (
+                          <div key={label} className={`${cls} text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-transform hover:-translate-y-1`}>
+                            <span className="text-[10px] font-black opacity-60">0{i + 1}</span>
+                            <Icon className="w-5 h-5" />
+                            <span className="text-xs font-bold leading-tight">{label}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     messages.map((m) => {
@@ -2669,16 +2801,83 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                 </form>
               </>
             ) : (
-              <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-4 text-ink-secondary bg-surface">
-                <div className="w-16 h-16 rounded-3xl bg-canvas border-2 border-divider flex items-center justify-center text-ink-muted shadow-xs">
-                  <MessageSquareOff className="w-8 h-8 text-ink-muted/80" />
-                </div>
-                <div className="space-y-1.5 max-w-sm">
-                  <h3 className="text-base font-black text-ink font-display">No Chats Are Open</h3>
-                  <p className="text-xs leading-relaxed text-ink-secondary">
+              <div className="relative flex-1 overflow-y-auto overflow-x-hidden bg-surface">
+                <div className="relative min-h-full flex flex-col items-center justify-center px-6 py-10 text-center">
+
+                  {/* Illustrated mini chat window */}
+                  <div className="relative w-full max-w-[360px] mb-10 group" aria-hidden="true">
+                    {/* soft pastel shapes behind the card */}
+                    <span className="absolute -left-10 -top-8 w-32 h-32 rounded-full bg-pastel-lilac/70 dark:bg-pastel-lilac/25" />
+                    <span className="absolute -right-8 -bottom-8 w-36 h-36 rounded-[45%_55%_60%_40%] bg-pastel-mint/80 dark:bg-pastel-mint/20" />
+                    <svg viewBox="0 0 24 24" className="absolute -right-4 -top-5 w-8 h-8 rotate-12 z-10">
+                      <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#E11D74" />
+                    </svg>
+
+                    <div className="relative bg-surface border-2 border-[#1A1A1A] dark:border-[#3A3846] rounded-[1.75rem] shadow-[6px_6px_0_0_#1A1A1A] dark:shadow-[6px_6px_0_0_#000] overflow-hidden text-left -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                      {/* window header */}
+                      <div className="flex items-center gap-3 px-4 py-3 border-b-2 border-[#1A1A1A] dark:border-[#3A3846] bg-pastel-pink">
+                        <span className="w-9 h-9 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center font-display font-extrabold text-sm text-[#1A1A1A]">A</span>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-bold text-sm text-[#1A1A1A] leading-tight">Aarav</p>
+                          <p className="text-[11px] font-semibold text-[#1A1A1A]/70 flex items-center gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Camping tent · ₹150/day
+                          </p>
+                        </div>
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-white text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-full px-2 py-0.5">Rental</span>
+                      </div>
+
+                      {/* messages */}
+                      <div className="px-4 py-4 space-y-3 text-sm">
+                        <div className="msg-pop">
+                          <div className="flex items-end gap-2">
+                            <span className="w-6 h-6 shrink-0 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[10px] font-black text-[#1A1A1A]">A</span>
+                            <div className="bg-canvas text-ink border-2 border-divider dark:border-[#3A3846] rounded-2xl rounded-bl-md px-3.5 py-2 font-medium">
+                              Hi! Is the tent free this Saturday? ⛺
+                            </div>
+                          </div>
+                          <p className="text-[10px] text-ink-muted mt-1 ml-9">10:02</p>
+                        </div>
+
+                        <div className="flex justify-end msg-pop [animation-delay:.7s]">
+                          <div className="text-right">
+                            <div className="bg-pastel-rose text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl rounded-br-md px-3.5 py-2 font-semibold text-left">
+                              Yes! Park gate at 5 pm?
+                            </div>
+                            <p className="text-[10px] text-ink-muted mt-1 mr-1 inline-flex items-center gap-1">10:04 <CheckCheck className="w-3 h-3 text-sky-500" /></p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-end gap-2 msg-pop [animation-delay:1.4s]">
+                          <span className="w-6 h-6 shrink-0 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[10px] font-black text-[#1A1A1A]">A</span>
+                          <div className="bg-canvas border-2 border-divider dark:border-[#3A3846] rounded-2xl rounded-bl-md px-3.5 py-3 flex gap-1">
+                            <span className="w-1.5 h-1.5 rounded-full bg-ink-muted animate-bounce [animation-delay:-0.3s]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-ink-muted animate-bounce [animation-delay:-0.15s]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-ink-muted animate-bounce" />
+                          </div>
+                        </div>
+
+                        {/* handoff ticket */}
+                        <div className="msg-pop [animation-delay:2.1s] mt-1 flex items-center justify-between gap-3 bg-pastel-butter text-[#1A1A1A] border-2 border-dashed border-[#1A1A1A] rounded-2xl px-3.5 py-2.5">
+                          <div className="flex items-center gap-2">
+                            <ShieldCheck className="w-4 h-4 shrink-0" />
+                            <div className="leading-tight">
+                              <p className="text-[10px] font-black uppercase tracking-wider opacity-70">Handoff code</p>
+                              <p className="text-[11px] font-semibold">Show it at pickup</p>
+                            </div>
+                          </div>
+                          <span className="font-display font-extrabold text-lg tracking-[0.25em]">482916</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                    {conversations.length === 0 ? 'Say hi to a neighbour' : 'Pick a chat'}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-ink-secondary max-w-xs mt-2 [text-wrap:balance]">
                     {conversations.length === 0
-                      ? "You don't have any open conversations. Explore the marketplace or reach out to neighbors to start chatting."
-                      : "All chats are currently closed. Select a conversation from the left to view messages, or start a new chat."}
+                      ? 'Ask about an item, agree on a spot, then swap a code at handoff.'
+                      : 'Choose a conversation on the left to see your messages and handoff details.'}
                   </p>
                 </div>
               </div>
