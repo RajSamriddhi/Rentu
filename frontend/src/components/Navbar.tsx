@@ -890,15 +890,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Dark / Light Mode Toggle Button */}
             <button
               id="theme-toggle-btn"
-              onClick={toggleTheme}
-              className="p-1.5 sm:p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 text-ink-secondary hover:text-ink transition-all cursor-pointer relative"
+              onClick={(e) => toggleTheme(e)}
+              className="p-1.5 sm:p-2 rounded-full hover:bg-zinc-100 dark:bg-white/5 dark:hover:bg-white/10 dark:ring-1 dark:ring-white/10 dark:hover:shadow-[0_0_18px_rgba(242,215,120,0.45)] text-ink-secondary hover:text-ink transition-all cursor-pointer relative active:scale-90"
               title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
               aria-label="Toggle theme"
             >
               {isDark ? (
-                <Sun className="w-4 h-4 text-amber-400 rotate-0 transition-transform hover:rotate-45" />
+                <Sun key="sun" className="theme-icon-in w-4 h-4 text-amber-300 transition-transform hover:rotate-90 duration-500" />
               ) : (
-                <Moon className="w-4 h-4 text-zinc-600 dark:text-zinc-300 transition-transform hover:-rotate-12" />
+                <Moon key="moon" className="theme-icon-in w-4 h-4 text-zinc-600 dark:text-zinc-300 transition-transform hover:-rotate-12" />
               )}
             </button>
 

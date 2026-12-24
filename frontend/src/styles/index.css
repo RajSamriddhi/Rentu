@@ -33,14 +33,14 @@ html.dark,
 body.dark,
 [data-theme="dark"],
 .dark {
-  --color-canvas: #16151A !important;
-  --color-surface: #211F27 !important;
-  --color-surface-hover: #2B2932 !important;
+  --color-canvas: #17161B !important;
+  --color-surface: #201F25 !important;
+  --color-surface-hover: #28272E !important;
   --color-brand-soft: rgba(255, 143, 184, 0.16) !important;
   --color-ink: #FFF8EF !important;
   --color-ink-secondary: #CFC8BE !important;
   --color-ink-muted: #A39C92 !important;
-  --color-divider: #4A4753 !important;
+  --color-divider: #34323A !important;
   --shadow-ink: #000000 !important;
 }
 
@@ -48,7 +48,7 @@ body.dark,
   html.dark,
   body.dark,
   .dark {
-    background-color: #16151A;
+    background-color: #17161B;
     color: #FFF8EF;
   }
 
@@ -284,7 +284,78 @@ body.dark,
   background: var(--color-ink);
 }
 
+/* ==========================================================================
+   Dark mode — dark tiles with pastel outlines and pastel offset shadows
+   ========================================================================== */
+
+.dark .tile-pink   { --accent: #FFC8DD; }
+.dark .tile-rose   { --accent: #FF8FB8; }
+.dark .tile-lilac  { --accent: #CDB4FF; }
+.dark .tile-mint   { --accent: #B8F2D0; }
+.dark .tile-butter { --accent: #FFE58A; }
+.dark .tile-sky    { --accent: #A8D8FF; }
+.dark .tile-peach  { --accent: #FFCBA4; }
+
+/* Every tile: dark surface, light text, a hint of its colour */
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) {
+  background: color-mix(in srgb, var(--accent) 9%, #201F25);
+  color: #F4EFE8;
+}
+/* Outlined tiles (the bento blocks): pastel border + hard pastel shadow */
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach).border-2 {
+  background: #201F25;
+  border-color: var(--accent) !important;
+  box-shadow: 6px 6px 0 0 var(--accent);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.dark :is(button, a):is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach).border-2:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 var(--accent);
+}
+.dark :is(button, a):is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach).border-2:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 0 var(--accent);
+}
+/* Bars and strips (e.g. calendar month bar, install banner) */
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach):is(.border-b-2, .border-t-2) { border-color: var(--accent) !important; }
+
+/* Content inside tiles */
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) .text-\[\#1A1A1A\] { color: inherit; }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) .border-\[\#1A1A1A\] { border-color: var(--accent); }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) :is(.bg-white, .bg-pastel-cream) { background-color: #2A2930; color: #F4EFE8; }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) :is(div.font-display, svg.lucide) { color: var(--accent); }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) svg:not(.lucide) path { fill: var(--accent); }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) .btn-ink { background: var(--accent); color: #1A1A1A; border-color: var(--accent); box-shadow: none; }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) .btn-ink svg.lucide { color: #1A1A1A; }
+.dark :is(.tile-pink, .tile-rose, .tile-lilac, .tile-mint, .tile-butter, .tile-sky, .tile-peach) .bg-\[\#1A1A1A\] { background-color: var(--accent); color: #1A1A1A; }
+
+/* Buttons on the dark canvas */
+.dark .btn-ink { background-color: #F4EFE8; color: #1A1A1A; border-color: #F4EFE8; }
+.dark .btn-primary { box-shadow: 4px 4px 0 0 #F4EFE8; }
+.dark .btn-primary:hover { box-shadow: 6px 6px 0 0 #F4EFE8; }
+
+/* Theme switch: circular reveal from the toggle button */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: rentu-theme-reveal .6s cubic-bezier(.65, 0, .35, 1);
+}
+@keyframes rentu-theme-reveal {
+  from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 0px)); }
+  to   { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0px)); }
+}
+.theme-icon-in { animation: rentu-icon-in .5s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes rentu-icon-in {
+  from { transform: rotate(-120deg) scale(.4); opacity: 0; }
+  to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .theme-icon-in { animation: none; }
+  ::view-transition-new(root) { animation: none; }
   .press, .lift, .clean-card, .btn-primary, .btn-ink, .btn-secondary { transition: none; }
   .press:hover, .lift:hover, .clean-card:hover, .btn-primary:hover, .btn-ink:hover, .btn-secondary:hover { transform: none; }
 }

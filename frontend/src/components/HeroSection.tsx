@@ -46,7 +46,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Big headline tile */}
           <div className="col-span-2 lg:col-span-7 lg:row-span-3 relative overflow-hidden tile-pink border-2 border-[#1A1A1A] rounded-[2rem_2rem_2rem_5.5rem] p-7 sm:p-11 flex flex-col justify-between gap-8">
-            <Blob fill="#FFAFCB" className="absolute -right-24 -top-16 w-[420px] pointer-events-none" />
+            <Blob fill="#FFAFCB" className="absolute -right-24 -top-16 w-[420px] pointer-events-none dark:hidden" />
             <Spark className="absolute right-10 top-10 w-10 h-10 sm:w-12 sm:h-12" />
 
             <div className="relative space-y-5">

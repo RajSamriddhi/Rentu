@@ -1,11 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
   theme: Theme;
   isDark: boolean;
-  toggleTheme: () => void;
+  toggleTheme: (e?: { clientX: number; clientY: number }) => void;
   setTheme: (theme: Theme) => void;
 }
 
@@ -28,7 +29,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return 'light';
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     const body = document.body;
     if (theme === 'dark') {
@@ -43,8 +44,25 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('rentu-theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const toggleTheme = (e?: { clientX: number; clientY: number }) => {
+    const next: Theme = theme === 'light' ? 'dark' : 'light';
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!doc.startViewTransition || reduceMotion) {
+      setThemeState(next);
+      return;
+    }
+    // Circular reveal that grows out of the toggle button
+    const x = e?.clientX ?? window.innerWidth - 80;
+    const y = e?.clientY ?? 40;
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--vt-x', `${x}px`);
+    rootStyle.setProperty('--vt-y', `${y}px`);
+    rootStyle.setProperty('--vt-r', `${r}px`);
+    doc.startViewTransition(() => {
+      flushSync(() => setThemeState(next));
+    });
   };
 
   const setTheme = (t: Theme) => setThemeState(t);
