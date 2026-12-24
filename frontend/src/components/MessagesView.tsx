@@ -2816,9 +2816,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     <div className="relative bg-surface border-2 border-[#1A1A1A] dark:border-[#3A3846] rounded-[1.75rem] shadow-[6px_6px_0_0_#1A1A1A] dark:shadow-[6px_6px_0_0_#000] overflow-hidden text-left -rotate-1 group-hover:rotate-0 transition-transform duration-300">
                       {/* window header */}
                       <div className="flex items-center gap-3 px-4 py-3 border-b-2 border-[#1A1A1A] dark:border-[#3A3846] bg-pastel-pink">
-                        <span className="w-9 h-9 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center font-display font-extrabold text-sm text-[#1A1A1A]">A</span>
+                        <span className="w-9 h-9 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[#1A1A1A]"><UserIcon className="w-4 h-4" /></span>
                         <div className="flex-1 min-w-0">
-                          <p className="font-bold text-sm text-[#1A1A1A] leading-tight">Aarav</p>
+                          <p className="font-bold text-sm text-[#1A1A1A] leading-tight">Your neighbour</p>
                           <p className="text-[11px] font-semibold text-[#1A1A1A]/70 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Camping tent · ₹150/day
                           </p>
@@ -2830,7 +2830,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       <div className="px-4 py-4 space-y-3 text-sm">
                         <div className="msg-pop">
                           <div className="flex items-end gap-2">
-                            <span className="w-6 h-6 shrink-0 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[10px] font-black text-[#1A1A1A]">A</span>
+                            <span className="w-6 h-6 shrink-0 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[#1A1A1A]"><UserIcon className="w-3 h-3" /></span>
                             <div className="bg-canvas text-ink border-2 border-divider dark:border-[#3A3846] rounded-2xl rounded-bl-md px-3.5 py-2 font-medium">
                               Hi! Is the tent free this Saturday? ⛺
                             </div>
@@ -2848,7 +2848,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                         </div>
 
                         <div className="flex items-end gap-2 msg-pop [animation-delay:1.4s]">
-                          <span className="w-6 h-6 shrink-0 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[10px] font-black text-[#1A1A1A]">A</span>
+                          <span className="w-6 h-6 shrink-0 rounded-full bg-pastel-sky border-2 border-[#1A1A1A] grid place-items-center text-[#1A1A1A]"><UserIcon className="w-3 h-3" /></span>
                           <div className="bg-canvas border-2 border-divider dark:border-[#3A3846] rounded-2xl rounded-bl-md px-3.5 py-3 flex gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-ink-muted animate-bounce [animation-delay:-0.3s]" />
                             <span className="w-1.5 h-1.5 rounded-full bg-ink-muted animate-bounce [animation-delay:-0.15s]" />

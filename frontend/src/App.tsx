@@ -933,7 +933,7 @@ export const App: React.FC = () => {
       </main>
 
       {/* Website Footer with Licensing & Navigation Links */}
-      {activeTab !== 'messages' && activeTab !== 'notifications' && (
+      {activeTab !== 'messages' && activeTab !== 'notifications' && activeTab !== 'explore' && activeTab !== 'requests' && (
         <Footer
           onNavigate={(tab) => {
             setSearchQuery('');
