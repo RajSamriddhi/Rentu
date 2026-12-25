@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../lib/authContext';
 import { api } from '../lib/api';
-import { Conversation, Message, MessageProposalData } from '../lib/types';
+import { Conversation, Message, MessageProposalData, UserSearchResult } from '../lib/types';
 import { PersonalProposalModal } from './PersonalProposalModal';
 import { uploadItemPhoto } from '../lib/upload';
 import { 
@@ -98,7 +98,8 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
   const [activePartnerData, setActivePartnerData] = useState<any>(initialPartner || null);
   const [inputText, setInputText] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  const [chatFilter, setChatFilter] = useState<'all' | 'rentals' | 'direct'>('all');
+  const [peopleResults, setPeopleResults] = useState<UserSearchResult[]>([]);
+  const [isSearchingPeople, setIsSearchingPeople] = useState(false);
   const [isLoadingConversations, setIsLoadingConversations] = useState(false);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -1236,6 +1237,45 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
     }
   };
 
+  // Search every Rentu member by name so a chat can be started straight from here
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!isAuthenticated || q.length < 2) {
+      setPeopleResults([]);
+      setIsSearchingPeople(false);
+      return;
+    }
+    setIsSearchingPeople(true);
+    const timer = setTimeout(async () => {
+      try {
+        const results = await api.searchUsers(q);
+        setPeopleResults(Array.isArray(results) ? results : []);
+      } catch (err) {
+        console.error('Failed to search people:', err);
+        setPeopleResults([]);
+      } finally {
+        setIsSearchingPeople(false);
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchQuery, isAuthenticated]);
+
+  const openChatWithPerson = (person: UserSearchResult) => {
+    deletedConvIdsRef.current.delete(person.id);
+    deletedConvIdsRef.current.delete(`dm_${person.id}`);
+    hasUserClosedChatRef.current = false;
+    setActivePartnerData({
+      id: person.id,
+      name: person.name,
+      avatar_url: person.avatar_url,
+      username: person.username,
+    });
+    setSelectedConvId(`dm_${person.id}`);
+    setShowMobileThread(true);
+    setSearchQuery('');
+    setPeopleResults([]);
+  };
+
   // Not signed in state
   if (!isAuthenticated) {
     return (
@@ -1261,26 +1301,52 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
     );
   }
 
-  const isDirectChat = (c: Conversation) => c.booking_status === 'DIRECT_DM' || !c.booking_id;
   const unreadTotal = conversations.reduce((n, c) => n + (c.unread_count || 0), 0);
-  const filterCounts = {
-    all: conversations.length,
-    rentals: conversations.filter((c) => !isDirectChat(c)).length,
-    direct: conversations.filter((c) => isDirectChat(c)).length,
-  };
   const AVATAR_RINGS = ['ring-pastel-pink', 'ring-pastel-mint', 'ring-pastel-sky', 'ring-pastel-butter', 'ring-pastel-lilac', 'ring-pastel-peach'];
   const ringFor = (name?: string) => AVATAR_RINGS[((name || 'x').charCodeAt(0) + (name || '').length) % AVATAR_RINGS.length];
 
-  const filteredConversations = conversations.filter((c) => {
-    if (chatFilter === 'rentals' && isDirectChat(c)) return false;
-    if (chatFilter === 'direct' && !isDirectChat(c)) return false;
-    if (!searchQuery) return true;
-    const q = searchQuery.toLowerCase();
+  // Partner profile block (avatar, name, View profile) shown at the top of a chat
+  const renderProfileHero = (extraClass: string) => {
+    if (!activeConversation) return null;
     return (
-      c.partner_name?.toLowerCase().includes(q) ||
-      c.item_title?.toLowerCase().includes(q) ||
-      c.last_message?.toLowerCase().includes(q)
+      <div className={`text-center flex flex-col items-center justify-center space-y-2 ${extraClass}`}>
+        <div>
+          <h3 
+            onClick={() => {
+              const target = activeConversation.partner_username || activeConversation.partner_id;
+              if (target) onOpenUserProfile?.(target);
+            }}
+            className="text-xl font-extrabold text-ink font-display tracking-tight cursor-pointer hover:underline decoration-2 underline-offset-4"
+          >
+            {activeConversation.partner_name || 'Neighbor'}
+          </h3>
+          <p className="text-xs text-ink-secondary">
+            {activeConversation.partner_username ? `@${activeConversation.partner_username}` : 'Community Member'} • RentU
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            const target = activeConversation.partner_username || activeConversation.partner_id;
+            if (target) onOpenUserProfile?.(target);
+          }}
+          className="btn-secondary !py-1.5 !px-4 !rounded-full text-xs cursor-pointer"
+        >
+          View profile <ChevronRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
     );
+  };
+
+  const chatPartnerIds = new Set(conversations.map((c) => c.partner_id));
+  const newPeople = peopleResults.filter(
+    (p) => p.id !== user?.id && p.id !== (user as any)?.firebase_uid && !chatPartnerIds.has(p.id)
+  );
+
+  const filteredConversations = conversations.filter((c) => {
+    // Search matches people's names only
+    if (!searchQuery.trim()) return true;
+    return (c.partner_name || '').toLowerCase().includes(searchQuery.trim().toLowerCase());
   });
 
   return (
@@ -1333,7 +1399,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search people or items…"
+                  placeholder="Search people…"
                   className="bg-transparent border-none outline-none text-sm font-medium text-ink w-full placeholder:text-ink-muted"
                 />
                 {searchQuery && (
@@ -1341,34 +1407,6 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
-              </div>
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Filter chats">
-                {([
-                  ['all', 'All'],
-                  ['rentals', 'Rentals'],
-                  ['direct', 'Direct'],
-                ] as const).map(([key, label]) => {
-                  const active = chatFilter === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setChatFilter(key)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border-2 transition-all cursor-pointer ${
-                        active
-                          ? 'bg-[#1A1A1A] text-white border-[#1A1A1A] dark:bg-pastel-rose dark:text-[#1A1A1A] dark:border-pastel-rose'
-                          : 'bg-surface text-ink-secondary border-divider hover:text-ink hover:-translate-y-0.5'
-                      }`}
-                    >
-                      {label}
-                      <span className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10px] grid place-items-center ${active ? 'bg-white/20 dark:bg-black/15' : 'bg-canvas'}`}>
-                        {filterCounts[key]}
-                      </span>
-                    </button>
-                  );
-                })}
               </div>
             </div>
 
@@ -1379,7 +1417,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   <div className="w-6 h-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
                   <span>Loading conversations...</span>
                 </div>
-              ) : filteredConversations.length === 0 ? (
+              ) : filteredConversations.length === 0 && newPeople.length === 0 && !isSearchingPeople ? (
                 <div className="px-5 py-10 text-center text-ink-secondary">
                   <div className="relative w-28 h-20 mx-auto mb-5" aria-hidden="true">
                     <span className="absolute left-0 top-2 w-16 h-11 rounded-2xl rounded-bl-sm bg-pastel-sky border-2 border-[#1A1A1A] -rotate-6" />
@@ -1392,20 +1430,20 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                     </span>
                   </div>
                   <p className="font-display font-extrabold text-lg text-ink">
-                    {searchQuery || chatFilter !== 'all' ? 'Nothing matches' : 'No chats yet'}
+                    {searchQuery ? 'No one by that name' : 'No chats yet'}
                   </p>
                   <p className="text-sm leading-relaxed max-w-[16rem] mx-auto mt-1">
-                    {searchQuery || chatFilter !== 'all'
-                      ? 'Try another name or switch the filter.'
+                    {searchQuery
+                      ? 'Try another name.'
                       : 'Request an item or accept a booking and the chat shows up here.'}
                   </p>
-                  {(searchQuery || chatFilter !== 'all') && (
+                  {searchQuery && (
                     <button
                       type="button"
-                      onClick={() => { setSearchQuery(''); setChatFilter('all'); }}
+                      onClick={() => setSearchQuery('')}
                       className="mt-4 text-sm font-bold underline underline-offset-4 decoration-2 text-ink cursor-pointer"
                     >
-                      Clear filters
+                      Clear search
                     </button>
                   )}
                 </div>
@@ -1496,6 +1534,46 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   );
                 })
               )}
+
+              {/* People search: start a new chat with anyone on Rentu */}
+              {!isLoadingConversations && searchQuery.trim().length >= 2 && (isSearchingPeople || newPeople.length > 0) && (
+                <div className="pt-2">
+                  <p className="eyebrow text-[10px] text-ink-muted px-2 pb-1.5">Start a new chat</p>
+                  {isSearchingPeople && newPeople.length === 0 ? (
+                    <div className="flex items-center gap-2 px-3 py-3 text-xs text-ink-secondary">
+                      <div className="w-4 h-4 border-2 border-brand border-t-transparent rounded-full animate-spin" />
+                      Searching people…
+                    </div>
+                  ) : (
+                    newPeople.map((person) => (
+                      <button
+                        key={person.id}
+                        type="button"
+                        onClick={() => openChatWithPerson(person)}
+                        className="w-full p-3 flex items-center gap-3 rounded-2xl border-2 border-transparent hover:bg-surface hover:border-divider hover:-translate-y-0.5 transition-all text-left cursor-pointer group"
+                      >
+                        <img
+                          src={
+                            person.avatar_url ||
+                            `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name || 'R')}&background=0F172A&color=fff&bold=true`
+                          }
+                          alt={person.name}
+                          className={`w-11 h-11 rounded-full object-cover shrink-0 ring-[3px] ring-offset-2 ring-offset-canvas ${ringFor(person.name)}`}
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="font-bold text-sm text-ink truncate">{person.name}</p>
+                          <p className="text-xs text-ink-secondary truncate">
+                            {person.username ? `@${person.username}` : person.locality || 'Rentu member'}
+                          </p>
+                        </div>
+                        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold bg-pastel-pink text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-full px-3 py-1 group-hover:-translate-y-0.5 transition-transform">
+                          <MessageSquare className="w-3.5 h-3.5" /> Message
+                        </span>
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -1544,7 +1622,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       className="min-w-0 cursor-pointer group"
                     >
                       <h2 
-                        className="text-sm sm:text-base font-black text-ink truncate font-display group-hover:text-brand transition-colors"
+                        className="text-sm sm:text-base font-black text-ink truncate font-display hover:text-brand hover:underline decoration-2 underline-offset-4 cursor-pointer transition-colors"
                         title={`View ${activeConversation.partner_name || 'Member'}'s public profile`}
                       >
                         {activeConversation.partner_name || 'Neighbor'}
@@ -1625,51 +1703,13 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                   ref={messagesContainerRef}
                   className={`relative flex-1 min-h-0 overflow-y-auto p-4 sm:p-6 space-y-3.5 ${
                     !isLoadingMessages && messages.length === 0
-                      ? 'bg-surface [background-image:radial-gradient(rgba(140,140,140,0.22)_1px,transparent_1px)] [background-size:18px_18px]'
+                      ? 'sm:!py-3 bg-surface [background-image:radial-gradient(rgba(140,140,140,0.22)_1px,transparent_1px)] [background-size:18px_18px]'
                       : 'bg-canvas/20'
                   }`}
                 >
                   {/* Instagram Profile Hero Header at top of thread */}
-                  <div className={`pt-4 pb-6 text-center flex flex-col items-center justify-center space-y-2 mb-4 ${messages.length === 0 && !isLoadingMessages ? '' : 'border-b-2 border-divider/40'}`}>
-                    <img
-                      src={
-                        activeConversation.partner_avatar ||
-                        (activeConversation.partner_name
-                          ? `https://ui-avatars.com/api/?name=${encodeURIComponent(activeConversation.partner_name)}&background=0F172A&color=fff&bold=true`
-                          : 'https://api.dicebear.com/7.x/shapes/svg?seed=rentu')
-                      }
-                      alt={activeConversation.partner_name || 'Member'}
-                      onClick={() => {
-                        const target = activeConversation.partner_username || activeConversation.partner_id;
-                        if (target) onOpenUserProfile?.(target);
-                      }}
-                      className={`w-20 h-20 rounded-full object-cover cursor-pointer ring-4 ring-offset-4 ring-offset-surface ${ringFor(activeConversation.partner_name)} hover:scale-105 hover:-rotate-3 transition-all`}
-                    />
-                    <div>
-                      <h3 
-                        onClick={() => {
-                          const target = activeConversation.partner_username || activeConversation.partner_id;
-                          if (target) onOpenUserProfile?.(target);
-                        }}
-                        className="text-xl font-extrabold text-ink font-display tracking-tight cursor-pointer hover:underline decoration-2 underline-offset-4 mt-2"
-                      >
-                        {activeConversation.partner_name || 'Neighbor'}
-                      </h3>
-                      <p className="text-xs text-ink-secondary">
-                        {activeConversation.partner_username ? `@${activeConversation.partner_username}` : 'Community Member'} • RentU
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const target = activeConversation.partner_username || activeConversation.partner_id;
-                        if (target) onOpenUserProfile?.(target);
-                      }}
-                      className="btn-secondary !py-1.5 !px-4 !rounded-full text-xs cursor-pointer"
-                    >
-                      View profile <ChevronRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                  {!(messages.length === 0 && !isLoadingMessages) &&
+                    renderProfileHero('pt-4 pb-6 mb-4 border-b-2 border-divider/40')}
 
                   {isLoadingMessages ? (
                     <div className="py-20 text-center text-xs text-ink-secondary flex flex-col items-center justify-center gap-2">
@@ -1677,8 +1717,9 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       <span>Loading messages...</span>
                     </div>
                   ) : messages.length === 0 ? (
-                    <div className="pb-6 flex flex-col items-center text-center">
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight">
+                    <div className="!mt-0 min-h-full flex flex-col items-center justify-center gap-6">
+                      <div className="flex flex-col items-center text-center w-full max-w-md">
+                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-ink tracking-tight leading-tight">
                         Say hi to {(activeConversation.partner_name || 'your neighbour').split(' ')[0]} 👋
                       </h3>
                       <p className="text-sm text-ink-secondary max-w-md mt-2">
@@ -1686,12 +1727,15 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                       </p>
 
                       {/* Quick-start messages: tap to fill the input */}
-                      <div className="w-full max-w-md space-y-3 mt-6">
+                      <div className="w-full space-y-3.5 mt-7">
                         {[
                           {
-                            text: activeConversation.item_title
-                              ? `Hi! Is the ${activeConversation.item_title} still available?`
-                              : 'Hi! Is your item still available?',
+                            text:
+                              activeConversation.booking_id &&
+                              activeConversation.item_title &&
+                              activeConversation.item_title !== 'Direct Message'
+                                ? `Hi! Is the ${activeConversation.item_title} still available?`
+                                : 'Hi! I found you on Rentu 👋',
                             cls: 'bg-pastel-sky rounded-bl-md',
                             align: 'justify-start',
                             delay: '',
@@ -1716,7 +1760,7 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                                 setInputText(q.text);
                                 inputRef.current?.focus();
                               }}
-                              className={`group max-w-[85%] ${q.cls} text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl px-4 py-2.5 text-sm font-semibold text-left shadow-[3px_3px_0_0_#1A1A1A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#1A1A1A] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer`}
+                              className={`max-w-full ${q.cls} text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl px-4 py-2.5 text-sm font-semibold text-left shadow-[3px_3px_0_0_#1A1A1A] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#1A1A1A] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all cursor-pointer`}
                               title="Use this message"
                             >
                               {q.text}
@@ -1724,19 +1768,6 @@ export const MessagesView: React.FC<MessagesViewProps> = ({
                           </div>
                         ))}
                       </div>
-
-                      <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-md mt-8">
-                        {[
-                          { icon: MessageSquare, label: 'Chat & agree', cls: 'bg-pastel-lilac' },
-                          { icon: MapPin, label: 'Pick a spot', cls: 'bg-pastel-mint' },
-                          { icon: ShieldCheck, label: 'Share code', cls: 'bg-pastel-peach' },
-                        ].map(({ icon: Icon, label, cls }, i) => (
-                          <div key={label} className={`${cls} text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl p-3 flex flex-col items-center gap-1.5 transition-transform hover:-translate-y-1`}>
-                            <span className="text-[10px] font-black opacity-60">0{i + 1}</span>
-                            <Icon className="w-5 h-5" />
-                            <span className="text-xs font-bold leading-tight">{label}</span>
-                          </div>
-                        ))}
                       </div>
                     </div>
                   ) : (
