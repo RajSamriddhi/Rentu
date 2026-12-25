@@ -133,135 +133,130 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
 
   const totalSavedCount = savedItems.length + savedRequests.length;
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-150">
-      
-      {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b-2 border-divider">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center shrink-0">
-              <Heart className="w-5 h-5 fill-brand" />
-            </div>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-ink tracking-tight font-display flex items-center gap-2">
-                <span>Saved Items & Wishes</span>
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-brand-soft text-brand font-black">
-                  {totalSavedCount} Saved
-                </span>
-              </h1>
-              <p className="text-xs sm:text-sm text-ink-secondary mt-0.5">
-                Gear and community requests you've bookmarked to rent, borrow, or fulfill later.
-              </p>
-            </div>
-          </div>
-        </div>
+  const tabs: { key: 'all' | 'items' | 'requests'; label: string; count: number; icon: React.ElementType; tile: string }[] = [
+    { key: 'all', label: 'All saved', count: totalSavedCount, icon: BookmarkCheck, tile: 'bg-pastel-sky' },
+    { key: 'items', label: 'Gear', count: savedItems.length, icon: Package, tile: 'bg-pastel-mint' },
+    { key: 'requests', label: 'Wishes', count: savedRequests.length, icon: Sparkles, tile: 'bg-pastel-lilac' },
+  ];
 
-        {/* Search inside saved items */}
-        {totalSavedCount > 0 && (
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 absolute left-3 top-3 text-ink-muted" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search your saved gear..."
-              className="w-full bg-surface border-2 border-divider rounded-2xl pl-9.5 pr-4 py-2 text-xs font-semibold text-ink outline-none focus:border-brand shadow-xs"
-            />
-          </div>
-        )}
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 animate-in fade-in duration-150">
+
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pb-6 border-b-2 border-divider">
+        <div>
+          <span className="eyebrow text-ink">05 / Saved</span>
+          <h1 className="mt-1.5 text-5xl sm:text-6xl font-extrabold text-ink tracking-tight leading-[0.95] font-display">
+            Things you love.
+          </h1>
+          <p className="text-base text-ink-secondary mt-3">
+            Gear and wishes you've hearted to rent, borrow or help with later.
+          </p>
+        </div>
+        <div className="flex items-center gap-3 sm:flex-col sm:items-end">
+          <span className="inline-flex items-center gap-2 tile-pink border-2 border-[#1A1A1A] rounded-full px-4 py-2 font-display font-extrabold text-lg rotate-2 shadow-[3px_3px_0_0_var(--shadow-ink)]">
+            <Heart className="w-5 h-5 fill-current text-brand" />
+            {totalSavedCount} saved
+          </span>
+          {totalSavedCount > 0 && (
+            <div className="relative w-full sm:w-72">
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search your saved gear…"
+                className="field w-full !pl-10 text-sm font-medium"
+              />
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 mt-6 overflow-x-auto scrollbar-none pb-2 border-b-2 border-divider/60">
-        <button
-          onClick={() => setActiveTab('all')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'all'
-              ? 'bg-ink text-canvas shadow-xs'
-              : 'bg-surface hover:bg-canvas text-ink-secondary hover:text-ink border border-divider'
-          }`}
-        >
-          <BookmarkCheck className="w-4 h-4" />
-          <span>All Saved</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-            activeTab === 'all' ? 'bg-canvas/20 text-canvas' : 'bg-canvas text-ink-muted'
-          }`}>
-            {totalSavedCount}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('items')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'items'
-              ? 'bg-ink text-canvas shadow-xs'
-              : 'bg-surface hover:bg-canvas text-ink-secondary hover:text-ink border border-divider'
-          }`}
-        >
-          <Package className="w-4 h-4" />
-          <span>Gear & Equipment</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-            activeTab === 'items' ? 'bg-canvas/20 text-canvas' : 'bg-canvas text-ink-muted'
-          }`}>
-            {savedItems.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('requests')}
-          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2 whitespace-nowrap ${
-            activeTab === 'requests'
-              ? 'bg-ink text-canvas shadow-xs'
-              : 'bg-surface hover:bg-canvas text-ink-secondary hover:text-ink border border-divider'
-          }`}
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>Community Wishes</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-            activeTab === 'requests' ? 'bg-canvas/20 text-canvas' : 'bg-canvas text-ink-muted'
-          }`}>
-            {savedRequests.length}
-          </span>
-        </button>
+      <div className="flex items-center gap-2.5 mt-6 overflow-x-auto scrollbar-none pb-2">
+        {tabs.map(({ key, label, count, icon: Icon, tile }) => {
+          const active = activeTab === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveTab(key)}
+              className={`inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full border-2 font-bold text-sm whitespace-nowrap cursor-pointer transition-colors shadow-[3px_3px_0_0_var(--shadow-ink)] ${
+                active
+                  ? `${tile} text-[#1A1A1A] border-[#1A1A1A]`
+                  : 'bg-surface text-ink border-[#1A1A1A] dark:border-divider hover:bg-canvas'
+              }`}
+            >
+              <span className={`w-7 h-7 rounded-full ${active ? 'bg-white' : tile} text-[#1A1A1A] border-2 border-[#1A1A1A] grid place-items-center`}>
+                <Icon className="w-3.5 h-3.5" />
+              </span>
+              {label}
+              <span className={`min-w-[22px] h-[22px] px-1.5 rounded-full text-[11px] font-black grid place-items-center ${active ? 'bg-white/70 text-[#1A1A1A]' : 'bg-canvas'}`}>
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Main Content Area */}
       <div className="mt-8">
         {isLoading ? (
-          <div className="py-24 text-center text-xs text-ink-secondary flex flex-col items-center justify-center gap-3">
+          <div className="py-24 text-center text-sm text-ink-secondary flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-8 h-8 text-brand animate-spin" />
-            <span className="font-bold">Loading your bookmarked gear & requests...</span>
+            <span className="font-bold">Loading your saved gear & wishes…</span>
           </div>
         ) : totalSavedCount === 0 ? (
           /* Empty State */
-          <div className="py-20 text-center space-y-4 max-w-md mx-auto bg-surface border-2 border-divider rounded-3xl p-8 shadow-xs">
-            <div className="w-16 h-16 rounded-3xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
-              <Heart className="w-8 h-8 text-brand" />
-            </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-black text-ink font-display">No Saved Items Yet</h3>
-              <p className="text-xs text-ink-secondary mt-1 leading-relaxed">
-                Whenever you find an item or community wish you like, tap the heart icon to save it here for fast access.
+          <div className="relative overflow-hidden tile-pink border-2 border-[#1A1A1A] rounded-[2rem_2rem_2rem_5rem] px-6 sm:px-12 py-10 sm:py-12 grid md:grid-cols-2 gap-10 items-center">
+            <svg viewBox="0 0 24 24" className="absolute right-8 top-8 w-10 h-10 rotate-12" aria-hidden="true">
+              <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z" fill="#1A1A1A" />
+            </svg>
+
+            <div className="relative text-[#1A1A1A]">
+              <span className="eyebrow inline-flex bg-pastel-cream border-2 border-[#1A1A1A] rounded-full px-3 py-1.5">Your wishlist</span>
+              <h2 className="mt-5 font-display font-extrabold text-4xl sm:text-5xl tracking-tight leading-[0.95]">
+                Nothing saved <span className="inline-block bg-pastel-cream border-2 border-[#1A1A1A] rounded-2xl px-3 -rotate-2">yet.</span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed max-w-sm">
+                Tap the <Heart className="inline w-4 h-4 -mt-0.5 fill-current text-brand" /> on any item or wish and it lands here, ready when you are.
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button type="button" onClick={onExploreMarketplace} className="btn-ink cursor-pointer">
+                  <Compass className="w-4 h-4" /> Explore marketplace
+                </button>
+                <button
+                  type="button"
+                  onClick={onExploreRequests}
+                  className="press inline-flex items-center gap-2 bg-white text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl px-5 py-3 font-bold shadow-[4px_4px_0_0_#1A1A1A] cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4" /> Browse wishes
+                </button>
+              </div>
             </div>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
-              <button
-                type="button"
-                onClick={onExploreMarketplace}
-                className="btn-primary text-xs px-5 py-2.5 font-bold cursor-pointer w-full sm:w-auto flex items-center justify-center gap-1.5 shadow-md"
-              >
-                <Compass className="w-4 h-4" />
-                <span>Explore Marketplace</span>
-              </button>
-              <button
-                type="button"
-                onClick={onExploreRequests}
-                className="btn-secondary text-xs px-5 py-2.5 font-bold cursor-pointer w-full sm:w-auto flex items-center justify-center gap-1.5"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>Browse Wishes</span>
-              </button>
+
+            {/* Illustration: little item cards waiting to be hearted */}
+            <div className="relative h-56 sm:h-64 hidden sm:block" aria-hidden="true">
+              {[
+                { cls: 'left-[6%] top-6 -rotate-6 bg-pastel-mint', heart: false, label: 'Tent' },
+                { cls: 'left-[34%] top-0 rotate-3 bg-pastel-sky z-10', heart: true, label: 'Camera' },
+                { cls: 'left-[62%] top-10 rotate-6 bg-pastel-butter', heart: false, label: 'Drill' },
+              ].map((c) => (
+                <div
+                  key={c.label}
+                  className={`absolute w-36 sm:w-40 bg-white border-2 border-[#1A1A1A] rounded-[1.25rem] p-2.5 shadow-[4px_4px_0_0_#1A1A1A] transition-transform duration-300 hover:-translate-y-2 hover:rotate-0 ${c.cls.split(' ').filter((x) => !x.startsWith('bg-')).join(' ')}`}
+                >
+                  <div className={`relative h-24 sm:h-28 rounded-xl border-2 border-[#1A1A1A] grid place-items-center ${c.cls.split(' ').find((x) => x.startsWith('bg-'))}`}>
+                    <Package className="w-8 h-8 !text-[#1A1A1A]" />
+                    <span className={`absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-white border-2 border-[#1A1A1A] grid place-items-center`}>
+                      <Heart className={`w-3.5 h-3.5 ${c.heart ? 'fill-brand text-brand' : 'text-[#1A1A1A]'}`} />
+                    </span>
+                  </div>
+                  <p className="mt-2 font-display font-extrabold text-sm text-[#1A1A1A]">{c.label}</p>
+                  <div className="mt-1 h-2 w-16 rounded-full bg-[#1A1A1A]/10" />
+                </div>
+              ))}
             </div>
           </div>
         ) : (
@@ -270,18 +265,19 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
             {(activeTab === 'all' || activeTab === 'items') && (
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-extrabold text-ink font-display flex items-center gap-2">
-                    <Package className="w-4 h-4 text-brand" />
-                    <span>Saved Gear ({filteredItems.length})</span>
+                  <h2 className="font-display font-extrabold text-2xl text-ink tracking-tight flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-xl tile-mint border-2 border-[#1A1A1A] grid place-items-center"><Package className="w-4 h-4" /></span>
+                    Saved gear
+                    <span className="text-xs font-black bg-surface border-2 border-divider rounded-full px-2.5 py-0.5">{filteredItems.length}</span>
                   </h2>
                 </div>
 
                 {filteredItems.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-ink-secondary bg-surface rounded-2xl border-2 border-divider">
+                  <div className="p-8 text-center text-sm text-ink-secondary bg-surface rounded-[1.5rem] border-2 border-dashed border-divider">
                     No gear items match your search.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
                     {filteredItems.map(item => (
                       <ItemCard
                         key={item.id}
@@ -298,18 +294,19 @@ export const SavedItemsView: React.FC<SavedItemsViewProps> = ({
             {(activeTab === 'all' || activeTab === 'requests') && (
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-lg font-extrabold text-ink font-display flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-purple-500" />
-                    <span>Saved Community Wishes ({filteredRequests.length})</span>
+                  <h2 className="font-display font-extrabold text-2xl text-ink tracking-tight flex items-center gap-3">
+                    <span className="w-9 h-9 rounded-xl tile-lilac border-2 border-[#1A1A1A] grid place-items-center"><Sparkles className="w-4 h-4" /></span>
+                    Saved wishes
+                    <span className="text-xs font-black bg-surface border-2 border-divider rounded-full px-2.5 py-0.5">{filteredRequests.length}</span>
                   </h2>
                 </div>
 
                 {filteredRequests.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-ink-secondary bg-surface rounded-2xl border-2 border-divider">
+                  <div className="p-8 text-center text-sm text-ink-secondary bg-surface rounded-[1.5rem] border-2 border-dashed border-divider">
                     No community wishes match your search.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
                     {filteredRequests.map(req => (
                       <RequestCard
                         key={req.id}

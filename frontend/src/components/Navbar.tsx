@@ -1147,7 +1147,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <Heart
                     className={`w-4 h-4 transition-colors ${
-                      activeTab === 'saved' ? 'fill-brand text-brand' : 'text-ink-secondary hover:text-ink'
+                      activeTab === 'saved' ? 'text-brand' : 'text-ink-secondary hover:text-ink'
                     }`}
                   />
                   {savedCount > 0 && (
